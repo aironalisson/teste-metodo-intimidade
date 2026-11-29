@@ -111,7 +111,18 @@
       return null;
     }
     // #t=0.1 faz o iPhone mostrar o primeiro quadro em vez de uma tela preta
-    alvo.innerHTML = '<video controls playsinline preload="metadata" src="' + esc(url) + '#t=0.1"></video>';
-    return alvo.querySelector('video');
+    if (!legenda) {
+      alvo.innerHTML = '<video controls playsinline preload="metadata" src="' + esc(url) + '#t=0.1"></video>';
+      return alvo.querySelector('video');
+    }
+    // com capa: o primeiro quadro escurecido, o play e a frase por cima; ao tocar, o vídeo começa
+    alvo.innerHTML = '<video playsinline preload="metadata" src="' + esc(url) + '#t=0.1"></video>' +
+      '<button type="button" class="capa-video"><svg width="72" height="72" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#FFFFFF"/><path d="M10 8v8l6-4z" fill="#1A1714"/></svg><span>' + esc(legenda) + '</span></button>';
+    var v = alvo.querySelector('video'), capa = alvo.querySelector('.capa-video');
+    capa.addEventListener('click', function () {
+      capa.remove(); v.controls = true;
+      var tocar = v.play(); if (tocar && tocar.catch) tocar.catch(function () { /* o usuário toca no play do próprio vídeo */ });
+    });
+    return v;
   };
 })();

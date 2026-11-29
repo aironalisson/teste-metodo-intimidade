@@ -19,6 +19,10 @@ p{margin:0}
 .video{position:relative;border-radius:18px;overflow:hidden;background:var(--texto);color:#fff}
 .video video{display:block;width:100%;height:auto;max-height:80vh;background:#000}
 .video .vazio{aspect-ratio:9/10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;color:var(--borda);font-size:15px}
+.video.vertical{width:min(100%,calc(60vh * 9 / 16));min-width:220px;margin:0 auto}
+.video.vertical video{max-height:none}
+.capa-video{position:absolute;inset:0;width:100%;border:0;padding:24px 18px;background:linear-gradient(to top,rgba(26,23,20,.88) 0%,rgba(26,23,20,.35) 55%,rgba(26,23,20,.2) 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;cursor:pointer;text-align:center;font-size:19px;font-weight:700;line-height:1.35}
+.capa-video span{max-width:260px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 .legenda-video{font-size:14px;color:var(--suave);text-align:center;margin-top:-12px}
 .oferta{padding:24px 20px;border-radius:20px;border:1.5px solid var(--ouro);display:flex;flex-direction:column;gap:16px}
 .oculto{display:none!important}

@@ -15,7 +15,9 @@
 <body>
 <main class="pagina" id="pagina">
   <div id="marca"></div>
-  <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
+  <div class="video vertical" id="video"></div>
+  <p class="legenda-video">Vídeo de 6 minutos, com legenda</p>
+  <div style="display:flex;flex-direction:column;gap:6px">
     <span class="selo">O SEU RESULTADO</span>
     <span id="saudacao" style="font-size:18px" class="suave">O seu resultado:</span>
     <h1 id="rotulo"></h1>
@@ -25,9 +27,6 @@
     <span class="rot">A frase que mais dói em você:</span>
     <span class="citacao" id="frase"></span>
   </div>
-  <p class="chamada">Aperta o play. Eu te explico o seu resultado no vídeo.</p>
-  <div class="video" id="video"></div>
-  <p class="legenda-video">Vídeo de 6 minutos, com legenda</p>
 
   <section class="oferta oculto" id="oferta">
     <span class="selo">TESTE COMPLETO + LIVRO</span>
@@ -106,7 +105,7 @@
     if (montado && !s) return;
     if (montado) return;
     montado = true;
-    var v = montarVideo($('#video'), (C.vsl1 || {})[r] || '');
+    var v = montarVideo($('#video'), (C.vsl1 || {})[r] || '', 'Aperta o play. Eu te explico o seu resultado no vídeo.');
     var jaViu = false;
     try { jaViu = localStorage.getItem(chaveOferta) === '1'; } catch (e) { /* ignora */ }
     if (!v || jaViu) return mostrarOferta(false);
