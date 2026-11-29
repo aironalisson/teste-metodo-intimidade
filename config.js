@@ -16,10 +16,10 @@ window.CONFIG = {
   // Vídeos (endereço .mp4 ou do player). Vazio = vídeo ainda não gravado.
   // VSL 1 tem 4 versões: uma por rótulo.
   // Vídeos (720p: o mesmo vídeo do Wix, bem mais leve para o celular)
-  // Vazio = vídeo ainda não enviado (a oferta aparece direto para esse rótulo)
+  // Vazio = sem vídeo (a oferta aparece direto)
   vsl1: {
-    migalhas: 'https://video.wixstatic.com/video/535e9c_76cb8f72f01a45dba50d5e71d57502af/720p/mp4/file.mp4',
-    'carrega-tudo': '',
+    migalhas: 'https://video.wixstatic.com/video/535e9c_9a7de08214af478c955c445967f289f0/720p/mp4/file.mp4',
+    'carrega-tudo': 'https://video.wixstatic.com/video/535e9c_76cb8f72f01a45dba50d5e71d57502af/720p/mp4/file.mp4',
     invisivel: 'https://video.wixstatic.com/video/535e9c_25c3b66950fc4d69ab20b2c3bd93478d/720p/mp4/file.mp4',
     'coracao-fechado': 'https://video.wixstatic.com/video/535e9c_d352c75f90774d248d968871320f6847/720p/mp4/file.mp4'
   },
