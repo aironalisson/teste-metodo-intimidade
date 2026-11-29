@@ -15,19 +15,16 @@ window.CONFIG = {
   agendar: 'https://www.metodointimidade.com.br/agendar',
   // Vídeos (endereço .mp4 ou do player). Vazio = vídeo ainda não gravado.
   // VSL 1 tem 4 versões: uma por rótulo.
-  // Vídeos de 27/11 (720p) guardados aqui, mas DESLIGADOS: o Airon vai trocar a música.
-  //   // 720p: o mesmo vídeo, bem mais leve para o celular (1080p tem ~290 MB)
-  //   vsl1: {
-  //     migalhas: 'https://video.wixstatic.com/video/535e9c_82f4de70b48643e8972528f541fab49e/720p/mp4/file.mp4',
-  //     'carrega-tudo': 'https://video.wixstatic.com/video/535e9c_27c1bee0333c4468997c01626b67f7c4/720p/mp4/file.mp4',
-  //     invisivel: 'https://video.wixstatic.com/video/535e9c_b7283f0a33ac4fa4b33add2ef6fa7126/720p/mp4/file.mp4',
-  //     'coracao-fechado': 'https://video.wixstatic.com/video/535e9c_9e339948b49d4adf94725b3ad51fbcf7/720p/mp4/file.mp4'
-  //   },
-  //   vsl2: 'https://video.wixstatic.com/video/535e9c_22c73d86d80843539aeb3e5464f5621c/720p/mp4/file.mp4',
-  //   vsl3: 'https://video.wixstatic.com/video/535e9c_e14123916a31439ba07ef5854595573d/720p/mp4/file.mp4',
-  vsl1: { migalhas: '', 'carrega-tudo': '', invisivel: '', 'coracao-fechado': '' },
-  vsl2: '',
-  vsl3: '',
+  // Vídeos (720p: o mesmo vídeo do Wix, bem mais leve para o celular)
+  // Vazio = vídeo ainda não enviado (a oferta aparece direto para esse rótulo)
+  vsl1: {
+    migalhas: 'https://video.wixstatic.com/video/535e9c_76cb8f72f01a45dba50d5e71d57502af/720p/mp4/file.mp4',
+    'carrega-tudo': '',
+    invisivel: 'https://video.wixstatic.com/video/535e9c_25c3b66950fc4d69ab20b2c3bd93478d/720p/mp4/file.mp4',
+    'coracao-fechado': 'https://video.wixstatic.com/video/535e9c_d352c75f90774d248d968871320f6847/720p/mp4/file.mp4'
+  },
+  vsl2: 'https://video.wixstatic.com/video/535e9c_3698799c6a4c45c3a54015bb874464de/720p/mp4/file.mp4',
+  vsl3: 'https://video.wixstatic.com/video/535e9c_83cf8f5bc8704905ae48e768dbe290b1/720p/mp4/file.mp4',
   ofertaEm: 195, // segundo do vídeo em que o cartão da oferta aparece (3:15, quando o Airon começa a falar do teste e do livro)
   // Onde ela paga: 'stripe' (pagamento dentro do site) ou 'hubla' (checkout da Hubla)
   pagamento: 'hubla',
