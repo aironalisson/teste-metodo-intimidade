@@ -48,6 +48,31 @@
     <span class="pequeno">Pagamento seguro · 7 dias de garantia</span>
   </section>
 
+  <!-- Faixa 2: o que o resultado significa (abre perto do fim do vídeo) -->
+  <section class="oculto" id="faixa2" style="display:flex;flex-direction:column;gap:24px">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <span class="selo">O QUE O SEU RESULTADO SIGNIFICA</span>
+      <h2 id="f2-titulo" style="font-size:36px;line-height:1.05">O que isso significa</h2>
+    </div>
+    <div class="bloco" id="f2-frase-caixa" style="gap:8px">
+      <span style="font-size:16px;font-weight:700" class="suave">A frase que mais dói em você foi:</span>
+      <span class="citacao" id="f2-frase" style="font-size:26px"></span>
+      <span style="font-size:16px;line-height:1.5" class="suave">Ela resume o que mais se repetiu na sua história.</span>
+    </div>
+    <div id="f2-retrato-caixa" style="display:flex;flex-direction:column;gap:12px">
+      <span style="font-size:18px;font-weight:700;line-height:1.4">Pelas suas respostas, hoje a sua vida amorosa está assim:</span>
+      <div id="f2-retrato" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+    <div class="linha"></div>
+    <p id="f2-descricao" style="font-size:17px;line-height:1.6"></p>
+    <div class="oferta" style="gap:14px">
+      <h2 style="font-size:28px">Isso tem um motivo</h2>
+      <p style="font-size:17px;line-height:1.6">E ele começou muito antes desses homens: o jeito que você aprendeu, lá atrás, a conquistar o amor das pessoas. Esse jeito tem nome. É ele que o teste completo mostra, junto com o e-book Como faço você me amar?</p>
+      <button type="button" class="botao ouro" id="comprar2">Quero descobrir o meu padrão</button>
+      <span class="pequeno" id="f2-preco"></span>
+    </div>
+  </section>
+
   <p class="rodape">Este teste não substitui acompanhamento psicológico.</p>
 </main>
 
@@ -83,6 +108,7 @@
     var x = lista.filter(function (o) { return o.id === id; })[0];
     return x ? x.texto : '';
   }
+  var dados = null; // retrato e descrição vêm do servidor
   function mostrar(d) {
     if (d.nome) $('#saudacao').textContent = d.nome + ', o seu resultado:';
     $('#rotulo').textContent = window.ROTULOS[d.rotulo] || '';
@@ -95,7 +121,7 @@
   mostrar({ nome: nome, rotulo: r, f: f });
   // 2) confere no servidor (e marca no funil que ela viu o resultado)
   if (s) api('GET', 'resultado', { s: s }).then(function (d) {
-    if (d.ok) { r = d.rotulo; mostrar({ nome: d.nome, rotulo: d.rotulo, frase: d.fraseQueMaisDoi }); montar(); }
+    if (d.ok) { r = d.rotulo; dados = d; mostrar({ nome: d.nome, rotulo: d.rotulo, frase: d.fraseQueMaisDoi }); montar(); prepararFaixa2(); }
   }).catch(function () { /* fica com o que veio no link */ });
 
   // Vídeo + oferta em 0:34 (e direto se ela já viu antes)
@@ -108,8 +134,43 @@
     var v = montarVideo($('#video'), (C.vsl1 || {})[r] || '', 'Aperta o play. Eu te explico o seu resultado no vídeo.');
     var jaViu = false;
     try { jaViu = localStorage.getItem(chaveOferta) === '1'; } catch (e) { /* ignora */ }
-    if (!v || jaViu) return mostrarOferta(false);
-    v.addEventListener('timeupdate', function () { if (v.currentTime >= C.ofertaEm) mostrarOferta(true); });
+    if (!v || jaViu) { mostrarOferta(false); mostrarPreco(); return abrirFaixa2(false); }
+    if (C.precoEm) $('#oferta .preco').classList.add('oculto'); // o preço entra quando o Airon fala dele
+    v.addEventListener('timeupdate', function () {
+      if (v.currentTime >= C.ofertaEm) mostrarOferta(true);
+      if (!C.precoEm || v.currentTime >= C.precoEm) mostrarPreco();
+      if (C.faixa2Em && v.currentTime >= C.faixa2Em) abrirFaixa2(true);
+    });
+    v.addEventListener('ended', function () { mostrarOferta(true); mostrarPreco(); abrirFaixa2(true); });
+  }
+  function mostrarPreco() { $('#oferta .preco').classList.remove('oculto'); }
+
+  // ---------- Faixa 2 ----------
+  var faixa2Pronta = false, faixa2Pedida = false, faixa2Anima = false;
+  var chaveFaixa2 = 'faixa2_vista_' + (s || r);
+  function prepararFaixa2() {
+    if (!dados || !(dados.retrato || []).length && !dados.descricao) return;
+    var nomeF = dados.nome || nome;
+    $('#f2-titulo').textContent = nomeF ? nomeF + ', o que isso significa' : 'O que isso significa';
+    var fr = dados.fraseQueMaisDoi || $('#frase').textContent;
+    if (fr) $('#f2-frase').textContent = /^“/.test(fr) ? fr : '“' + fr.replace(/\.$/, '') + '.”'; else $('#f2-frase-caixa').classList.add('oculto');
+    var lista = dados.retrato || [];
+    if (lista.length) lista.forEach(function (t) { $('#f2-retrato').insertAdjacentHTML('beforeend', '<div style="display:flex;gap:12px;font-size:16px;line-height:1.45"><span style="flex-shrink:0;width:8px;height:8px;margin-top:8px;border-radius:4px;background:var(--ouro)"></span><span>' + esc(t) + '</span></div>'); });
+    else $('#f2-retrato-caixa').classList.add('oculto');
+    $('#f2-descricao').textContent = dados.descricao || '';
+    $('#f2-preco').textContent = C.parcelaTeste ? C.parcelaTeste.join(' ') + (C.aVistaTeste ? ' ou ' + C.aVistaTeste + ' à vista' : '') : '';
+    faixa2Pronta = true;
+    var jaViu = false; try { jaViu = localStorage.getItem(chaveFaixa2) === '1'; } catch (e) { /* ignora */ }
+    if (faixa2Pedida || jaViu || !(C.vsl1 || {})[r]) abrirFaixa2(faixa2Anima);
+  }
+  function abrirFaixa2(animar) {
+    faixa2Pedida = true; faixa2Anima = animar;
+    if (!faixa2Pronta) return;
+    var f = $('#faixa2');
+    if (!f.classList.contains('oculto')) return;
+    f.classList.remove('oculto');
+    if (animar) f.classList.add('aparece');
+    try { localStorage.setItem(chaveFaixa2, '1'); } catch (e) { /* ignora */ }
   }
   montar();
 
@@ -124,6 +185,7 @@
 
   // ---------- pagamento ----------
   var stripe = null, elements = null, pedido = '';
+  $('#comprar2').addEventListener('click', function () { $('#comprar').click(); });
   $('#comprar').addEventListener('click', function () {
     if (ehHubla()) {
       // checkout da Hubla (o pixel da Hubla já registra o início da compra)
@@ -134,6 +196,7 @@
     }
     $('#comprar').classList.add('oculto');
     $('#checkout').classList.remove('oculto');
+    $('#oferta').scrollIntoView({ behavior: 'smooth', block: 'start' });
     $('#email').focus();
     if (window.fbq) window.fbq('track', 'InitiateCheckout');
   });

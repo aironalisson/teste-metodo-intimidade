@@ -25,6 +25,8 @@ window.CONFIG = {
   },
   vsl2: 'https://video.wixstatic.com/video/535e9c_3698799c6a4c45c3a54015bb874464de/720p/mp4/file.mp4',
   vsl3: 'https://video.wixstatic.com/video/535e9c_83cf8f5bc8704905ae48e768dbe290b1/720p/mp4/file.mp4',
+  precoEm: 268, // 4:28: o preço aparece no cartão quando o Airon fala dele
+  faixa2Em: 0, // segundo em que abre a faixa "O que o seu resultado significa" (0 = no fim do vídeo)
   ofertaEm: 195, // segundo do vídeo em que o cartão da oferta aparece (3:15, quando o Airon começa a falar do teste e do livro)
   // Onde ela paga: 'stripe' (pagamento dentro do site) ou 'hubla' (checkout da Hubla)
   pagamento: 'hubla',
