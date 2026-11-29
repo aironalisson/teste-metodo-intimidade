@@ -30,7 +30,7 @@ window.CONFIG = {
   ofertaEm: 195, // segundo do vídeo em que o cartão da oferta aparece (3:15, quando o Airon começa a falar do teste e do livro)
   // Onde ela paga: 'stripe' (pagamento dentro do site) ou 'hubla' (checkout da Hubla)
   pagamento: 'hubla',
-  hublaTeste: 'https://hub.la/g/S69ptmLjFHCNhdU6Gf5o', // checkout do R$49
+  hublaTeste: 'https://hub.la/r/testecompleto', // checkout direto do R$49
   hublaSessao: 'https://hub.la/r/sessaodediagnostico' // 1 clique da sessão
 };
 window.ROTULOS = {
