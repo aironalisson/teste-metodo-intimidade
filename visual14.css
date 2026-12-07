@@ -71,10 +71,6 @@ body{background:#eeeae4}
 .screen.new .btn:not([href])[aria-disabled=true]{opacity:.6;cursor:default}
 .screen.new .stage-status svg,.screen.new .feature-icon svg,.screen.new .cal svg,.screen.new .status-icon svg{flex:none}
 .screen.new .link{display:block}
-.screen.new .reader summary{list-style:none}
-.screen.new .reader summary::-webkit-details-marker{display:none}
-.screen.new .reader summary:after{content:'';display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-left:10px;vertical-align:3px}
-.screen.new .reader[open] summary:after{transform:rotate(225deg);vertical-align:0}
 .tela.visual14-intro{padding:0!important;max-width:440px;gap:0}
 .tela.visual14-intro>.screen{width:100%;min-height:100dvh}
 .screen.new .stage-plan img,.screen.new .cover-hero img{height:auto}

@@ -10,7 +10,7 @@ window.COMPLETO = {
     ],
     "como_responder": "Isso acontece com você?",
     "texto": "Agora, quero conhecer um pouco mais sobre você pra preparar o seu Plano de Mudança no Amor.\n\nVou te apresentar algumas frases sobre situações que talvez façam parte da sua vida.\n\nEnquanto responde, pense não apenas nos seus relacionamentos amorosos, mas também na maneira como você se relaciona com seus amigos, familiares e colegas de trabalho.\n\nNão existe resposta certa ou errada. Quero apenas conhecer um pouco mais de quem você é.",
-    "botao": "PERSONALIZAR MEU PLANO",
+    "botao": "ACESSAR MEU PLANO",
     "rodape": "Suas respostas ficam só entre nós."
   },
   "tela_frase": {

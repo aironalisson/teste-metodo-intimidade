@@ -43,7 +43,7 @@
     } catch (e) { /* começa do zero */ }
   }
 
-  function mostrar(html, classe) { app.innerHTML = '<section class="tela entra' + (classe ? ' ' + classe : '') + '">' + html + '</section>'; window.scrollTo(0, 0); var f = app.querySelector('h1,[data-foco]'); if (f) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); } }
+  function mostrar(html, classe) { var visual=document.getElementById('visual14-css');if(visual)visual.media=classe==='visual14-intro'?'all':'not all'; app.innerHTML = '<section class="tela entra' + (classe ? ' ' + classe : '') + '">' + html + '</section>'; window.scrollTo(0, 0); var f = app.querySelector('h1,[data-foco]'); if (f) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); } }
   function topo(texto, pct, voltar) {
     return '<div class="topo"><div class="topo-linha">' + (voltar ? '<button type="button" class="voltar" data-voltar>‹ Voltar</button>' : '<span></span>') +
       '<span class="contador">' + esc(texto) + '</span></div><div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '"><i style="width:' + pct + '%"></i></div></div>';
@@ -54,18 +54,8 @@
   var voltarPara = null;
 
   function inicio() {
-    var t = T.tela_inicio;
-    voltarPara = null;
-    mostrar(MARCA +
-      '<div style="display:flex;flex-direction:column;gap:10px;margin-top:4px"><span class="selo">' + esc(t.selo) + '</span>' +
-      '<h1 style="font-size:38px;line-height:1.08">' + esc(t.titulo) + '</h1></div>' +
-      '<div class="itens3">' + t.itens.map(function (x, i) { return '<div>' + icone(ICONES[i]) + '<span>' + esc(x) + '</span></div>'; }).join('') + '</div>' +
-      '<div class="exemplo"><span style="font-size:17px;font-weight:700;line-height:1.4">' + esc(t.como_responder) + '</span>' +
-      '<div style="display:flex;flex-direction:column;gap:10px">' + T.escala.map(function (e) { return '<div class="linha"><span>' + esc(e.texto) + '</span>' + pts(e.pontinhos) + '</div>'; }).join('') + '</div></div>' +
-      '<p style="font-size:17px;line-height:1.5" class="suave txt">' + esc(t.texto).replace(/\n/g,'<br>') + '</p>' +
-      '<div class="cresce"></div>' +
-      '<button type="button" class="botao" data-ir="0">' + esc(t.botao) + '</button>' +
-      '<p class="rodape">' + esc(t.rodape) + '</p>', 'inicio');
+    voltarPara=null;
+    mostrar('<div class="screen new stage-v9">'+window.Visual14.brand+window.Visual14.plan()+'</div>','visual14-intro');
   }
 
   function frase(i) {
