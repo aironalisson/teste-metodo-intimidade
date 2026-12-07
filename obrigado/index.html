@@ -47,6 +47,7 @@
   <div id="invalido" class="oculto carregando"><p>Não encontramos esta compra. Confira o link que chegou no seu e-mail.</p></div>
 </main>
 <script src="../config.js"></script>
+<script src="../medicao.js"></script>
 <script src="../comum.js"></script>
 <script>
 (function () {
@@ -65,6 +66,7 @@
   }).then(function (r) {
     $('#espera').classList.add('oculto');
     $('#conteudo').classList.remove('oculto');
+    medirPagina(r.s, 'obrigado', function () { return { comSessao: r.temSessao ? 'sim' : 'nao' }; });
     if (r.nome) $('#titulo').textContent = r.nome + ', está tudo pronto.';
     if(r.linkTeste){$('#fazer').href=r.linkTeste;}else{$('#fazer').removeAttribute('href');$('#fazer').textContent='Acesso em confirmação. Recarregue a página.';}
     if (r.temSessao) {

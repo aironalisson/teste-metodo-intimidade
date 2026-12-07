@@ -57,6 +57,22 @@
 
   // ---------- estado ----------
   var estado = { tela: 'capa', trilha: '', entrada: '', respostas: [], ordem: {} };
+
+  // ---------- medição (painel): tempo ativo por tela, sem respostas ----------
+  var tempoPasso = {}, vistos = {};
+  function visto(passo) {
+    if (vistos[passo] || !window.eventoMedicao) return;
+    vistos[passo] = true;
+    window.eventoMedicao(sessao, 'pergunta_vista', { passo: passo });
+  }
+  if (window.medirPagina) window.medirPagina(sessao, 'teste', function () {
+    var partes = [];
+    Object.keys(tempoPasso).forEach(function (k) { partes.push(k + ':' + tempoPasso[k]); });
+    return { passos: partes.join(',').slice(0, 80) };
+  }, function () {
+    var k = estado.tela === 'formulario' ? 9 : (estado.passo || 0);
+    tempoPasso[k] = (tempoPasso[k] || 0) + 1;
+  });
   var transicao=0, travado=false;
 
   function embaralhar(lista) {
@@ -157,7 +173,7 @@
   }
 
   function formulario() {
-    estado.tela = 'formulario';
+    estado.tela = 'formulario'; visto(9);
     app.innerHTML = '<section class="tela"><div class="topo"><div class="topo-linha"><span>Pergunta 8 de 8</span><span class="contador">Pronto</span></div><div class="barra" aria-hidden="true"><i style="width:100%"></i></div></div>' +
       '<div style="display:flex;flex-direction:column;gap:8px;margin-top:4px"><svg width="34" height="34" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#C9A84C"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
       '<h1 style="font-size:32px;line-height:1.05">O seu resultado está pronto.</h1><p class="sub">Você vê o seu resultado na próxima tela.</p></div>' +
@@ -242,7 +258,7 @@
   function ir(passo, comentario) {
     ++transicao;travado=false;estado.passo = passo;
     if (passo === 0) { estado.tela = 'capa'; capa(); }
-    else if (passo <= 8) { estado.tela = 'pergunta'; pergunta(passo, comentario); }
+    else if (passo <= 8) { estado.tela = 'pergunta'; pergunta(passo, comentario); visto(passo); }
     else analisando();
     try { history.replaceState({ passo: passo }, ''); } catch (e) { /* ignora */ }
   }
@@ -251,7 +267,7 @@
     var alvo = ev.target.closest('[data-comecar],[data-voltar],[data-resp]');
     if (!alvo) return;
     if(travado && !alvo.hasAttribute('data-voltar'))return;
-    if (alvo.hasAttribute('data-comecar')) { ir(1); return; }
+    if (alvo.hasAttribute('data-comecar')) { if (!vistos.inicio && window.eventoMedicao) { vistos.inicio = true; window.eventoMedicao(sessao, 'quiz_inicio', {}); } ir(1); return; }
     if (alvo.hasAttribute('data-voltar')) {
       var p = estado.passo;
       if (p === 1) { estado.entrada = ''; ir(0); }

@@ -46,6 +46,7 @@
 </main>
 
 <script src="../config.js"></script>
+<script src="../medicao.js"></script>
 <script src="../comum.js"></script>
 <script>
 (function () {
@@ -82,6 +83,7 @@
     $('#conteudo').classList.remove('oculto');
     trackVideoV2(montarVideo($('#video'), C.vsl2),r.s,'vsl2');
     etapa(r.s, 13);
+    medirPagina(r.s, 'sessao');
     if (ehHubla()) { guardarSessao(r.s); return; } // na Hubla o botão abre o 1 clique dela
     $('#forma-txt').textContent = r.podeUmClique ? 'no mesmo cartão, sem digitar nada' : 'com Pix, na hora';
     if (!r.podeUmClique) $('#sim').textContent = 'Sim, quero a minha sessão (Pix)';
