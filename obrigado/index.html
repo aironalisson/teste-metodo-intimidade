@@ -25,19 +25,19 @@
 
     <section class="oferta oculto" id="agenda">
       <span class="selo">SUA SESSÃO ESTÁ GARANTIDA</span>
-      <h2>Escolha o dia e o horário da sua sessão</h2>
+      <h2>Escolha o dia e o horário da sua sessão</h2><div id="video3" class="video vertical"></div>
       <a class="botao ouro" id="agendar" href="#">Agendar a minha sessão</a>
       <p class="pequeno" id="zap-linha">Não encontrou um horário bom? Não se preocupe, <a id="zap" target="_blank" rel="noopener" style="color:inherit;font-weight:700">fale direto com o Airon pelo WhatsApp clicando aqui</a>.</p>
     </section>
 
     <section class="oferta">
-      <span class="selo">TESTE COMPLETO + LIVRO</span>
-      <h2>Como faço os outros me amarem</h2>
-      <p class="suave" style="font-size:16px;line-height:1.5">20 frases, em uns 10 minutos. No final, o seu padrão, o livro e o guia do seu padrão em PDF.</p>
-      <a class="botao" id="fazer" href="#">Fazer o meu teste completo</a>
+      <span class="selo">O AMOR QUE EU MEREÇO</span>
+      <h2>Meu Plano de Mudança no Amor</h2>
+      <p class="suave" style="font-size:16px;line-height:1.5">Responda algumas frases para personalizar o seu plano e receber o material e o livro completo.</p>
+      <a class="botao" id="fazer" href="#">PERSONALIZAR MEU PLANO</a>
     </section>
 
-    <section class="bloco">
+    <section class="bloco" id="aula-bloco">
       <span class="selo">AULA DE SEGUNDA</span>
       <p style="font-size:16px;line-height:1.5">Toda segunda, ao meio-dia, aula ao vivo e gratuita. O link chega no grupo do WhatsApp.</p>
       <a class="botao claro" id="grupo" target="_blank" rel="noopener">Entrar no grupo da aula</a>
@@ -66,10 +66,10 @@
     $('#espera').classList.add('oculto');
     $('#conteudo').classList.remove('oculto');
     if (r.nome) $('#titulo').textContent = r.nome + ', está tudo pronto.';
-    $('#fazer').href = r.linkTeste || '#';
+    if(r.linkTeste){$('#fazer').href=r.linkTeste;}else{$('#fazer').removeAttribute('href');$('#fazer').textContent='Acesso em confirmação. Recarregue a página.';}
     if (r.temSessao) {
       try { localStorage.removeItem('funilb-quis-sessao'); } catch (e) { /* ignora */ }
-      $('#agenda').classList.remove('oculto');
+      $('#agenda').classList.remove('oculto');$('#aula-bloco').classList.add('oculto');if(!$('#video3').querySelector('video'))trackVideoV2(montarVideo($('#video3'),C.vsl3),r.s,'vsl3');
       $('#agendar').href = C.agendar + '?p=' + encodeURIComponent(p);
       if (C.whatsappAiron) $('#zap').href = 'https://wa.me/' + C.whatsappAiron + '?text=' + encodeURIComponent('Oi, Airon! Comprei a sessão de diagnóstico, mas não encontrei um horário bom na agenda.');
       else $('#zap-linha').classList.add('oculto');
