@@ -20,10 +20,10 @@
   <div id="conteudo" class="oculto" style="display:flex;flex-direction:column;gap:24px">
     <div style="display:flex;flex-direction:column;gap:8px">
       <span class="selo">SUA COMPRA DEU CERTO</span>
-      <h1 style="font-size:36px;line-height:1.08">O seu teste já está garantido.</h1>
-      <p class="suave" style="font-size:17px;line-height:1.5">Antes de abrir, assista a este vídeo. Ele só aparece agora.</p>
+      <h1 style="font-size:36px;line-height:1.08">O seu plano já está garantido.</h1>
+      <p class="suave" style="font-size:17px;line-height:1.5">Antes de começar, quero te fazer um convite.</p>
     </div>
-    <div class="video" id="video"></div>
+    <div class="video vertical" id="video"></div>
 
     <section class="oferta">
       <span class="selo">SÓ NESTA PÁGINA</span>
@@ -31,13 +31,13 @@
       <p style="font-size:16px;line-height:1.5">Uma conversa ao vivo com o Airon, online, sobre a sua história. Você sai com um plano de ação escrito.</p>
       <div class="itens" id="itens"></div>
       <div class="preco"><strong id="preco">R$197</strong><span class="suave" id="forma-txt" style="font-size:15px"></span></div>
-      <button type="button" class="botao ouro" id="sim">Sim, quero a minha sessão</button>
+      <button type="button" class="botao ouro" id="sim">SIM, QUERO A MINHA SESSÃO</button>
       <div id="pix" style="display:flex;flex-direction:column;gap:12px"></div>
-      <p class="aviso erro oculto" id="erro"></p>
+      <p class="pequeno">Compra em um clique, sujeita à aprovação do cartão.</p><p class="aviso erro oculto" id="erro"></p>
       <button type="button" class="link-simples oculto" id="usar-pix" style="background:none;border:0;cursor:pointer;text-decoration:underline">Pagar com Pix</button>
     </section>
 
-    <a class="link-simples" id="nao" href="#">Agora não, quero só o meu teste</a>
+    <a class="link-simples" id="nao" href="#">NÃO QUERO A SESSÃO</a>
   </div>
 
   <div id="invalido" class="oculto carregando">
@@ -53,9 +53,9 @@
   var C = window.CONFIG;
   var p = '';
   $('#marca').outerHTML = MARCA;
-  ['Um retrato claro de como está a sua vida amorosa hoje', 'Um olhar sobre a sua história e o que te trouxe até aqui', 'Um plano de ação escrito, com os seus próximos passos']
+  ['Um retrato claro de como está a sua vida amorosa hoje', 'Um olhar sobre a sua história e o que te trouxe até aqui', 'Um plano de ação escrito, com os seus próximos passos', 'Livro completo: Os 7 Inimigos do Amor, e a Revolução dos Pequenos Gestos Diários']
     .forEach(function (t) { $('#itens').insertAdjacentHTML('beforeend', '<div class="item">' + ITEM_OK + '<span>' + esc(t) + '</span></div>'); });
-  if (C.aVistaSessao) $('#forma-txt').textContent = 'ou ' + C.aVistaSessao + ' à vista';
+  if (C.aVistaSessao) $('#forma-txt').textContent = 'ou ' + C.aVistaSessao + ' à vista · Total parcelado R$ 238,80';
   $('#preco').innerHTML = C.parcelaSessao ? '<span class="parc">' + esc(C.parcelaSessao[0]) + '</span>' + esc(C.parcelaSessao[1]) : esc(C.precoSessao);
   function erro(m) { var e = $('#erro'); e.textContent = m || ''; e.classList.toggle('oculto', !m); }
 
@@ -80,7 +80,7 @@
     if (r.temSessao) { location.replace('/obrigado/?p=' + encodeURIComponent(p)); return; }
     $('#espera').classList.add('oculto');
     $('#conteudo').classList.remove('oculto');
-    montarVideo($('#video'), C.vsl2);
+    trackVideoV2(montarVideo($('#video'), C.vsl2),r.s,'vsl2');
     etapa(r.s, 13);
     if (ehHubla()) { guardarSessao(r.s); return; } // na Hubla o botão abre o 1 clique dela
     $('#forma-txt').textContent = r.podeUmClique ? 'no mesmo cartão, sem digitar nada' : 'com Pix, na hora';
@@ -122,7 +122,9 @@
       $('#usar-pix').classList.remove('oculto');
     });
   }
+  $('#nao').addEventListener('click',function(){eventoFunilV2(lerSessao(),'sessao_recusada');});
   $('#sim').addEventListener('click', function () {
+    eventoFunilV2(lerSessao(),'sessao_checkout_click');
     if (ehHubla()) {
       try { localStorage.setItem('funilb-quis-sessao', '1'); } catch (e) { /* ignora */ }
       $('#sim').disabled = true; $('#sim').textContent = 'Abrindo...';
