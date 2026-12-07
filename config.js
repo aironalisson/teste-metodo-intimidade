@@ -17,10 +17,10 @@ window.CONFIG = {
   // VSL 1 tem 4 versões: uma por rótulo.
   // Vídeos (720p: o mesmo vídeo do Wix, bem mais leve para o celular)
   // Vazio = sem vídeo (a oferta aparece direto)
-  vsl1: 'https://video.wixstatic.com/video/535e9c_f9f5c29be91147aead41f46c56d830d5/1080p/mp4/file.mp4',
-  vsl2: 'https://video.wixstatic.com/video/535e9c_8f979a413f984e6db90ea166fd9db3d8/1080p/mp4/file.mp4',
-  vsl3: 'https://video.wixstatic.com/video/535e9c_78a15cb701604ccba05bcd9dbf042a2b/1080p/mp4/file.mp4',
-  vsl4: 'https://video.wixstatic.com/video/535e9c_0f61d316cf1242d09ceef44542e4e3b1/1080p/mp4/file.mp4',
+  vsl1: 'https://video.wixstatic.com/video/535e9c_f9f5c29be91147aead41f46c56d830d5/720p/mp4/file.mp4',
+  vsl2: 'https://video.wixstatic.com/video/535e9c_8f979a413f984e6db90ea166fd9db3d8/720p/mp4/file.mp4',
+  vsl3: 'https://video.wixstatic.com/video/535e9c_78a15cb701604ccba05bcd9dbf042a2b/720p/mp4/file.mp4',
+  vsl4: 'https://video.wixstatic.com/video/535e9c_0f61d316cf1242d09ceef44542e4e3b1/720p/mp4/file.mp4',
   precoEm: 0,
   ofertaEm: 0,
   faixa2Em: 0,
