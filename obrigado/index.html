@@ -1,89 +1,20 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>O seu acesso · Método Intimidade</title>
-<meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://www.metodointimidade.com.br">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Lato:wght@400;700&display=swap">
-<link rel="stylesheet" href="../estilo.css">
-</head>
-<body>
-<main class="pagina">
-  <div id="marca"></div>
-  <div id="espera" class="carregando"><div class="giro"></div><p>Carregando o seu acesso...</p></div>
-
-  <div id="conteudo" class="oculto" style="display:flex;flex-direction:column;gap:24px">
-    <div style="display:flex;flex-direction:column;gap:8px">
-      <span class="selo">ACESSO LIBERADO</span>
-      <h1 style="font-size:36px;line-height:1.08" id="titulo">Está tudo pronto.</h1>
-      <p class="suave" style="font-size:17px;line-height:1.5">O link também foi para o seu e-mail, para você não perder.</p>
-    </div>
-
-    <section class="oferta oculto" id="agenda">
-      <span class="selo">SUA SESSÃO ESTÁ GARANTIDA</span>
-      <h2>Escolha o dia e o horário da sua sessão</h2><div id="video3" class="video vertical"></div>
-      <a class="botao ouro" id="agendar" href="#">Agendar a minha sessão</a>
-      <p class="pequeno" id="zap-linha">Não encontrou um horário bom? Não se preocupe, <a id="zap" target="_blank" rel="noopener" style="color:inherit;font-weight:700">fale direto com o Airon pelo WhatsApp clicando aqui</a>.</p>
-    </section>
-
-    <section class="oferta">
-      <span class="selo">O AMOR QUE EU MEREÇO</span>
-      <h2>Meu Plano de Mudança no Amor</h2>
-      <p class="suave" style="font-size:16px;line-height:1.5">Responda algumas frases para personalizar o seu plano e receber o material e o livro completo.</p>
-      <a class="botao" id="fazer" href="#">PERSONALIZAR MEU PLANO</a>
-    </section>
-
-    <section class="bloco" id="aula-bloco">
-      <span class="selo">AULA DE SEGUNDA</span>
-      <p style="font-size:16px;line-height:1.5">Toda segunda, ao meio-dia, aula ao vivo e gratuita. O link chega no grupo do WhatsApp.</p>
-      <a class="botao claro" id="grupo" target="_blank" rel="noopener">Entrar no grupo da aula</a>
-    </section>
-  </div>
-
-  <div id="invalido" class="oculto carregando"><p>Não encontramos esta compra. Confira o link que chegou no seu e-mail.</p></div>
-</main>
-<script src="../config.js"></script>
-<script src="../medicao.js"></script>
-<script src="../comum.js"></script>
-<script>
-(function () {
-  'use strict';
-  var C = window.CONFIG, p = '', voltas = 0;
-  $('#marca').outerHTML = MARCA;
-  $('#grupo').href = C.grupoAula;
-  acharPedido().then(function (achado) {
-    p = achado;
-    if (!p) { $('#espera').classList.add('oculto'); $('#invalido').classList.remove('oculto'); return; }
-    mostrar();
-  });
-  function mostrar() {
-  esperarPago(p, function (r) {
-    if (r.status === 'invalido' || r.status === 'estornado') { $('#espera').classList.add('oculto'); $('#invalido').classList.remove('oculto'); }
-  }).then(function (r) {
-    $('#espera').classList.add('oculto');
-    $('#conteudo').classList.remove('oculto');
-    medirPagina(r.s, 'obrigado', function () { return { comSessao: r.temSessao ? 'sim' : 'nao' }; });
-    if (r.nome) $('#titulo').textContent = r.nome + ', está tudo pronto.';
-    if(r.linkTeste){$('#fazer').href=r.linkTeste;}else{$('#fazer').removeAttribute('href');$('#fazer').textContent='Acesso em confirmação. Recarregue a página.';}
-    if (r.temSessao) {
-      try { localStorage.removeItem('funilb-quis-sessao'); } catch (e) { /* ignora */ }
-      $('#agenda').classList.remove('oculto');$('#aula-bloco').classList.add('oculto');if(!$('#video3').querySelector('video'))trackVideoV2(montarVideo($('#video3'),C.vsl3),r.s,'vsl3');
-      $('#agendar').href = C.agendar + '?p=' + encodeURIComponent(p);
-      if (C.whatsappAiron) $('#zap').href = 'https://wa.me/' + C.whatsappAiron + '?text=' + encodeURIComponent('Oi, Airon! Comprei a sessão de diagnóstico, mas não encontrei um horário bom na agenda.');
-      else $('#zap-linha').classList.add('oculto');
-    } else {
-      // voltou da Hubla depois do 1 clique da sessão: o aviso de pagamento pode levar alguns segundos
-      var quis = false;
-      try { quis = localStorage.getItem('funilb-quis-sessao') === '1'; } catch (e) { /* ignora */ }
-      if (quis && ++voltas < 20) setTimeout(function () { mostrar(); }, 4000);
-    }
-  });
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>O seu acesso · Método Intimidade</title><link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="../visual14.css"></head><body><main class="screen new stage-v9" id="pagina"><div id="marca"></div><div id="espera" class="carregando"><div class="giro"></div><p id="espera-txt">Carregando o seu acesso...</p></div><div id="conteudo" class="oculto"></div><div id="invalido" class="oculto carregando"><p>Não encontramos esta compra. Confira o link que chegou no seu e-mail.</p></div></main><script src="../config.js"></script><script src="../medicao.js"></script><script src="../comum.js"></script><script src="../visual14.js"></script><script>(function(){'use strict';var C=window.CONFIG,p='',voltas=0,shown=null,root=$('#conteudo');
+$('#marca').outerHTML=Visual14.brand;
+acharPedido().then(function(achado){p=achado;if(!p){$('#espera').classList.add('oculto');$('#invalido').classList.remove('oculto');return;}mostrar();});
+function mostrar(){esperarPago(p,function(r){if(r.status==='invalido'||r.status==='estornado'){$('#espera').classList.add('oculto');$('#invalido').classList.remove('oculto');}}).then(function(r){
+  var withSession=!!r.temSessao;$('#espera').classList.add('oculto');$('#invalido').classList.add('oculto');
+  if(shown!==withSession){shown=withSession;root.innerHTML=withSession?Visual14.booking():Visual14.aula(true);
+    root.classList.remove('oculto');trackVideoV2($('#vsl'+(withSession?3:4)),r.s,withSession?'vsl3':'vsl4');
+    if(withSession&&r.nome){var h=root.querySelector('h1');if(h)h.textContent=r.nome+', está tudo pronto.';}
+    Visual14.linkAction(root,'agenda',C.agendar+'?p='+encodeURIComponent(p));
+    Visual14.linkAction(root,'whatsapp',C.grupoAula,true);
+    root.querySelectorAll('[data-action="whatsapp"]').forEach(function(a){a.onclick=function(){eventoFunilV2(r.s,'grupo_whatsapp_click');};});
+    var zap=root.querySelector('.stage-help a');if(zap&&C.whatsappAiron){zap.href='https://wa.me/'+C.whatsappAiron+'?text='+encodeURIComponent('Olá, Airon! Comprei a sessão e gostaria de ajuda para agendar.');}
+    else if(zap){zap.closest('.stage-help').classList.add('oculto');}
+    medirPagina(r.s,'obrigado',function(){return {comSessao:shown?'sim':'nao'};});
   }
-})();
-</script>
-</body>
-</html>
+  Visual14.linkAction(root,'plan',r.linkTeste||'');
+  if(withSession){try{localStorage.removeItem('funilb-quis-sessao');}catch(e){}}
+  else{var quis=false;try{quis=localStorage.getItem('funilb-quis-sessao')==='1';}catch(e){}if(quis&&++voltas<20)setTimeout(mostrar,4000);}
+});}
+})();</script></body></html>
