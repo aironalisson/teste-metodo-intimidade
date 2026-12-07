@@ -3,8 +3,8 @@ window.CONFIG = {
   api: 'https://www.metodointimidade.com.br/_functions/',
   pixel: '901077246011978',
   stripePk: 'pk_test_51UEX3ULInxjsICOiAjri4QopaAQyhHcuIFYPz01VuGYyiUZgGZjDg8ZMYRgiMYniPiBQRF7nHOut6gWae5bwWXSG00OI2dZQuT',
-  preco: 'R$49',
-  precoSessao: 'R$197',
+  preco: 'R$48,14',
+  precoSessao: 'R$195,00',
   // Preço mostrado nas ofertas (só parcelado, como está na Hubla)
   parcelaTeste: ['10x de', 'R$5,70'],
   parcelaSessao: ['12x de', 'R$19,90'],
@@ -17,17 +17,13 @@ window.CONFIG = {
   // VSL 1 tem 4 versões: uma por rótulo.
   // Vídeos (720p: o mesmo vídeo do Wix, bem mais leve para o celular)
   // Vazio = sem vídeo (a oferta aparece direto)
-  vsl1: {
-    migalhas: 'https://video.wixstatic.com/video/535e9c_9a7de08214af478c955c445967f289f0/720p/mp4/file.mp4',
-    'carrega-tudo': 'https://video.wixstatic.com/video/535e9c_76cb8f72f01a45dba50d5e71d57502af/720p/mp4/file.mp4',
-    invisivel: 'https://video.wixstatic.com/video/535e9c_25c3b66950fc4d69ab20b2c3bd93478d/720p/mp4/file.mp4',
-    'coracao-fechado': 'https://video.wixstatic.com/video/535e9c_d352c75f90774d248d968871320f6847/720p/mp4/file.mp4'
-  },
-  vsl2: 'https://video.wixstatic.com/video/535e9c_3698799c6a4c45c3a54015bb874464de/720p/mp4/file.mp4',
-  vsl3: 'https://video.wixstatic.com/video/535e9c_83cf8f5bc8704905ae48e768dbe290b1/720p/mp4/file.mp4',
-  precoEm: 268, // 4:28: o preço aparece no cartão quando o Airon fala dele
-  faixa2Em: 0, // segundo em que abre a faixa "O que o seu resultado significa" (0 = no fim do vídeo)
-  ofertaEm: 195, // segundo do vídeo em que o cartão da oferta aparece (3:15, quando o Airon começa a falar do teste e do livro)
+  vsl1: 'https://video.wixstatic.com/video/535e9c_f9f5c29be91147aead41f46c56d830d5/1080p/mp4/file.mp4',
+  vsl2: 'https://video.wixstatic.com/video/535e9c_8f979a413f984e6db90ea166fd9db3d8/1080p/mp4/file.mp4',
+  vsl3: 'https://video.wixstatic.com/video/535e9c_78a15cb701604ccba05bcd9dbf042a2b/1080p/mp4/file.mp4',
+  vsl4: 'https://video.wixstatic.com/video/535e9c_0f61d316cf1242d09ceef44542e4e3b1/1080p/mp4/file.mp4',
+  precoEm: 0,
+  ofertaEm: 0,
+  faixa2Em: 0,
   // Onde ela paga: 'stripe' (pagamento dentro do site) ou 'hubla' (checkout da Hubla)
   pagamento: 'hubla',
   hublaTeste: 'https://hub.la/r/testecompleto', // checkout direto do R$49
