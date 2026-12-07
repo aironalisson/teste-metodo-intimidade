@@ -4,7 +4,7 @@
   var C = window.CONFIG, T = window.COMPLETO, CALC = window.CALCULO;
   var app = document.getElementById('app');
   var a = (new URLSearchParams(location.search).get('a') || '').replace(/[^a-f0-9]/gi, '');
-  var CHAVE = 'completo-' + a;
+  var CHAVE = 'completo-v2-' + a;
   var estado = { nome: '', respostas: new Array(20).fill(null), final: '', ordemFinal: null, links: null, resultado: null };
 
   var MARCA = '<div class="marca"><svg width="30" height="19" viewBox="0 0 46 28" aria-hidden="true"><circle cx="16" cy="14" r="11.5" fill="none" stroke="#C9A84C" stroke-width="2.5"/><circle cx="30" cy="14" r="11.5" fill="none" stroke="#C9A84C" stroke-width="2.5"/></svg><span>MÉTODO INTIMIDADE</span></div>';
@@ -58,11 +58,11 @@
     voltarPara = null;
     mostrar(MARCA +
       '<div style="display:flex;flex-direction:column;gap:10px;margin-top:4px"><span class="selo">' + esc(t.selo) + '</span>' +
-      '<h1 style="font-size:38px;line-height:1.08">' + esc(comNome(t.titulo, 'Vamos descobrir como você conquista o amor.')) + '</h1></div>' +
+      '<h1 style="font-size:38px;line-height:1.08">' + esc(t.titulo) + '</h1></div>' +
       '<div class="itens3">' + t.itens.map(function (x, i) { return '<div>' + icone(ICONES[i]) + '<span>' + esc(x) + '</span></div>'; }).join('') + '</div>' +
       '<div class="exemplo"><span style="font-size:17px;font-weight:700;line-height:1.4">' + esc(t.como_responder) + '</span>' +
       '<div style="display:flex;flex-direction:column;gap:10px">' + T.escala.map(function (e) { return '<div class="linha"><span>' + esc(e.texto) + '</span>' + pts(e.pontinhos) + '</div>'; }).join('') + '</div></div>' +
-      '<p style="font-size:17px;line-height:1.5" class="suave txt">' + esc(t.texto) + '</p>' +
+      '<p style="font-size:17px;line-height:1.5" class="suave txt">' + esc(t.texto).replace(/\n/g,'<br>') + '</p>' +
       '<div class="cresce"></div>' +
       '<button type="button" class="botao" data-ir="0">' + esc(t.botao) + '</button>' +
       '<p class="rodape">' + esc(t.rodape) + '</p>', 'inicio');
@@ -148,7 +148,7 @@
     var A = T.analisando;
     voltarPara = null;
     var local = CALC.calcular(estado.respostas, estado.final);
-    var envio = enviar().then(function (r) { estado.links = r; estado.resultado = r.resultado; }, function () { estado.resultado = { padrao: local.padrao, nivel: local.nivel }; });
+    var envio = enviar().then(function (r) { estado.links = r; estado.resultado = r.resultado;try{localStorage.removeItem(CHAVE);}catch(e){} }, function () { estado.resultado = { padrao: local.padrao, nivel: local.nivel }; });
     mostrar(MARCA +
       '<div class="cresce"></div>' +
       '<div class="anel" role="img" aria-label="' + esc(A.titulo) + '"><svg width="150" height="150" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="66" fill="none" stroke="#EFE9DF" stroke-width="8"/><circle id="arco" cx="75" cy="75" r="66" fill="none" stroke="#C9A84C" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 415" transform="rotate(-90 75 75)"/></svg><span id="pct" aria-hidden="true">0%</span></div>' +
@@ -177,55 +177,13 @@
   }
 
   function resultado() {
-    var R = T.resultado, F = R.textos_fixos, r = estado.resultado;
-    var P = R.padroes.filter(function (p) { return p.codigo === r.padrao; })[0];
-    var I = R.intensidade.filter(function (x) { return x.nivel === r.nivel; })[0];
-    var L = estado.links || {};
-    var nomePadrao = P.nome;
-    voltarPara = null;
-    var niveis = ''; for (var k = 1; k <= 3; k++) niveis += '<i' + (k <= r.nivel ? ' class="c"' : '') + '></i>';
-    var semLinks = !L.livro;
-    mostrar(MARCA +
-      '<div class="res-topo"><span class="selo">' + esc(F.selo) + '</span>' +
-      '<span style="font-size:18px;line-height:1.4" class="suave">' + esc(comNome(F.abertura, maiuscula(F.abertura.replace('{Nome}, ', '')))) + '</span>' +
-      '<h1>' + esc(nomePadrao) + '</h1>' +
-      '<div class="aneis" aria-hidden="true"><i></i>' + ANEIS + '<i></i></div></div>' +
-      '<div class="cartao"><span class="selo">' + esc(F.titulo_intensidade) + '</span>' +
-      '<div class="niveis" role="img" aria-label="Nível ' + r.nivel + ' de 3">' + niveis + '</div>' +
-      '<span style="font-size:17px;font-weight:700">' + esc(I.texto) + '</span></div>' +
-      '<div class="citacao"><span class="aspas" aria-hidden="true">“</span><p>' + esc(P.frase) + '</p></div>' +
-      '<p class="texto">' + esc(P.texto) + '</p>' +
-      '<p class="texto" style="font-weight:700;line-height:1.5">' + esc(F.fecho) + '</p>' +
-      // livro
-      '<div class="bloco"><div style="display:flex;gap:18px;align-items:center">' +
-      '<div class="capa-livro" aria-hidden="true"><div><svg width="30" height="19" viewBox="0 0 46 28"><circle cx="16" cy="14" r="11.5" fill="none" stroke="#C9A84C" stroke-width="2.5"/><circle cx="30" cy="14" r="11.5" fill="none" stroke="#C9A84C" stroke-width="2.5"/></svg><span style="font-family:\'Cormorant Garamond\',Georgia,serif;font-weight:600;font-size:17px;line-height:1.1;color:#fff">Como faço você me amar?</span><span style="font-family:Cinzel,serif;font-size:8px;letter-spacing:.14em;color:#C9A84C">AIRON PEREIRA</span></div></div>' +
-      '<div style="display:flex;flex-direction:column;gap:6px"><span class="selo" style="letter-spacing:.14em">' + esc(F.livro.selo) + '</span>' +
-      '<h2 style="font-size:24px;line-height:1.1">' + esc(F.livro.titulo) + '</h2>' +
-      '<span style="font-size:16px;line-height:1.45" class="suave">' + esc(F.livro.texto.replace('{padrao}', nomePadrao)) + '</span></div></div>' +
-      (semLinks ? '<button type="button" class="botao" data-recarregar>' + esc(F.livro.botao) + '</button>'
-        : '<a class="botao" href="' + esc(L.livro) + '" target="_blank" rel="noopener">' + esc(F.livro.botao) + '</a>') + '</div>' +
-      // guia
-      '<div class="bloco" style="padding:20px;gap:14px"><div style="display:flex;gap:14px;align-items:center"><span class="icone-quadro">' + icone('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12v6M9 15l3 3 3-3"/>') + '</span>' +
-      '<div style="display:flex;flex-direction:column;gap:2px"><span class="selo" style="letter-spacing:.14em">' + esc(F.guia.selo) + '</span>' +
-      '<span style="font-size:17px;font-weight:700;line-height:1.3">' + esc(F.guia.titulo.replace('{padrao}', nomePadrao)) + '</span></div></div>' +
-      (semLinks ? '<button type="button" class="botao contorno" data-recarregar>' + esc(F.guia.botao) + '</button>'
-        : '<a class="botao contorno" href="' + esc(L.guia) + '" target="_blank" rel="noopener">' + esc(F.guia.botao) + '</a>') + '</div>' +
-      (semLinks ? '<p class="aviso" id="aviso-links">A sua internet oscilou. Toque no botão de novo para liberar o livro e o guia.</p>' : '') +
-      // aula
-      '<div class="bloco bege"><span class="selo" style="letter-spacing:.14em">' + esc(F.aula.selo) + '</span>' +
-      '<h2 style="font-size:26px;line-height:1.15">' + esc(F.aula.titulo) + '</h2>' +
-      '<span style="font-size:17px;line-height:1.5" class="suave">' + esc(F.aula.texto) + '</span>' +
-      '<a class="botao claro" style="margin-top:4px" href="' + esc(L.grupo || C.grupoAula) + '" target="_blank" rel="noopener">' + esc(F.aula.botao) + '</a></div>' +
-      '<p class="rodape">' + esc(F.rodape) + '</p>');
-    app.querySelectorAll('[data-recarregar]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        b.disabled = true;
-        var pedir = estado.respostas.every(function (x) { return x !== null; }) && estado.final
-          ? enviar() : tentar(function () { return api('GET', 'completo', { a: a }); }, 3);
-        pedir.then(function (r) { if (r && r.livro) { estado.links = r; estado.resultado = r.resultado || estado.resultado; resultado(); } else b.disabled = false; })
-          .catch(function () { b.disabled = false; });
-      });
-    });
+    var R=T.resultado,r=estado.resultado||{},L=estado.links||{},P=R.padroes.find(function(p){return p.codigo===r.padrao||(r.padrao==='organizador'&&p.codigo==='controlador');});
+    if(!P)return msg('Não conseguimos preparar o seu plano agora. Abra seu link novamente.');
+    voltarPara=null;
+    // Não liberar o guia antigo como se fosse o plano novo. O backend v2 deve fornecer a rota de download verificada.
+    var temSessao=L.temSessao===true;
+    mostrar(MARCA+'<div class="res-topo"><span class="selo">SEU PLANO ESTÁ PRONTO</span><h1>'+esc(P.nome)+'</h1><p class="suave">Seu Padrão de Conquista de Amor</p></div><div class="citacao"><p>'+esc(P.frase)+'</p></div><p class="texto">O seu plano reúne orientações personalizadas e dez exercícios para começar a fazer diferente.</p><div class="bloco"><span class="selo">SEU PLANO PERSONALIZADO</span><h2>Meu Plano de Mudança no Amor</h2><button class="botao" data-download="plano">BAIXAR MEU PLANO</button></div><div class="bloco"><span class="selo">LIVRO COMPLETO</span><h2>Como faço você me amar?</h2><button class="botao contorno" data-download="livro">LER O LIVRO</button></div>'+(temSessao?'<div class="bloco bege"><h2>Sua sessão está garantida</h2><a class="botao" href="'+esc(C.agendar)+'" target="_blank" rel="noopener">AGENDAR MINHA SESSÃO</a><h2>Seu livro de presente</h2><p>Os 7 Inimigos do Amor, e a Revolução dos Pequenos Gestos Diários</p><button class="botao contorno" data-download="bonus">LER O LIVRO</button></div>':L.temSessao===false?'<div class="bloco bege"><h2>Aula gratuita de segunda</h2><p>Ao vivo, às 12h. O link chega no grupo do WhatsApp.</p><a class="botao" href="'+esc(C.grupoAula)+'" target="_blank" rel="noopener">QUERO PARTICIPAR DA AULA GRATUITA</a></div>':'')+'<p class="aviso" id="aviso-download" role="status"></p><p class="rodape">Material autoral de reflexão. Não é diagnóstico psicológico.</p>');
+    app.querySelectorAll('[data-download]').forEach(function(b){b.onclick=function(){var tipo=b.dataset.download;b.disabled=true;var aviso=document.getElementById('aviso-download');aviso.textContent='Verificando o seu acesso...';api('POST','downloadPlano',{a:a,tipo:tipo}).then(function(d){if(!d||!d.ok||!d.url)throw Error('acesso');var u=new URL(d.url);if(u.protocol!=='https:')throw Error('url');aviso.textContent='';location.href=u.href;}).catch(function(){aviso.textContent='Não conseguimos liberar este arquivo agora. Confira seu acesso ou tente novamente.';}).finally(function(){b.disabled=false;});};});
   }
 
   // ---------- cliques gerais ----------
