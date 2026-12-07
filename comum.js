@@ -79,9 +79,9 @@
   window.lerSessao = function () { try { return localStorage.getItem('funilb-s') || ''; } catch (e) { return ''; } };
   // Link do checkout da Hubla levando a sessão do teste grátis (volta no aviso de pagamento) e as UTMs
   window.linkHubla = function (base, s) {
-    var u = new URL(base), q = new URLSearchParams(location.search);
+    var u = new URL(base), q = new URLSearchParams(location.search);var orig={};try{orig=JSON.parse(sessionStorage.getItem('teste_origem')||'{}');}catch(e){}
     if (s) u.searchParams.set('sck', s);
-    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(function (k) { if (q.get(k)) u.searchParams.set(k, q.get(k)); });
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(function (k) { if (q.get(k)||orig[k]) u.searchParams.set(k, q.get(k)||orig[k]); });
     return u.toString();
   };
   // Acha o pedido: pelo ?p= da URL ou, voltando da Hubla, pela sessão guardada no navegador
@@ -126,3 +126,7 @@
     return v;
   };
 })();
+
+// Eventos adicionais: contrato a implementar no Wix; não inclui respostas nem telefone.
+window.eventoFunilV2=function(s,n,d){if(!s)return;var corpo=JSON.stringify({sessao:s,event:n,dados:d||{},versao:2});try{fetch(window.CONFIG.api+'funilv2',{method:'POST',headers:{'Content-Type':'text/plain'},body:corpo,keepalive:true}).catch(function(){});}catch(e){}};
+window.trackVideoV2=function(v,s,n,ab){if(!v)return;var started=false,seen={};function ev(tipo,extra){window.eventoFunilV2(s,'video_'+tipo,Object.assign({video:n,variante:ab||''},extra||{}));}v.addEventListener('play',function(){ev(started?'retomar':'iniciar',{segundo:Math.floor(v.currentTime)});started=true;});v.addEventListener('pause',function(){if(!v.ended)ev('pausar',{segundo:Math.floor(v.currentTime)});});v.addEventListener('seeked',function(){ev('seek',{segundo:Math.floor(v.currentTime)});});v.addEventListener('timeupdate',function(){if(!isFinite(v.duration)||v.duration<=0)return;var pct=Math.floor(v.currentTime/v.duration*100);[25,50,75,90].forEach(function(p){if(pct>=p&&!seen[p]){seen[p]=true;ev('marco_posicao',{percentual:p});}});});v.addEventListener('ended',function(){ev('fim');});};
