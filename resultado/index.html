@@ -10,7 +10,7 @@ $('#espera').classList.add('oculto');root.classList.remove('oculto');guardarSess
 var aq=new URLSearchParams({s:s,r:rotulo,trilha:trilha});if(f)aq.set('f',f);
 Visual14.linkAction(root,'classFree','/aula/?'+aq.toString());
 eventoFunilV2(s,'resultado_visto',{dor:k,variante:ab});
-var o=$('#oferta');if('IntersectionObserver'in window){var obs=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){eventoFunilV2(s,'oferta_vista',{dor:k,variante:ab});obs.disconnect();}},{threshold:0.1});obs.observe(o);}
+var o=$('#offer');if('IntersectionObserver'in window){var obs=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){eventoFunilV2(s,'oferta_vista',{dor:k,variante:ab});obs.disconnect();}},{threshold:0.1});obs.observe(o);}
 var buttons=root.querySelectorAll('[data-action="buy"]');
 function resetBuy(){buttons.forEach(function(b){b.disabled=false;b.textContent='QUERO VIVER O AMOR QUE MEREÇO';});}
 buttons.forEach(function(b){b.onclick=function(){eventoFunilV2(s,'checkout_click',{dor:k,variante:ab});guardarSessao(s);buttons.forEach(function(x){x.disabled=true;x.textContent='Abrindo o pagamento...';});location.href=linkHubla(C.hublaTeste,s);};});
