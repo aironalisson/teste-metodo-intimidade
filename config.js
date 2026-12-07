@@ -26,7 +26,7 @@ window.CONFIG = {
   faixa2Em: 0,
   // Onde ela paga: 'stripe' (pagamento dentro do site) ou 'hubla' (checkout da Hubla)
   pagamento: 'hubla',
-  hublaTeste: 'https://hub.la/r/testecompleto', // checkout direto do R$49
+  hublaTeste: 'https://hub.la/r/oamorqueeumereco', // checkout direto do R$49
   hublaSessao: 'https://hub.la/r/sessaodediagnostico' // 1 clique da sessão
 };
 window.ROTULOS = {
