@@ -56,3 +56,6 @@ p{margin:0}
 .modal{position:fixed;inset:0;background:rgba(26,23,20,.55);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:16px}
 .modal .caixa{width:100%;max-width:430px;background:#fff;border-radius:20px;padding:24px 20px;display:flex;flex-direction:column;gap:14px}
 @media (max-width:360px){h1{font-size:40px}}
+
+.video.vertical{width:100%;max-width:320px;min-width:0;margin:0 auto;aspect-ratio:9/16}.video.vertical video{width:100%;height:100%;object-fit:contain;max-height:none}.texto-resultado{font-size:17px;line-height:1.65;display:flex;flex-direction:column;gap:14px}.insight-resultado{font-family:'Cormorant Garamond',Georgia,serif;font-size:27px;line-height:1.2;color:var(--ouro-escuro);font-weight:600}.autor-v2{display:flex;align-items:center;gap:14px}.autor-v2 img{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:center 33%}.oferta-v2{background:var(--cartao)}.oferta-v2 h2{font-size:35px}.oferta-v2 h3{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:27px;line-height:1.12}.oferta-v2 p{line-height:1.55}.cta-sec{font-size:15px}.aparece-quiz{animation:aparece .4s ease both}
+@media(prefers-reduced-motion:reduce){.aparece,.aparece-quiz{animation:none}}
