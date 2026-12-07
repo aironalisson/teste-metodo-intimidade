@@ -78,7 +78,10 @@ p{margin:0}
 .aviso.on{display:block}
 @media (max-width:360px){.capa h1{font-size:36px}.pergunta h1{font-size:27px}}
 @media (max-height:680px){.capa h1{font-size:34px}.sub{font-size:16px;line-height:1.45}.voltar{min-height:40px}.topo{gap:6px}}
-.comentario-quiz{text-align:center;font-size:20px;line-height:1.55;margin:16px 0 24px;padding:12px 2px;white-space:normal}.comentario-quiz strong{display:block;color:#8A6514;font-weight:700;margin-top:8px}.aparece-quiz{animation:revelar .4s ease both}@keyframes revelar{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.aparece-quiz{animation:none}}</style>
+.comentario-quiz{text-align:center;font-size:20px;line-height:1.55;margin:16px 0 24px;padding:12px 2px;white-space:normal}.comentario-quiz strong{display:block;color:#8A6514;font-weight:700;margin-top:8px}.aparece-quiz{animation:revelar .4s ease both}@keyframes revelar{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.aparece-quiz{animation:none}}
+/* pergunta que não cabe na tela: compacta (o app.js liga estas classes só quando precisa) */
+.apertado{gap:8px;padding-top:10px;padding-bottom:10px}.apertado .comentario-quiz{font-size:16px;line-height:1.4;margin:2px 0 4px;padding:0}.apertado .comentario-quiz strong{margin-top:4px}.apertado h1{font-size:23px!important;line-height:1.12}.apertado #nova-pergunta{gap:10px!important}.apertado .rodape{display:none}.apertado .sub{font-size:15px!important}.apertado .frase{padding:11px 44px 11px 14px;font-size:18px}.apertado .frases{gap:8px}.apertado .grade{gap:8px}.apertado .opcao .txt{font-size:14px;padding:7px 9px}
+.apertado2 .comentario-quiz{font-size:15px;line-height:1.35}.apertado2 h1{font-size:21px!important}.apertado2 .frase{padding:9px 40px 9px 12px;font-size:16.5px;line-height:1.18}.apertado2 .opcao .txt{font-size:13px;padding:6px 8px;line-height:1.25}.apertado2 .topo{gap:4px}.apertado2 .voltar{min-height:36px}</style>
 </head>
 <body>
 <main id="app" aria-live="polite"></main>

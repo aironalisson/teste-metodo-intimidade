@@ -70,7 +70,7 @@
     Object.keys(tempoPasso).forEach(function (k) { partes.push(k + ':' + tempoPasso[k]); });
     return { passos: partes.join(',').slice(0, 80) };
   }, function () {
-    var k = estado.tela === 'formulario' ? 9 : (estado.passo || 0);
+    var k = estado.tela === 'transicao' ? 9 : (estado.passo || 0);
     tempoPasso[k] = (tempoPasso[k] || 0) + 1;
   });
   var transicao=0, travado=false;
@@ -111,6 +111,27 @@
   }
 
   // passo 1 = entrada; passos 2..8 = perguntas 1..7 da trilha
+  // Faz a pergunta caber na tela do celular sem rolar: primeiro compacta textos e
+  // espaços, depois diminui as fotos (ou as frases) só o quanto for preciso.
+  function sobra() { var t = app.querySelector('.tela.pergunta'); return t ? t.scrollHeight - window.innerHeight : 0; }
+  function encaixar() {
+    var tela = app.querySelector('.tela.pergunta');
+    if (!tela) return;
+    tela.classList.remove('apertado', 'apertado2');
+    Array.prototype.forEach.call(tela.querySelectorAll('.opcao .foto,.opcao .cena'), function (f) { f.style.height = ''; });
+    if (sobra() <= 0) return;
+    tela.classList.add('apertado');
+    if (sobra() <= 0) return;
+    var fotos = tela.querySelectorAll('.opcao .foto,.opcao .cena');
+    if (fotos.length) {
+      var atual = fotos[0].getBoundingClientRect().height;
+      var nova = Math.max(56, Math.floor(atual - Math.ceil(sobra() / 2)) - 2);
+      Array.prototype.forEach.call(fotos, function (f) { f.style.height = nova + 'px'; });
+    }
+    if (sobra() > 0) tela.classList.add('apertado2');
+  }
+  window.addEventListener('resize', function () { if (estado.tela === 'pergunta') encaixar(); });
+
   function pergunta(passo, comentario) {
     var p, respostas, ehEntrada = passo === 1;
     if (ehEntrada) { p = T.entrada; respostas = p.respostas; }
@@ -137,7 +158,7 @@
     h += '</div><div class="cresce"></div><p class="rodape" style="font-size:15px">Suas respostas ficam só entre nós.</p></section>';
     app.innerHTML = h;
     var bloco=document.getElementById('nova-pergunta');
-    if(comentario){bloco.style.display='none';var t=++transicao;setTimeout(function(){if(t!==transicao)return;bloco.hidden=false;bloco.style.display='flex';bloco.classList.add('aparece-quiz');travado=false;},2000);}else{travado=false;}
+    if(comentario){bloco.style.display='none';var t=++transicao;setTimeout(function(){if(t!==transicao)return;bloco.hidden=false;bloco.style.display='flex';bloco.classList.add('aparece-quiz');encaixar();travado=false;},2000);}else{travado=false;encaixar();}
     ligarFotos();
     // já baixa as imagens da próxima pergunta
     var prox = ehEntrada ? null : perguntasDaTrilha()[passo - 1];
@@ -162,9 +183,9 @@
   function realce(s){var parts=String(s).match(/[^.!?]+[.!?]+\s*|[^.!?]+$/g)||[s];var last=parts.pop();return esc(parts.join(''))+'<strong>'+esc(last)+'</strong>';}
   var LINHAS = [];
   function analisando() {
-    estado.tela='transicao';travado=true;
-    app.innerHTML='<section class="tela analise">'+MARCA+'<div class="cresce"></div><h1>Agora entendo melhor o que você está vivendo.</h1><p class="sub">Pelas suas respostas, consegui entender o que mais te machuca no amor e o que você gostaria de mudar.</p><p class="sub">Quero te mostrar por onde começar para que sua história não precise continuar sendo a mesma.</p><button type="button" class="botao" id="ver-resultado" style="visibility:hidden">QUERO VER MEU RESULTADO</button><div class="cresce"></div></section>';
-    var t=++transicao;setTimeout(function(){if(t!==transicao)return;var b=document.getElementById('ver-resultado');if(!b)return;b.style.visibility='visible';b.classList.add('aparece-quiz');b.onclick=formulario;travado=false;},2000);window.scrollTo(0,0);
+    estado.tela='transicao';travado=true;visto(9);
+    app.innerHTML='<section class="tela analise">'+MARCA+'<div class="cresce"></div><h1>Agora entendo melhor o que você está vivendo.</h1><p class="sub">Pelas suas respostas, consegui entender o que mais te machuca no amor e o que você gostaria de mudar.</p><p class="sub">Quero te mostrar por onde começar para que sua história não precise continuar sendo a mesma.</p><button type="button" class="botao" id="ver-resultado" style="visibility:hidden">QUERO VER MEU RESULTADO</button><p class="aviso" id="aviso"></p><div class="cresce"></div></section>';
+    var t=++transicao;setTimeout(function(){if(t!==transicao)return;var b=document.getElementById('ver-resultado');if(!b)return;b.style.visibility='visible';b.classList.add('aparece-quiz');b.onclick=enviar;travado=false;},2000);window.scrollTo(0,0);
   }
   function icone(feito) {
     return feito
@@ -172,50 +193,15 @@
       : '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#E8E1D6" stroke-width="3"/></svg>';
   }
 
-  function formulario() {
-    estado.tela = 'formulario'; visto(9);
-    app.innerHTML = '<section class="tela"><div class="topo"><div class="topo-linha"><span>Pergunta 8 de 8</span><span class="contador">Pronto</span></div><div class="barra" aria-hidden="true"><i style="width:100%"></i></div></div>' +
-      '<div style="display:flex;flex-direction:column;gap:8px;margin-top:4px"><svg width="34" height="34" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#C9A84C"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-      '<h1 style="font-size:32px;line-height:1.05">O seu resultado está pronto.</h1><p class="sub">Você vê o seu resultado na próxima tela.</p></div>' +
-      '<form id="form" novalidate style="display:flex;flex-direction:column;gap:14px">' +
-      '<label class="campo" id="c-nome"><span>Seu primeiro nome</span><span class="entrada"><input id="nome" name="nome" autocomplete="given-name" placeholder="Ex.: Ana" maxlength="40" required></span><span class="msg-erro">Digite o seu primeiro nome.</span></label>' +
-      '<label class="campo" id="c-zap"><span>Seu WhatsApp com DDD</span><span class="entrada"><span class="ddi">+55</span><input id="zap" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(11) 90000-0000" maxlength="16" required></span><span class="msg-erro">Confira o DDD e o número do WhatsApp.</span></label>' +
-      '<label class="aceite"><input type="checkbox" id="aceite"><span>Quero receber o convite da aula gratuita de segunda pelo WhatsApp.</span></label>' +
-      '<div class="cresce"></div>' +
-      '<p class="aviso" id="aviso"></p>' +
-      '<button type="submit" class="botao" id="enviar">Ver o meu resultado</button>' +
-      '<p class="rodape" style="font-size:15px">Você pode sair da lista quando quiser.</p></form></section>';
-    var zap = document.getElementById('zap');
-    zap.addEventListener('input', function () {
-      var d = zap.value.replace(/\D/g, '').slice(0, 11);
-      zap.value = d.length > 6 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4)
-        : d.length > 2 ? '(' + d.slice(0, 2) + ') ' + d.slice(2) : d;
-      document.getElementById('c-zap').classList.remove('erro');
-    });
-    document.getElementById('nome').addEventListener('input', function () { document.getElementById('c-nome').classList.remove('erro'); });
-    document.getElementById('form').addEventListener('submit', enviar);
-    window.scrollTo(0, 0);
-  }
-
-  // DDDs válidos no Brasil
-  var DDD = /^(1[1-9]|2[12478]|3[1-578]|4[1-9]|5[1345]|6[1-9]|7[1345799]|8[1-9]|9[1-9])$/;
-  function zapValido(d) { return d.length === 11 && DDD.test(d.slice(0, 2)) && d[2] === '9' || d.length === 10 && DDD.test(d.slice(0, 2)); }
-
-  function enviar(ev) {
-    ev.preventDefault();
-    var nome = document.getElementById('nome').value.trim().split(/\s+/)[0] || '';
-    var digitos = document.getElementById('zap').value.replace(/\D/g, '');
-    var ok = true;
-    if (nome.length < 2) { document.getElementById('c-nome').classList.add('erro'); ok = false; }
-    if (!zapValido(digitos)) { document.getElementById('c-zap').classList.add('erro'); ok = false; }
-    if (!ok) return;
-    var botao = document.getElementById('enviar');
+  // Sem formulário: o teste vai direto para o resultado (nome e WhatsApp só na compra, pela Hubla)
+  function enviar() {
+    var botao = document.getElementById('ver-resultado');
+    if (!botao || botao.disabled) return;
     var aviso = document.getElementById('aviso');
     botao.disabled = true; botao.textContent = 'Abrindo o seu resultado...'; aviso.classList.remove('on');
 
     var dados = {
       evento: 'teste_gratuito_concluido', sessao: sessao, data_hora: new Date().toISOString(),
-      nome: nome, whatsapp: '+55' + digitos, aceitou_whatsapp: document.getElementById('aceite').checked,
       trilha: estado.trilha, resposta_entrada: estado.entrada, respostas: estado.respostas.slice(),
       utm_source: origem.utm_source || '', utm_medium: origem.utm_medium || '', utm_campaign: origem.utm_campaign || '',
       utm_content: origem.utm_content || '', utm_term: origem.utm_term || '', fbclid: origem.fbclid || '',
@@ -234,15 +220,14 @@
             try { localStorage.removeItem('teste_pendente'); } catch (e) { /* ignora */ }
             // abre o resultado aqui mesmo (mais rápido), com os dados que o servidor confirmou
             var u = new URL(res.j.url);
-            if(window.fbq) window.fbq('track','CompleteRegistration',{content_category:'teste_gratis'},{eventID:sessao+'-CompleteRegistration'});
             u.searchParams.set('trilha',estado.trilha);
             u.searchParams.set('v','2');
             Object.keys(origem).forEach(function(k){if(origem[k])u.searchParams.set(k,origem[k]);});
             try{sessionStorage.setItem('oam-trilha-'+(u.searchParams.get('s')||sessao),estado.trilha);}catch(e){}
             location.href = '/resultado/' + u.search;
           } else if (res.status === 400) {
-            botao.disabled = false; botao.textContent = 'Ver o meu resultado';
-            aviso.textContent = (res.j && res.j.erro) || 'Confira os seus dados.'; aviso.classList.add('on');
+            botao.disabled = false; botao.textContent = 'QUERO VER MEU RESULTADO';
+            aviso.textContent = 'Não conseguimos abrir o seu resultado. Toque de novo.'; aviso.classList.add('on');
           } else { throw new Error('servidor'); }
         })
         .catch(function () {
