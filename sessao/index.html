@@ -37,7 +37,14 @@
     trackVideoV2($('#vsl2'),r.s,'vsl2');
     etapa(r.s, 13);
     medirPagina(r.s, 'sessao');
-    if (ehHubla()) { guardarSessao(r.s); return; } // na Hubla o botão abre o 1 clique dela
+    if (ehHubla()) {
+      // Só quem pagou com cartão tem a compra em um clique na Hubla; Pix e Apple Pay abrem o pagamento normal
+      var cartao = /credit_card/.test(r.forma || '');
+      root.querySelectorAll('[data-action="book"] + p.small, .session-quick > p.small, .stage-repeat > p.small').forEach(function (x) {
+        if (/um clique/i.test(x.textContent)) x.textContent = cartao ? 'Cobrança no mesmo cartão que você acabou de usar, sem digitar nada de novo.' : 'Na próxima tela, você escolhe Pix ou cartão.';
+      });
+      guardarSessao(r.s); return;
+    } // na Hubla o botão abre o 1 clique dela
     $('#forma-txt').textContent = r.podeUmClique ? 'no mesmo cartão, sem digitar nada' : 'com Pix, na hora';
     if (!r.podeUmClique) $('#sim').textContent = 'Sim, quero a minha sessão (Pix)';
     carregarStripe().catch(function () {});
