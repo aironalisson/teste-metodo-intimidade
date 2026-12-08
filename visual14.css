@@ -78,3 +78,5 @@ body{background:#eeeae4}
 .screen.new .stage-repeat .payment-error:empty{display:none}
 .screen.new .session-quick .btn[disabled]{opacity:.65}
 @media(max-width:440px){.screen.new{box-shadow:none}}
+
+.vista-linha{text-align:center;font-size:13px;color:#5c554c;margin:2px 0 0}.btn-mini{border:1px solid #cdb98a;background:#fff;color:#3a3128;border-radius:999px;padding:5px 12px;font:700 12px Lato,Arial,sans-serif;margin-left:4px;cursor:pointer}.btn-mini:disabled{opacity:.6}

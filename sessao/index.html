@@ -1,7 +1,7 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Sua compra deu certo · Método Intimidade</title><link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="../visual14.css"></head><body><main class="screen new stage-v9" id="pagina"><div id="marca"></div><div id="espera" class="carregando"><div class="giro"></div><p id="espera-txt">Confirmando o seu pagamento...</p></div><div id="conteudo" class="oculto"></div><div id="invalido" class="oculto carregando"><p>Não encontramos esta compra. Se você acabou de pagar, confira o link que chegou no seu e-mail.</p></div></main><script src="../config.js"></script><script src="../medicao.js"></script><script src="../comum.js"></script><script src="../visual14.js"></script><script>(function () {
   'use strict';
   var C = window.CONFIG;
-  var p = '', cartao = false, TXT12 = 'SIM, QUERO EM 12x DE R$ 19,82', TXTVISTA = 'Prefiro pagar R$ 195,00 à vista';
+  var p = '', cartao = false, TXT12 = 'SIM, QUERO A MINHA SESSÃO';
   $('#marca').outerHTML = Visual14.brand;
   var root=$('#conteudo');root.innerHTML=Visual14.session();
   var buys=root.querySelectorAll('[data-action="book"]'),quick=buys[0],primary=buys[1];
@@ -41,12 +41,13 @@
       // Só quem pagou com cartão tem a compra em um clique na Hubla; Pix e Apple Pay abrem o pagamento normal
       cartao = /credit_card/.test(r.forma || '');
       root.querySelectorAll('[data-action="book"] + p.small, .session-quick > p.small, .stage-repeat > p.small').forEach(function (x) {
-        if (/um clique/i.test(x.textContent)) x.textContent = cartao ? 'No mesmo cartão que você acabou de usar, sem digitar nada.' : 'Pagamento à vista. Na próxima tela, você confirma a compra.';
+        if (/um clique/i.test(x.textContent)) {
+          x.textContent = cartao ? 'Em 12x de R$ 19,82, no mesmo cartão que você acabou de usar, sem digitar nada.' : 'Pagamento à vista. Na próxima tela, você confirma a compra.';
+          if (cartao) x.insertAdjacentHTML('afterend', '<p class="vista-linha">Prefere pagar R$ 195,00 à vista? <button type="button" class="btn-mini" data-vista>Clique aqui</button></p>');
+        }
       });
       // Cartão: dois botões, 12x (principal) e à vista. Pix e Apple Pay saem em 1x: um botão só.
       if (cartao) {
-        primary.textContent = TXT12;
-        [quick, primary].forEach(function (b) { b.insertAdjacentHTML('afterend', '<button type="button" class="btn outline" data-vista>' + TXTVISTA + '</button>'); });
         root.querySelectorAll('[data-vista]').forEach(function (v) { v.addEventListener('click', function () { abrirSessao(C.hublaSessao, 'vista'); }); });
       }
       // Pix e Apple Pay saem em 1x no um clique da Hubla: mostra o valor à vista
