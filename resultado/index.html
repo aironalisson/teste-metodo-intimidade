@@ -8,13 +8,13 @@ Visual14.samplesDialog(root,k);
 trackVideoV2($('#vsl1'),s,'vsl1',ab);
 $('#espera').classList.add('oculto');root.classList.remove('oculto');guardarSessao(s);
 var aq=new URLSearchParams({s:s,r:rotulo,trilha:trilha});if(f)aq.set('f',f);
-Visual14.linkAction(root,'classFree','/aula/?'+aq.toString());
+Visual14.linkAction(root,'classFree',C.grupoAula,true); // vai direto para o grupo do WhatsApp
 eventoFunilV2(s,'resultado_visto',{dor:k,variante:ab});
 var o=$('#offer');if('IntersectionObserver'in window){var obs=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){eventoFunilV2(s,'oferta_vista',{dor:k,variante:ab});obs.disconnect();}},{threshold:0.1});obs.observe(o);}
 var buttons=root.querySelectorAll('[data-action="buy"]');
 function resetBuy(){buttons.forEach(function(b){b.disabled=false;b.textContent='QUERO VIVER O AMOR QUE MEREÇO';});}
 buttons.forEach(function(b){b.onclick=function(){eventoFunilV2(s,'checkout_click',{dor:k,variante:ab});guardarSessao(s);buttons.forEach(function(x){x.disabled=true;x.textContent='Abrindo o pagamento...';});location.href=linkHubla(C.hublaTeste,s);};});
-root.querySelectorAll('[data-action="classFree"]').forEach(function(a){a.onclick=function(){eventoFunilV2(s,'low_ticket_recusado',{dor:k,variante:ab});};});
+root.querySelectorAll('[data-action="classFree"]').forEach(function(a){a.onclick=function(){eventoFunilV2(s,'low_ticket_recusado',{dor:k,variante:ab});eventoFunilV2(s,'grupo_whatsapp_click',{origem:'resultado'});};});
 window.addEventListener('pageshow',resetBuy);
 
 }
