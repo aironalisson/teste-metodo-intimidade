@@ -48,6 +48,9 @@
       });
       // Cartão: dois botões, 12x (principal) e à vista. Pix e Apple Pay saem em 1x: um botão só.
       if (cartao) {
+        // O à vista aparece só no convite pequeno abaixo do botão
+        var qv = root.querySelector('.session-quick-price span'); if (qv) qv.remove();
+        var sv = root.querySelector('.stage-price small'); if (sv) sv.textContent = 'Total parcelado: R$ 237,84';
         root.querySelectorAll('[data-vista]').forEach(function (v) { v.addEventListener('click', function () { abrirSessao(C.hublaSessao, 'vista'); }); });
       }
       // Pix e Apple Pay saem em 1x no um clique da Hubla: mostra o valor à vista
