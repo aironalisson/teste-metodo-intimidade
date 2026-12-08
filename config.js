@@ -27,7 +27,8 @@ window.CONFIG = {
   // Onde ela paga: 'stripe' (pagamento dentro do site) ou 'hubla' (checkout da Hubla)
   pagamento: 'hubla',
   hublaTeste: 'https://hub.la/r/oamorqueeumereco', // checkout direto do R$49
-  hublaSessao: 'https://pay.hub.la/lhLoKnMkdyZf8rwT2TmG/fast-checkout?plan=lhLoKnMkdyZf8rwT2TmG_one_time_19500_BRL' // 1 clique da sessão
+  hublaSessao: 'https://pay.hub.la/lhLoKnMkdyZf8rwT2TmG/upsell?plan=lhLoKnMkdyZf8rwT2TmG_one_time_19500_BRL&installments=1', // 1 clique, à vista
+  hublaSessao12: 'https://pay.hub.la/lhLoKnMkdyZf8rwT2TmG/upsell?plan=lhLoKnMkdyZf8rwT2TmG_one_time_19500_BRL&installments=12' // 1 clique, 12x (só cartão) da sessão
 };
 window.ROTULOS = {
   migalhas: 'A Que Recebeu Migalhas',
