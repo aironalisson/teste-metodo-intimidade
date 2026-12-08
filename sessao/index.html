@@ -42,7 +42,7 @@
       cartao = /credit_card/.test(r.forma || '');
       root.querySelectorAll('[data-action="book"] + p.small, .session-quick > p.small, .stage-repeat > p.small').forEach(function (x) {
         if (/um clique/i.test(x.textContent)) {
-          x.textContent = cartao ? 'Em 12x de R$ 19,82, no mesmo cartão que você acabou de usar, sem digitar nada.' : 'Pagamento à vista. Na próxima tela, você confirma a compra.';
+          x.textContent = cartao ? 'Em 12x de R$ 19,82, no mesmo cartão que você acabou de usar, sem digitar nada.' : 'Pagamento à vista, em uma única cobrança de R$ 195,00.';
           if (cartao) x.insertAdjacentHTML('afterend', '<p class="vista-linha">Prefere pagar R$ 195,00 à vista? <button type="button" class="btn-mini" data-vista>Clique aqui</button></p>');
         }
       });
