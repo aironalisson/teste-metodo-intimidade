@@ -41,8 +41,13 @@
       // Só quem pagou com cartão tem a compra em um clique na Hubla; Pix e Apple Pay abrem o pagamento normal
       var cartao = /credit_card/.test(r.forma || '');
       root.querySelectorAll('[data-action="book"] + p.small, .session-quick > p.small, .stage-repeat > p.small').forEach(function (x) {
-        if (/um clique/i.test(x.textContent)) x.textContent = cartao ? 'Cobrança no mesmo cartão que você acabou de usar, sem digitar nada de novo.' : 'Na próxima tela, você escolhe Pix ou cartão.';
+        if (/um clique/i.test(x.textContent)) x.textContent = cartao ? 'No mesmo cartão que você acabou de usar. Na próxima tela, você escolhe em quantas vezes.' : 'Pagamento à vista. Na próxima tela, você confirma a compra.';
       });
+      // Pix e Apple Pay saem em 1x no um clique da Hubla: mostra o valor à vista
+      if (!cartao) {
+        var q = root.querySelector('.session-quick-price'); if (q) q.innerHTML = '<strong>R$ 195,00</strong><span>à vista</span>';
+        var sp = root.querySelector('.stage-price'); if (sp) { sp.querySelector('strong').textContent = 'R$ 195,00'; sp.querySelector('small').textContent = 'à vista'; }
+      }
       guardarSessao(r.s); return;
     } // na Hubla o botão abre o 1 clique dela
     $('#forma-txt').textContent = r.podeUmClique ? 'no mesmo cartão, sem digitar nada' : 'com Pix, na hora';

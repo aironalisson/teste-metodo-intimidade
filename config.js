@@ -7,7 +7,7 @@ window.CONFIG = {
   precoSessao: 'R$195,00',
   // Preço mostrado nas ofertas (só parcelado, como está na Hubla)
   parcelaTeste: ['10x de', 'R$5,70'],
-  parcelaSessao: ['12x de', 'R$19,90'],
+  parcelaSessao: ['12x de', 'R$19,82'],
   aVistaTeste: 'R$48,14',
   aVistaSessao: 'R$195,00',
   grupoAula: 'https://chat.whatsapp.com/B5rOiFK7xFdAHNfCg0r7gh',
@@ -27,7 +27,7 @@ window.CONFIG = {
   // Onde ela paga: 'stripe' (pagamento dentro do site) ou 'hubla' (checkout da Hubla)
   pagamento: 'hubla',
   hublaTeste: 'https://hub.la/r/oamorqueeumereco', // checkout direto do R$49
-  hublaSessao: 'https://hub.la/r/sessaodediagnostico' // 1 clique da sessão
+  hublaSessao: 'https://pay.hub.la/lhLoKnMkdyZf8rwT2TmG/fast-checkout?plan=lhLoKnMkdyZf8rwT2TmG_one_time_19500_BRL' // 1 clique da sessão
 };
 window.ROTULOS = {
   migalhas: 'A Que Recebeu Migalhas',
