@@ -6,7 +6,7 @@ function mostrar(){esperarPago(p,function(r){if(r.status==='invalido'||r.status=
   if(shown!==withSession){shown=withSession;root.innerHTML=withSession?Visual14.booking():Visual14.aula(true);
     root.classList.remove('oculto');trackVideoV2($('#vsl'+(withSession?3:4)),r.s,withSession?'vsl3':'vsl4');
     if(withSession&&r.nome){var h=root.querySelector('h1');if(h)h.textContent=r.nome+', está tudo pronto.';}
-    Visual14.linkAction(root,'agenda',C.agendar+'?p='+encodeURIComponent(p));
+    Visual14.linkAction(root,'agenda',C.agendar+'?p='+encodeURIComponent(p),true);
     Visual14.linkAction(root,'whatsapp',C.grupoAula,true);
     root.querySelectorAll('[data-action="whatsapp"]').forEach(function(a){a.onclick=function(){eventoFunilV2(r.s,'grupo_whatsapp_click');};});
     var zap=root.querySelector('.stage-help a');if(zap&&C.whatsappAiron){zap.href='https://wa.me/'+C.whatsappAiron+'?text='+encodeURIComponent('Olá, Airon! Comprei a sessão e gostaria de ajuda para agendar.');}
