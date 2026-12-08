@@ -4,7 +4,7 @@ function render(paid,r){r=r||{};s=r.s||s;root.innerHTML=Visual14.aula(paid);$('#
 Visual14.linkAction(root,'whatsapp',C.grupoAula,true);
 var q=new URLSearchParams();if(s)q.set('s',s);['r','trilha','f'].forEach(function(k){var v=parametro(k);if(v)q.set(k,v);});
 Visual14.linkAction(root,'result',s?'/resultado/?'+q.toString():'/');
-if(paid)Visual14.linkAction(root,'plan',r.linkTeste||'/obrigado/?p='+encodeURIComponent(p));
+if(paid)Visual14.linkAction(root,'plan',r.linkTeste||'/obrigado/?p='+encodeURIComponent(p),true);
 else if(p){var note=document.createElement('p');note.className='small center';note.textContent='Se você já comprou o plano, confira seu acesso.';var a=document.createElement('a');a.className='btn outline';a.href='/obrigado/?p='+encodeURIComponent(p);a.textContent='CONFERIR MEU ACESSO';note.appendChild(a);root.prepend(note);}
 medirPagina(s,'aula',function(){return {compradora:paid?'sim':'nao'};});trackVideoV2($('#vsl4'),s,'vsl4');
 root.querySelectorAll('[data-action="whatsapp"]').forEach(function(a){a.onclick=function(){eventoFunilV2(s,'grupo_whatsapp_click');};});}
