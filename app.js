@@ -158,7 +158,7 @@
     h += '</div><div class="cresce"></div><p class="rodape" style="font-size:15px">Suas respostas ficam só entre nós.</p></section>';
     app.innerHTML = h;
     var bloco=document.getElementById('nova-pergunta');
-    if(comentario){bloco.style.display='none';var t=++transicao;setTimeout(function(){if(t!==transicao)return;bloco.hidden=false;bloco.style.display='flex';bloco.classList.add('aparece-quiz');encaixar();travado=false;},2000);}else{travado=false;encaixar();}
+    if(comentario){bloco.hidden=false;bloco.style.visibility='hidden';bloco.style.display='flex';encaixar();bloco.style.display='none';bloco.style.visibility='';var t=++transicao;setTimeout(function(){if(t!==transicao)return;bloco.hidden=false;bloco.style.display='flex';bloco.classList.add('aparece-quiz');encaixar();travado=false;},2000);}else{travado=false;encaixar();}
     ligarFotos();
     // já baixa as imagens da próxima pergunta
     var prox = ehEntrada ? null : perguntasDaTrilha()[passo - 1];
