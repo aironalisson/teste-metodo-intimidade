@@ -30,7 +30,7 @@
 
   function cartaoSessao(repetir) {
     return '<article class="r2-sessao">' +
-      '<span class="eyebrow">SESSÃO INDIVIDUAL</span><h2>Minha Virada no Amor</h2>' +
+      '<h2>Minha Virada no Amor</h2><span class="eyebrow r2-tipo">SESSÃO INDIVIDUAL</span>' +
       (repetir ? '' : '<p class="r2-sub">Uma hora de conversa, só eu e você, pra encontrar respostas e descobrir o que fazer pra voltar a ser feliz no amor.</p>' +
       '<p class="r2-chips"><span>60 minutos</span><span>Google Meet</span><span>Individual</span></p>' +
       lista(['Conversa frente a frente com Airon Pereira', 'Plano de ação personalizado em PDF', 'Livro <i>Os 7 Inimigos do Amor e a Revolução dos Pequenos Gestos Diários</i>']) +

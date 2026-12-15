@@ -37,7 +37,7 @@
       location.href = linkHubla(url, r.s);
     }
     var principal = root.querySelector('[data-action="upgrade"]');
-    principal.addEventListener('click', function () { abrir(cartao ? C.hublaUpgrade12 : C.hublaUpgrade1, cartao ? '12x' : 'vista', principal); });
+    principal.addEventListener('click', function () { abrir(cartao ? C.hublaUpgrade12 : C.hublaUpgrade, cartao ? '12x' : 'checkout', principal); });
     var vista = root.querySelector('[data-action="upgradeVista"]');
     if (vista) vista.addEventListener('click', function () { abrir(C.hublaUpgrade1, 'vista', vista); });
     window.addEventListener('pageshow', function (e) {

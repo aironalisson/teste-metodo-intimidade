@@ -15,16 +15,16 @@
       '<p class="hero-insight">Agora, quero te ajudar a construir uma nova história no amor.</p></section>' +
       '<section class="r2-ponte">' + R.video(2, '/img/capa-vsl2-v4.webp', '') + '</section>' +
       '<section class="r2-ofertas r2-pos"><article class="r2-sessao">' +
-      '<span class="eyebrow">SESSÃO INDIVIDUAL</span><h2>Minha Virada no Amor</h2>' +
+      '<h2>Minha Virada no Amor</h2><span class="eyebrow r2-tipo">SESSÃO INDIVIDUAL</span>' +
       '<p class="r2-sub">Uma hora de conversa, só eu e você, pra encontrar respostas e descobrir o que fazer pra voltar a ser feliz no amor.</p>' +
       '<p class="r2-chips"><span>60 minutos</span><span>Google Meet</span><span>Individual</span></p>' +
       R.lista(['Conversa frente a frente com Airon Pereira', 'Plano de ação personalizado em PDF', 'Livro <i>Os 7 Inimigos do Amor e a Revolução dos Pequenos Gestos Diários</i>']) +
       '<div class="r2-incluso"><span class="eyebrow">VOCÊ JÁ TEM</span><strong>O Amor que Eu Mereço</strong>' + R.lista(MATERIAL) + '</div>' +
       '<div class="r2-credito"><p>O valor que você pagou pelo material é descontado integralmente.</p><p class="r2-conta">R$ 48,14 + R$ 146,86 = <strong>R$ 195,00</strong></p></div>' +
-      '<div class="r2-preco"><strong>R$ 146,86</strong><small>' + (cartao ? 'à vista ou em até 12x no mesmo cartão' : 'à vista') + '</small></div>' +
+      '<div class="r2-preco"><strong>12x R$ 14,93</strong><small>R$ 146,86 à vista · R$ 179,16 parcelado</small></div>' +
       R.botao('QUERO MINHA VIRADA NO AMOR', 'upgrade') +
       (cartao ? '<p class="small center">Em até 12x, no mesmo cartão que você acabou de usar, sem digitar nada.</p><p class="small center r2-vista">Prefere pagar à vista? <button type="button" class="r2-link" data-action="upgradeVista">Clique aqui</button></p>'
-        : '<p class="small center">Pagamento à vista, em uma única cobrança de R$ 146,86.</p>') +
+        : '') +
       '</article></section>' +
       '<section class="r2-seguir"><a class="btn outline" data-action="seguir">AGORA NÃO, QUERO RESPONDER O SEGUNDO TESTE</a></section>';
   }
