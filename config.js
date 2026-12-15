@@ -17,16 +17,25 @@ window.CONFIG = {
   // VSL 1 tem 4 versões: uma por rótulo.
   // Vídeos (720p: o mesmo vídeo do Wix, bem mais leve para o celular)
   // Vazio = sem vídeo (a oferta aparece direto)
-  vsl1: 'https://video.wixstatic.com/video/535e9c_f9f5c29be91147aead41f46c56d830d5/720p/mp4/file.mp4',
-  vsl2: 'https://video.wixstatic.com/video/535e9c_8f979a413f984e6db90ea166fd9db3d8/720p/mp4/file.mp4',
-  vsl3: 'https://video.wixstatic.com/video/535e9c_78a15cb701604ccba05bcd9dbf042a2b/720p/mp4/file.mp4',
-  vsl4: 'https://video.wixstatic.com/video/535e9c_0f61d316cf1242d09ceef44542e4e3b1/720p/mp4/file.mp4',
+  // Vídeos de dezembro (Wix Mídia > pasta "VSLs dezembro 26"), versão 720p
+  vsl1: 'https://video.wixstatic.com/video/535e9c_083d8a93e21a4fafad86fa74486f3690/720p/mp4/file.mp4', // resultado (3min57)
+  vsl2: 'https://video.wixstatic.com/video/535e9c_c4fe9b8f1f7241ac919979ad1fee1cad/720p/mp4/file.mp4', // pós-compra do material: upgrade (1min19)
+  vsl3: 'https://video.wixstatic.com/video/535e9c_64936d8fd3bc421b9755330f463f4b26/720p/mp4/file.mp4', // sessão comprada: agendamento (32s)
+  vsl4a: 'https://video.wixstatic.com/video/535e9c_3042e25d4fe947b1bc00a9c9ce57bca5/720p/mp4/file.mp4', // depois da avaliação: convite da aula (44s)
+  vsl4b: 'https://video.wixstatic.com/video/535e9c_5a328cfc73cd48faaf868157310db54e/720p/mp4/file.mp4', // depois do 2º teste, sem sessão: convite da aula (41s)
+  vsl5: 'https://video.wixstatic.com/video/535e9c_18fde3807d574e5d9495f19e68a7dceb/720p/mp4/file.mp4', // antes das 20 frases do 2º teste (38s)
+  preparacao: 'https://video.wixstatic.com/video/535e9c_cedf8418123c458e976dcd36a2f16a65/720p/mp4/file.mp4', // preparação para a sessão (32s)
+  vsl4: 'https://video.wixstatic.com/video/535e9c_3042e25d4fe947b1bc00a9c9ce57bca5/720p/mp4/file.mp4', // nome antigo, usado pela /aula/ até a página nova
   precoEm: 0,
   ofertaEm: 0,
   faixa2Em: 0,
   // Onde ela paga: 'stripe' (pagamento dentro do site) ou 'hubla' (checkout da Hubla)
   pagamento: 'hubla',
-  hublaTeste: 'https://hub.la/r/oamorqueeumereco', // checkout direto do R$49
+  hublaTeste: 'https://pay.hubla.com.br/S69ptmLjFHCNhdU6Gf5o', // O Amor que Eu Mereço (Airon, 15/12)
+  hublaVirada: 'https://pay.hubla.com.br/lhLoKnMkdyZf8rwT2TmG', // Minha Virada no Amor, compra direta (Airon, 15/12)
+  hublaUpgrade12: 'https://pay.hubla.com.br/E7OuOLJhqBSnTheYSycf/upsell?plan=E7OuOLJhqBSnTheYSycf_one_time_14686_BRL&installments=12', // upgrade 1 clique, 12x no cartão (Airon, 15/12)
+  hublaUpgrade1: 'https://pay.hubla.com.br/E7OuOLJhqBSnTheYSycf/upsell?plan=E7OuOLJhqBSnTheYSycf_one_time_14686_BRL&installments=1', // à vista: mesmo padrão do link de 12x, CONFERIR no checkout
+  precoUpgrade: 'R$146,86',
   depoimentosAutorizados: true, // autorização por escrito recebida (Airon, 08/12)
   hublaSessao: 'https://pay.hub.la/lhLoKnMkdyZf8rwT2TmG/upsell?plan=lhLoKnMkdyZf8rwT2TmG_one_time_19500_BRL&installments=1', // 1 clique, à vista
   hublaSessao12: 'https://pay.hub.la/lhLoKnMkdyZf8rwT2TmG/upsell?plan=lhLoKnMkdyZf8rwT2TmG_one_time_19500_BRL&installments=12' // 1 clique, 12x (só cartão) da sessão
