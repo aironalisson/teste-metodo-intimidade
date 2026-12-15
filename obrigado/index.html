@@ -19,6 +19,13 @@
 
   function mostrar(r) {
     if (!r.temSessao) {
+      // acabou de pagar o upgrade e a Hubla ainda não confirmou: espera até ~2 minutos antes de seguir
+      var quis = false; try { quis = localStorage.getItem('funilb-quis-sessao') === '1'; } catch (e) { /* ignora */ }
+      if (quis && p && (mostrar.voltas = (mostrar.voltas || 0) + 1) <= 30) {
+        $('#espera-txt').textContent = 'Confirmando o pagamento da sua sessão. Isso leva alguns segundos.';
+        setTimeout(function () { api('GET', 'pedido', { p: p }).then(mostrar).catch(function () { mostrar(r); }); }, 4000);
+        return;
+      }
       // só o material: o próximo passo é o segundo teste
       if (r.linkTeste) { location.replace(r.linkTeste); return; }
       return invalido();
