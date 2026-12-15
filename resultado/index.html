@@ -1,6 +1,37 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>O seu resultado · Método Intimidade</title><link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="../visual14.css"></head><body><main class="screen new result-v3" id="pagina"><div id="marca"></div><div id="espera" class="carregando"><div class="giro"></div><p id="espera-txt">Preparando a sua página...</p></div><div id="conteudo" class="oculto"></div><div id="erro-pagina" class="oculto"><p>Não conseguimos localizar seu resultado. Abra o link original ou refaça as perguntas.</p><a class="btn" href="/">Voltar ao início</a></div></main><script src="../config.js"></script><script src="../conteudo.js"></script><script src="../medicao.js"></script><script src="../comum.js"></script><script src="../visual14.js"></script><script>(function(){'use strict';var C=window.CONFIG,s=parametro('s'),rotulo=parametro('r'),trilha=parametro('trilha'),f=parametro('f');$('#marca').outerHTML=Visual14.brand;var labels={migalhas:'4','carrega-tudo':'2',invisivel:'1','coracao-fechado':'3'};function inferir(x){return /^[ab][1-7]-[icfm]$/.test(x||'')?x.charAt(0).toUpperCase():'';}function localTrilha(){try{return sessionStorage.getItem('oam-trilha-'+s)||'';}catch(e){return '';}}
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>O seu resultado · Método Intimidade</title><link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="../visual14.css"><link rel="stylesheet" href="../resultado2.css"></head><body><main class="screen new result-v3" id="pagina"><div id="marca"></div><div id="espera" class="carregando"><div class="giro"></div><p id="espera-txt">Preparando a sua página...</p></div><div id="conteudo" class="oculto"></div><div id="erro-pagina" class="oculto"><p>Não conseguimos localizar seu resultado. Abra o link original ou refaça as perguntas.</p><a class="btn" href="/">Voltar ao início</a></div></main><script src="../config.js"></script><script src="../conteudo.js"></script><script src="../quiz2.js"></script><script src="../medicao.js"></script><script src="../comum.js"></script><script src="../visual14.js"></script><script src="../resultado2.js"></script><script>
+/* Resultado: teste v2 (15/12) usa a página nova; links antigos (v1) seguem com o R14. */
+(function(){'use strict';
+var C=window.CONFIG,s=parametro('s'),ver=parametro('v'),NUM={invisivel:'1','carrega-tudo':'2','coracao-fechado':'3',migalhas:'4'};
 var montado=false;
-function render(d){if(montado)return;d=d||{};rotulo=d.rotulo||rotulo;trilha=d.trilha||trilha||inferir(d.f)||inferir(f)||localTrilha();trilha=String(trilha).toUpperCase();var k=trilha+labels[rotulo];var D=window.DEVOLUTIVAS[k];if(!s||!D){$('#espera').classList.add('oculto');$('#erro-pagina').classList.remove('oculto');return;}montado=true;
+function erro(){$('#espera').classList.add('oculto');$('#erro-pagina').classList.remove('oculto');}
+function renderV2(d){
+  var v=d.variante||parametro('publico');v=v==='m'?'m':'f';
+  var k=d.cenario||(String(parametro('trilha')).toUpperCase()+(NUM[parametro('r')]||''));
+  if(!s||!/^[AB][1-4]$/.test(k)||!window.DEVOLUTIVAS2[v][k])return erro();
+  montado=true;$('#marca').outerHTML=Visual14.brand;
+  var LAYOUT='R15',root=$('#conteudo');$('#pagina').classList.add('result-v4');
+  medirPagina(s,'resultado',function(){return {variante:LAYOUT};});
+  var pg=Resultado2.pagina(v,k);root.innerHTML=pg.html;Resultado2.ligarAmostras(root,pg.amostras);
+  trackVideoV2($('#vsl1'),s,'vsl1',LAYOUT);
+  $('#espera').classList.add('oculto');root.classList.remove('oculto');guardarSessao(s);
+  eventoFunilV2(s,'resultado_visto',{dor:k,variante:LAYOUT,publico:v});
+  var o=$('#offer');if('IntersectionObserver'in window){var obs=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){eventoFunilV2(s,'oferta_vista',{dor:k,variante:LAYOUT,publico:v});obs.disconnect();}},{threshold:0.1});obs.observe(o);}
+  var entenda=root.querySelector('.r2-entenda');if(entenda)entenda.addEventListener('toggle',function(){if(entenda.open)eventoFunilV2(s,'resultado_expandido',{dor:k,variante:LAYOUT});});
+  function comprar(acao,produto,url,texto){root.querySelectorAll('[data-action="'+acao+'"]').forEach(function(b){b.onclick=function(){eventoFunilV2(s,'checkout_click',{dor:k,variante:LAYOUT,produto:produto,publico:v});guardarSessao(s);root.querySelectorAll('[data-action="'+acao+'"]').forEach(function(x){x.disabled=true;x.textContent='Abrindo o pagamento...';});location.href=linkHubla(url,s);};});
+    window.addEventListener('pageshow',function(){root.querySelectorAll('[data-action="'+acao+'"]').forEach(function(x){x.disabled=false;x.textContent=texto;});});}
+  comprar('buySession','sessao',C.hublaVirada,'QUERO MINHA VIRADA NO AMOR');
+  comprar('buyMaterial','material',C.hublaTeste,'QUERO VIVER O AMOR QUE MEREÇO');
+  // avaliação opcional: depois de enviar (qualquer nota), agradecimento + VSL 4A + aula
+  var nota=0,enviar=root.querySelector('[data-action="rate"]');
+  root.querySelectorAll('.r2-estrela').forEach(function(e){e.onclick=function(){nota=Number(e.dataset.nota);root.querySelectorAll('.r2-estrela').forEach(function(x){var on=Number(x.dataset.nota)<=nota;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(Number(x.dataset.nota)===nota));});enviar.disabled=false;};});
+  enviar.onclick=function(){if(!nota||enviar.disabled)return;enviar.disabled=true;enviar.textContent='Enviando...';
+    var corpo=JSON.stringify({sessao:s,event:'avaliacao',dados:{nota:nota,comentario:($('#r2-comentario').value||'').slice(0,600),dor:k,publico:v},versao:2});
+    var feito=false;function mostrar(){if(feito)return;feito=true;var sec=$('#avaliacao');sec.outerHTML=Resultado2.obrigado();var ob=$('#obrigado');trackVideoV2($('#vsl4a'),s,'vsl4a',LAYOUT);
+      ob.querySelector('[data-action="grupo"]').addEventListener('click',function(){eventoFunilV2(s,'grupo_whatsapp_click',{origem:'avaliacao',variante:LAYOUT});});ob.scrollIntoView({behavior:'smooth',block:'start'});}
+    fetch(C.api+'funilv2',{method:'POST',body:corpo,headers:{'Content-Type':'text/plain'},mode:'cors'}).then(mostrar,mostrar);setTimeout(mostrar,4000);};
+}
+var rotulo=parametro('r'),trilha=parametro('trilha'),f=parametro('f'),labels={migalhas:'4','carrega-tudo':'2',invisivel:'1','coracao-fechado':'3'};function inferir(x){return /^[ab][1-7]-[icfm]$/.test(x||'')?x.charAt(0).toUpperCase():'';}function localTrilha(){try{return sessionStorage.getItem('oam-trilha-'+s)||'';}catch(e){return '';}}
+function renderAntigo(d){d=d||{};rotulo=d.rotulo||rotulo;trilha=d.trilha||trilha||inferir(d.f)||inferir(f)||localTrilha();trilha=String(trilha).toUpperCase();var k=trilha+labels[rotulo];var D=window.DEVOLUTIVAS[k];if(!s||!D){$('#espera').classList.add('oculto');$('#erro-pagina').classList.remove('oculto');return;}montado=true;
 var ab='R14',root=$('#conteudo');
 medirPagina(s,'resultado',function(){return {variante:ab};});
 root.innerHTML=Visual14.result(k,D);
@@ -16,8 +47,11 @@ function resetBuy(){buttons.forEach(function(b){b.disabled=false;b.textContent='
 buttons.forEach(function(b){b.onclick=function(){eventoFunilV2(s,'checkout_click',{dor:k,variante:ab});guardarSessao(s);buttons.forEach(function(x){x.disabled=true;x.textContent='Abrindo o pagamento...';});location.href=linkHubla(C.hublaTeste,s);};});
 root.querySelectorAll('[data-action="classFree"]').forEach(function(a){a.onclick=function(){eventoFunilV2(s,'low_ticket_recusado',{dor:k,variante:ab});eventoFunilV2(s,'grupo_whatsapp_click',{origem:'resultado'});};});
 window.addEventListener('pageshow',resetBuy);
-
+montado=true;
 }
+function render(d){if(montado)return;d=d||{};
+  if(d.versao==='v2'||(!d.rotulo&&ver==='3'))return renderV2(d);
+  $('#marca').outerHTML=Visual14.brand;return renderAntigo(d);}
 if(s){var timer=setTimeout(function(){render({});},3000);api('GET','resultado',{s:s}).then(function(d){clearTimeout(timer);render(d&&d.ok?d:{});}).catch(function(){clearTimeout(timer);render({});});}else render({});
 })();
 </script></body></html>
