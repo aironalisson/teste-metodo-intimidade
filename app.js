@@ -125,7 +125,7 @@
     }
     // anúncios neutros: a escolha é a própria foto da capa (ela se reconhece e já começa)
     app.innerHTML = '<section class="tela capa escolha">' + MARCA + textos +
-      '<p class="chamada-escolha">Para cada pergunta falar da sua história, me conta:</p>' +
+      '<p class="chamada-escolha">Quero falar com você do jeito certo. Me conta:</p>' +
       '<div class="grade escolha-grade">' +
       '<button type="button" class="opcao" data-comecar="f"><img class="foto" src="img/capa.webp" alt="" width="180" height="180"><span class="txt">Sou mulher</span></button>' +
       '<button type="button" class="opcao" data-comecar="m"><img class="foto" src="img/v2-m-p1-1.webp" alt="" width="180" height="180"><span class="txt">Sou homem</span></button>' +
