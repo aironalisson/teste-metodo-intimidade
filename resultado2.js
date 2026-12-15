@@ -81,11 +81,11 @@
       '<section class="r2-ponte"><h2>E agora, o que fazer pra voltar a ser feliz no amor?</h2>' + video(1, '/img/capa-vsl1-v3.webp', '') + '</section>' +
       '<section class="r2-ofertas" id="offer">' + cartaoSessao(false) + cartaoMaterial(false) + '</section>' +
       am.html +
-      '<section class="r2-bloco"><h2>Como funciona</h2><div class="process">' +
-      '<div><b>01 ✓</b><span>Você já respondeu o primeiro teste.</span></div>' +
-      '<div><b>02</b><span>Depois da compra, responda as frases do segundo teste.</span></div>' +
-      '<div><b>03</b><span>Receba o seu plano personalizado em PDF.</span></div></div>' +
-      '<p class="small">Na sessão, você escolhe o dia e o horário da nossa conversa logo depois da compra.</p></section>' +
+      '<section class="r2-bloco r2-caminho"><h2>O caminho para voltar a ser feliz no amor</h2><div class="process">' +
+      '<div><b>01 ✓</b><strong>Dê um nome à sua dor</strong><span>Você já começou a compreender o que te machuca.</span></div>' +
+      '<div><b>02</b><strong>Encontre as respostas</strong><span>Descubra por que você vive essas histórias e encontre as respostas que tanto procura.</span></div>' +
+      '<div><b>03</b><strong>Mude sua história</strong><span>Saiba o que fazer para deixar esse sofrimento para trás e construir a vida amorosa que deseja.</span></div></div>' +
+      '<p class="r2-caminho-nota">E você não precisa descobrir tudo isso por conta própria. Podemos conversar sobre a sua história e encontrar juntos um caminho para a sua felicidade no amor.</p></section>' +
       '<section class="r2-bloco r2-autor"><div class="author"><img src="' + PHOTO + '" alt="Airon Pereira"><div><strong>Airon Pereira</strong><p>Autor de Como faço você me amar? E criador do Método Intimidade.</p></div></div>' +
       depoimento('uma abordagem diferente de tudo q já tinha visto', 'Relato de uma pessoa que conheceu o trabalho do Airon pelo Instagram.') +
       depoimento('todas as nossas conversas eram sempre tão produtivas', 'Relato sobre o acompanhamento com o Airon.') + '</section>' +

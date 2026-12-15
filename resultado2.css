@@ -49,3 +49,8 @@
   .result-v4 .r2-ofertas{grid-template-columns:1.25fr 1fr;align-items:start}
 }
 .r2-avaliacao .r2-rotulo{display:block;margin:18px 0 8px;font:italic 21px/1.3 Georgia,serif;color:#4a2a2e;text-align:left}
+.r2-caminho .process strong{font:700 14px/1.3 Arial,sans-serif;color:#3a2427}
+.r2-caminho .process span{color:#4f3f3a}
+.r2-caminho-nota{margin:16px 0 0;padding-top:16px;border-top:1px solid #e1d4c5;text-align:center;font-size:15px;line-height:1.55;color:#4f3f3a}
+@media(max-width:520px){.r2-caminho .process{grid-template-columns:1fr}.r2-caminho .process div{padding:14px 12px}}
+.r2-caminho h2{text-align:center}
