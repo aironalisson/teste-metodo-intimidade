@@ -64,7 +64,7 @@
       '<p class="small center" id="r2-aviso" hidden></p></section>';
   }
   function obrigado() {
-    return '<section class="r2-obrigado" id="obrigado"><h2>Obrigado pela sua ajuda.</h2>' +
+    return '<section class="r2-obrigado" id="obrigado"><h2>Obrigado por compartilhar sua experiência comigo.</h2><p class="r2-presente">Agora quero retribuir com um presente especial pra você.</p>' +
       video('4a', '/img/capa-vsl4a-v3.webp', '') +
       '<a class="btn gold" data-action="grupo" href="' + esc(C.grupoAula) + '" target="_blank" rel="noopener noreferrer">QUERO PARTICIPAR DA AULA GRATUITA</a>' +
       '<p class="small center">O link da aula é enviado no grupo do WhatsApp.</p></section>';
