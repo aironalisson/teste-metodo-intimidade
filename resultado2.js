@@ -37,7 +37,7 @@
       '<div class="r2-incluso"><span class="eyebrow">TAMBÉM INCLUSO</span><strong>O Amor que Eu Mereço</strong>' + lista(MATERIAL) + '</div>') +
       '<div class="r2-preco"><strong>12x R$ 19,82</strong><small>R$ 195,00 à vista · R$ 237,84 parcelado</small></div>' +
       botao('QUERO MINHA VIRADA NO AMOR', 'buySession') +
-      '<p class="small center">Pagamento seguro · 7 dias de garantia</p></article>';
+      '<p class="small center">Pagamento seguro · Agendamento flexível</p></article>';
   }
   function cartaoMaterial(repetir) {
     return '<article class="r2-material">' +
@@ -45,6 +45,7 @@
       (repetir ? '' : '<p class="r2-sub">Encontre respostas e comece a mudar sua história no amor.</p>' + lista(MATERIAL)) +
       '<div class="r2-preco"><strong>Em até 10x de R$ 5,70</strong><small>R$ 48,14 à vista · R$ 57,00 parcelado</small></div>' +
       botao('QUERO VIVER O AMOR QUE MEREÇO', 'buyMaterial', 'outline') +
+      '<p class="small center">Pagamento seguro · 7 dias de garantia</p>' +
       '<p class="small center">Se decidir contratar a sessão depois, descontaremos integralmente o valor que você pagou pelo material.</p></article>';
   }
   function depoimento(texto, contexto) {
