@@ -5,7 +5,7 @@
   var app = document.getElementById('app');
   var a = (new URLSearchParams(location.search).get('a') || '').replace(/[^a-f0-9]/gi, '');
   var CHAVE = 'completo-v2-' + a;
-  var estado = { nome: '', respostas: new Array(20).fill(null), final: '', ordemFinal: null, links: null, resultado: null };
+  var estado = { variante: '', nome: '', respostas: new Array(20).fill(null), final: '', ordemFinal: null, links: null, resultado: null };
 
   var MARCA = '<div class="marca"><svg width="30" height="19" viewBox="0 0 46 28" aria-hidden="true"><circle cx="16" cy="14" r="11.5" fill="none" stroke="#C9A84C" stroke-width="2.5"/><circle cx="30" cy="14" r="11.5" fill="none" stroke="#C9A84C" stroke-width="2.5"/></svg><span>MÉTODO INTIMIDADE</span></div>';
   var ANEIS = '<svg width="24" height="15" viewBox="0 0 46 28" aria-hidden="true"><circle cx="16" cy="14" r="11.5" fill="none" stroke="#C9A84C" stroke-width="2.5"/><circle cx="30" cy="14" r="11.5" fill="none" stroke="#C9A84C" stroke-width="2.5"/></svg>';
@@ -34,6 +34,8 @@
     });
   }
 
+  function evento(nome, dados) { var sck = estado.links && estado.links.sck; if (!sck) return; try { fetch(C.api + 'funilv2', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ sessao: sck, event: nome, dados: dados || {}, versao: 2 }), keepalive: true }).catch(function () {}); } catch (e) { /* sem problema */ } }
+
   // ---------- progresso salvo no aparelho (se ela fechar no meio) ----------
   function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify({ r: estado.respostas, f: estado.final })); } catch (e) { /* sem problema */ } }
   function recuperar() {
@@ -55,7 +57,8 @@
 
   function inicio() {
     voltarPara=null;
-    mostrar('<div class="screen new stage-v9">'+window.Visual14.brand+window.Visual14.plan()+'</div>','visual14-intro');
+    mostrar('<div class="screen new stage-v9">'+window.Visual14.brand+window.Visual14.plan(estado.variante)+'</div>','visual14-intro');
+    var v5=document.getElementById('vsl5');if(v5){v5.addEventListener('play',function(){evento('video_iniciar',{video:'vsl5'});},{once:true});}
   }
 
   function frase(i) {
@@ -138,7 +141,7 @@
     var A = T.analisando;
     voltarPara = null;
     var local = CALC.calcular(estado.respostas, estado.final);
-    var envio = enviar().then(function (r) { estado.links = r; estado.resultado = r.resultado;try{localStorage.removeItem(CHAVE);}catch(e){} }, function () { estado.resultado = { padrao: local.padrao, nivel: local.nivel }; });
+    var envio = enviar().then(function (r) { estado.links = Object.assign({}, estado.links || {}, r); estado.resultado = r.resultado;try{localStorage.removeItem(CHAVE);}catch(e){} }, function () { estado.resultado = { padrao: local.padrao, nivel: local.nivel }; });
     mostrar(MARCA +
       '<div class="cresce"></div>' +
       '<div class="anel" role="img" aria-label="' + esc(A.titulo) + '"><svg width="150" height="150" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="66" fill="none" stroke="#EFE9DF" stroke-width="8"/><circle id="arco" cx="75" cy="75" r="66" fill="none" stroke="#C9A84C" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 415" transform="rotate(-90 75 75)"/></svg><span id="pct" aria-hidden="true">0%</span></div>' +
@@ -166,20 +169,33 @@
       : '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#E8E1D6" stroke-width="3"/></svg>';
   }
 
+  function videoV2(n, capa) {
+    var url = C['vsl' + n];
+    return url ? '<div class="video"><video id="vsl' + n + '" playsinline preload="none" poster="' + capa + '" src="' + esc(url) + '"></video></div>' : '';
+  }
+
   function resultado() {
     var R=T.resultado,r=estado.resultado||{},L=estado.links||{},P=R.padroes.find(function(p){return p.codigo===r.padrao||(r.padrao==='organizador'&&p.codigo==='controlador');});
     if(!P)return msg('Não conseguimos preparar o seu plano agora. Abra seu link novamente.');
     voltarPara=null;
-    // Não liberar o guia antigo como se fosse o plano novo. O backend v2 deve fornecer a rota de download verificada.
     var temSessao=L.temSessao===true;
-    // O GET do teste completo não diz se ela comprou a sessão: pergunta uma vez ao backend e redesenha.
+    // Se o servidor ainda não disse se ela tem a sessão, pergunta uma vez e redesenha
     if(L.temSessao===undefined&&!estado.statusPedido){estado.statusPedido=true;api('POST','downloadPlano',{a:a,tipo:'status'}).then(function(d){if(d&&d.ok&&typeof d.temSessao==='boolean'){L.temSessao=d.temSessao;estado.links=L;resultado();}}).catch(function(){});}
-    mostrar(MARCA+'<div class="res-topo"><span class="selo">SEU PLANO ESTÁ PRONTO</span><h1>'+esc(P.nome)+'</h1><p class="suave">Seu Padrão de Conquista de Amor</p></div><div class="citacao"><p>'+esc(P.frase)+'</p></div><p class="texto">O seu plano reúne orientações personalizadas e dez exercícios para começar a fazer diferente.</p><div class="bloco"><span class="selo">SEU PLANO PERSONALIZADO</span><h2>Meu Plano de Mudança no Amor</h2><button class="botao" data-download="plano">BAIXAR MEU PLANO</button></div><div class="bloco"><span class="selo">LIVRO COMPLETO</span><h2>Como faço você me amar?</h2><button class="botao contorno" data-download="livro">LER O LIVRO</button></div>'+(temSessao?'<div class="bloco bege"><h2>Sua sessão está garantida</h2><a class="botao" href="'+esc(C.agendar)+'" target="_blank" rel="noopener">AGENDAR MINHA SESSÃO</a><h2>Seu livro de presente</h2><p>Os 7 Inimigos do Amor, e a Revolução dos Pequenos Gestos Diários</p><button class="botao contorno" data-download="bonus">LER O LIVRO</button></div>':L.temSessao===false?'<div class="bloco bege"><h2>Aula gratuita de segunda</h2><p>Ao vivo, às 12h. O link chega no grupo do WhatsApp.</p><a class="botao" href="'+esc(C.grupoAula)+'" target="_blank" rel="noopener">QUERO PARTICIPAR DA AULA GRATUITA</a></div>':'')+'<p class="aviso" id="aviso-download" role="status"></p><p class="rodape">Material autoral de reflexão. Não é diagnóstico psicológico.</p>');
+    var agenda=C.agendar+(L.agenda?'?p='+encodeURIComponent(L.agenda):'');
+    var upgrade=C.hublaUpgrade?C.hublaUpgrade+(L.sck?(C.hublaUpgrade.indexOf('?')>=0?'&':'?')+'sck='+encodeURIComponent(L.sck):''):'';
+    var blocoSessao='<div class="bloco bege"><span class="selo">MINHA VIRADA NO AMOR</span><h2>Sua sessão está garantida</h2><a class="botao" href="'+esc(agenda)+'" target="_blank" rel="noopener" data-ev="agenda_click">AGENDAR MINHA SESSÃO</a><h2>Seu livro de presente</h2><p>Os 7 Inimigos do Amor e a Revolução dos Pequenos Gestos Diários</p><button class="botao contorno" data-download="bonus">LER O LIVRO</button></div>';
+    var blocoAula='<div class="bloco bege">'+videoV2('4b','/img/capa-vsl4b-v4.webp')+'<h2>Aula gratuita de segunda</h2><p>Ao vivo, ao meio-dia. O link chega no grupo do WhatsApp.</p><a class="botao" href="'+esc(C.grupoAula)+'" target="_blank" rel="noopener" data-ev="aula_click">QUERO PARTICIPAR DA AULA GRATUITA</a></div>'+
+      (upgrade?'<div class="bloco"><span class="selo">MINHA VIRADA NO AMOR</span><h2>Quer conversar comigo sobre a sua história?</h2><p>Uma sessão individual de 60 minutos pelo Google Meet. O valor que você pagou pelo material é descontado integralmente.</p><p class="suave">R$ 48,14 + R$ 146,86 = R$ 195,00</p><a class="botao contorno" href="'+esc(upgrade)+'" data-ev="upgrade_checkout_click">QUERO MINHA VIRADA NO AMOR</a></div>':'');
+    mostrar(MARCA+'<div class="res-topo"><span class="selo">SEU PLANO ESTÁ PRONTO</span><h1>'+esc(P.nome)+'</h1><p class="suave">Seu Padrão de Conquista de Amor</p></div><div class="citacao"><p>'+esc(P.frase)+'</p></div><p class="texto">O seu plano reúne orientações personalizadas e dez exercícios para começar a fazer diferente.</p><div class="bloco"><span class="selo">SEU PLANO PERSONALIZADO</span><h2>Meu Plano no Amor</h2><button class="botao" data-download="plano">BAIXAR MEU PLANO</button></div><div class="bloco"><span class="selo">LIVRO COMPLETO</span><h2>Como faço você me amar?</h2><button class="botao contorno" data-download="livro">LER O LIVRO</button></div>'+(temSessao?blocoSessao:L.temSessao===false?blocoAula:'')+'<p class="aviso" id="aviso-download" role="status"></p><p class="rodape">Material autoral de reflexão. Não é diagnóstico psicológico.</p>');
+    var v4=document.getElementById('vsl4b');if(v4)v4.addEventListener('play',function(){evento('video_iniciar',{video:'vsl4b'});},{once:true});
+    app.querySelectorAll('[data-ev]').forEach(function(x){x.addEventListener('click',function(){evento(x.dataset.ev,{origem:'segundo_teste'});});});
     app.querySelectorAll('[data-download]').forEach(function(b){b.onclick=function(){var tipo=b.dataset.download;b.disabled=true;var aviso=document.getElementById('aviso-download');aviso.textContent='Verificando o seu acesso...';api('POST','downloadPlano',{a:a,tipo:tipo}).then(function(d){if(!d||!d.ok||!d.url)throw Error((d&&d.erro)||'acesso');var u=new URL(d.url);if(u.protocol!=='https:')throw Error('url');aviso.textContent='';location.href=u.href;}).catch(function(e){if(tipo==='livro'&&L.livro&&/^https:\/\//.test(L.livro)&&String(e&&e.message)!=='acesso_bloqueado'){aviso.textContent='';location.href=L.livro;return;}aviso.textContent=String(e&&e.message)==='acesso_bloqueado'?'Este acesso não está mais ativo. Fale com a gente pelo WhatsApp.':'Não conseguimos liberar este arquivo agora. Confira seu acesso ou tente novamente.';}).finally(function(){b.disabled=false;});};});
   }
 
   // ---------- cliques gerais ----------
   app.addEventListener('click', function (ev) {
+    var vid = ev.target.closest('.bloco .video video');
+    if (vid && !vid.controls) { vid.controls = true; var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); return; }
     var v = ev.target.closest('[data-voltar]');
     if (v && voltarPara) return voltarPara();
     var ir = ev.target.closest('[data-ir]');
@@ -190,7 +206,7 @@
   if (!a) return msg('Não encontramos este acesso. Confira o link que chegou no seu e-mail.');
   tentar(function () { return api('GET', 'completo', { a: a }); }, 3).then(function (r) {
     if (!r || !r.ok) return msg('Não encontramos este acesso. Confira o link que chegou no seu e-mail.');
-    estado.nome = r.nome || '';
+    estado.nome = r.nome || ''; estado.variante = r.variante || ''; estado.links = Object.assign({}, r);
     if (r.feito && r.resultado) { estado.links = r; estado.resultado = r.resultado; return resultado(); }
     recuperar();
     var falta = estado.respostas.indexOf(null);

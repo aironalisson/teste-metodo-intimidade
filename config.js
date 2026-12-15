@@ -35,6 +35,7 @@ window.CONFIG = {
   hublaVirada: 'https://pay.hubla.com.br/lhLoKnMkdyZf8rwT2TmG', // Minha Virada no Amor, compra direta (Airon, 15/12)
   hublaUpgrade12: 'https://pay.hubla.com.br/E7OuOLJhqBSnTheYSycf/upsell?plan=E7OuOLJhqBSnTheYSycf_one_time_14686_BRL&installments=12', // upgrade 1 clique, 12x no cartão (Airon, 15/12)
   hublaUpgrade1: 'https://pay.hubla.com.br/E7OuOLJhqBSnTheYSycf/upsell?plan=E7OuOLJhqBSnTheYSycf_one_time_14686_BRL&installments=1', // à vista: mesmo padrão do link de 12x, CONFERIR no checkout
+  hublaUpgrade: 'https://pay.hubla.com.br/E7OuOLJhqBSnTheYSycf', // upgrade comum (do 2º teste, sem 1 clique): CONFERIR com o Airon
   precoUpgrade: 'R$146,86',
   depoimentosAutorizados: true, // autorização por escrito recebida (Airon, 08/12)
   hublaSessao: 'https://pay.hub.la/lhLoKnMkdyZf8rwT2TmG/upsell?plan=lhLoKnMkdyZf8rwT2TmG_one_time_19500_BRL&installments=1', // 1 clique, à vista
