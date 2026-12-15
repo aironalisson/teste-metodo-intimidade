@@ -58,7 +58,8 @@
       '<p>O quanto esse teste te ajudou a entender o que está acontecendo na sua vida amorosa?</p>' +
       '<div class="r2-estrelas" role="group" aria-label="Sua nota">' + estrelas + '</div>' +
       '<div class="r2-escala"><span>Ajudou pouco</span><span>Ajudou muito</span></div>' +
-      '<textarea id="r2-comentario" rows="3" maxlength="600" placeholder="Se quiser, escreva um comentário (opcional)"></textarea>' +
+      '<label class="r2-rotulo" for="r2-comentario">Quero ouvir você.</label>' +
+      '<textarea id="r2-comentario" rows="3" maxlength="600" placeholder="O que você achou do seu resultado? Ficou alguma pergunta sem resposta?"></textarea>' +
       '<button type="button" class="btn gold" data-action="rate" disabled>Enviar minha avaliação</button>' +
       '<p class="small center" id="r2-aviso" hidden></p></section>';
   }
