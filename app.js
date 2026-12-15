@@ -1,11 +1,19 @@
-/* Teste grátis "Qual é a sua ferida no amor?" — Método Intimidade
+/* Teste grátis "Por que dói amar?" (v2, versões feminina e masculina). Método Intimidade.
    O resultado é calculado no servidor do Wix; aqui só ficam as telas. */
 (function () {
   'use strict';
 
   var API = 'https://www.metodointimidade.com.br/_functions/';
   var PIXEL = '901077246011978';
-  var T = window.TESTE;
+  // Versão do teste: ?publico=f|m vem do anúncio; sem isso, ela escolhe na capa (não adivinhamos).
+  var variante = (new URLSearchParams(location.search).get('publico') || '').toLowerCase();
+  if (variante !== 'f' && variante !== 'm') { try { variante = sessionStorage.getItem('teste_variante') || ''; } catch (e) { variante = ''; } }
+  if (variante !== 'f' && variante !== 'm') variante = '';
+  var T = variante ? window.QUIZ2[variante] : null;
+  function escolherVariante(v) {
+    variante = v; T = window.QUIZ2[v];
+    try { sessionStorage.setItem('teste_variante', v); } catch (e) { /* ignora */ }
+  }
   var app = document.getElementById('app');
 
   // ---------- sessão, UTMs e cookies da Meta ----------
@@ -45,7 +53,7 @@
   // ---------- funil (painel): onde ela para ----------
   function marcar(etapa) {
     var corpo = JSON.stringify({
-      sessao: sessao, etapa: etapa, trilha: estado.trilha || '',
+      sessao: sessao, etapa: etapa, trilha: estado.trilha || '', variante: variante,
       utm_source: origem.utm_source || '', utm_campaign: origem.utm_campaign || '',
       utm_content: origem.utm_content || '', fbclid: origem.fbclid || ''
     });
@@ -96,18 +104,27 @@
   }
 
   function imagem(r) {
-    return '<img class="foto" src="img/' + esc(r.id) + '.webp" alt="" width="180" height="150" loading="eager" decoding="async" data-cena="' + esc(r.cena || '') + '">';
+    return '<img class="foto" src="img/' + esc(r.img) + '" alt="" width="180" height="150" loading="eager" decoding="async">';
   }
 
+  var CAPA_IMG = {
+    f: '<img class="capa-img" src="img/capa-720.webp" srcset="img/capa.webp 360w, img/capa-720.webp 720w" sizes="(max-width:430px) 100vw, 400px" alt="Mulher sentada no chão do quarto, encostada na cama, pensativa" width="720" height="720" fetchpriority="high">',
+    m: '<img class="capa-img" src="img/v2-m-p1-1.webp" alt="Homem pensativo" width="360" height="360" fetchpriority="high">'
+  };
   function capa() {
-    app.innerHTML = '<section class="tela capa">' + MARCA +
-      '<img class="capa-img" src="img/capa-720.webp" srcset="img/capa.webp 360w, img/capa-720.webp 720w" sizes="(max-width:430px) 100vw, 400px" alt="Mulher sentada no chão do quarto, encostada na cama, pensativa" width="720" height="720" fetchpriority="high">' +
+    var botoes = variante
+      ? '<button type="button" class="botao" data-comecar>QUERO ENCONTRAR RESPOSTAS</button>'
+      : '<p class="sub" style="text-align:center;font-size:15px;margin-bottom:-4px">Escolha a versão do teste:</p>' +
+        '<div style="display:flex;gap:10px"><button type="button" class="botao" data-comecar="f">VERSÃO FEMININA</button>' +
+        '<button type="button" class="botao" data-comecar="m">VERSÃO MASCULINA</button></div>';
+    app.innerHTML = '<section class="tela capa">' + MARCA + (CAPA_IMG[variante] || CAPA_IMG.f) +
       '<div style="display:flex;flex-direction:column;gap:10px"><span class="selo">TESTE GRATUITO</span>' +
-      '<h1>Qual é a sua ferida no amor?</h1>' +
-      '<p class="sub">Descubra o que mais tem te machucado no amor e o que você pode fazer para mudar essa história.</p></div>' +
-      '<button type="button" class="botao" data-comecar>QUERO DESCOBRIR</button>' +
+      '<h1>Por que dói amar?</h1>' +
+      '<p class="sub">Quando as coisas não vão bem na vida amorosa, algumas perguntas não saem da cabeça.</p>' +
+      '<p class="sub">Responda 8 perguntas e comece a compreender melhor o que te machuca.</p></div>' +
+      botoes + '<p class="rodape">Cerca de 4 minutos</p>' +
       '<p class="rodape">Por Airon Pereira, autor de Como faço você me amar? E criador do Método Intimidade.<br><a href="https://www.metodointimidade.com.br/pol%C3%ADtica-de-privacidade" target="_blank" rel="noopener">Política de privacidade</a></p></section>';
-    preCarregar(T.entrada.respostas);
+    if (T) preCarregar(T.entrada.respostas);
   }
 
   // passo 1 = entrada; passos 2..8 = perguntas 1..7 da trilha
@@ -171,13 +188,12 @@
       img.addEventListener('error', function () {
         var d = document.createElement('span');
         d.className = 'cena';
-        d.textContent = img.getAttribute('data-cena') || '';
         img.replaceWith(d);
       }, { once: true });
     });
   }
   function preCarregar(lista) {
-    (lista || []).forEach(function (r) { if (!r.frase) { var i = new Image(); i.decoding = 'async'; i.src = 'img/' + r.id + '.webp'; } });
+    (lista || []).forEach(function (r) { if (r.img) { var i = new Image(); i.decoding = 'async'; i.src = 'img/' + r.img; } });
   }
 
   function realce(s){var parts=String(s).match(/[^.!?]+[.!?]+\s*|[^.!?]+$/g)||[s];var last=parts.pop();return esc(parts.join(''))+'<strong>'+esc(last)+'</strong>';}
@@ -201,7 +217,7 @@
     botao.disabled = true; botao.textContent = 'Abrindo o seu resultado...'; aviso.classList.remove('on');
 
     var dados = {
-      evento: 'teste_gratuito_concluido', sessao: sessao, data_hora: new Date().toISOString(),
+      evento: 'teste_gratuito_concluido', versao: 'v2', variante: variante, sessao: sessao, data_hora: new Date().toISOString(),
       trilha: estado.trilha, resposta_entrada: estado.entrada, respostas: estado.respostas.slice(),
       utm_source: origem.utm_source || '', utm_medium: origem.utm_medium || '', utm_campaign: origem.utm_campaign || '',
       utm_content: origem.utm_content || '', utm_term: origem.utm_term || '', fbclid: origem.fbclid || '',
@@ -221,7 +237,8 @@
             // abre o resultado aqui mesmo (mais rápido), com os dados que o servidor confirmou
             var u = new URL(res.j.url);
             u.searchParams.set('trilha',estado.trilha);
-            u.searchParams.set('v','2');
+            u.searchParams.set('v','3');
+            u.searchParams.set('publico',variante);
             Object.keys(origem).forEach(function(k){if(origem[k])u.searchParams.set(k,origem[k]);});
             try{sessionStorage.setItem('oam-trilha-'+(u.searchParams.get('s')||sessao),estado.trilha);}catch(e){}
             location.href = '/resultado/' + u.search;
@@ -252,7 +269,7 @@
     var alvo = ev.target.closest('[data-comecar],[data-voltar],[data-resp]');
     if (!alvo) return;
     if(travado && !alvo.hasAttribute('data-voltar'))return;
-    if (alvo.hasAttribute('data-comecar')) { if (!vistos.inicio && window.eventoMedicao) { vistos.inicio = true; window.eventoMedicao(sessao, 'quiz_inicio', {}); } ir(1); return; }
+    if (alvo.hasAttribute('data-comecar')) { var esc0 = alvo.getAttribute('data-comecar'); if (esc0 === 'f' || esc0 === 'm') escolherVariante(esc0); if (!T) return; if (!vistos.inicio && window.eventoMedicao) { vistos.inicio = true; window.eventoMedicao(sessao, 'quiz_inicio', {}); } ir(1); return; }
     if (alvo.hasAttribute('data-voltar')) {
       var p = estado.passo;
       if (p === 1) { estado.entrada = ''; ir(0); }
@@ -266,8 +283,8 @@
     Array.prototype.forEach.call(app.querySelectorAll('[data-resp]'), function (b) { b.classList.toggle('marcada', b === alvo); });
     if (passo === 1) {
       var r = T.entrada.respostas.filter(function (x) { return x.id === id; })[0];
-      if (estado.trilha && estado.trilha !== r.trilha) { estado.respostas = []; estado.ordem = {}; }
-      estado.entrada = id; estado.trilha = r.trilha;
+      if (estado.trilha && estado.trilha !== r.rota) { estado.respostas = []; estado.ordem = {}; }
+      estado.entrada = id; estado.trilha = r.rota;
     } else {
       estado.respostas[passo - 2] = id;
       estado.respostas.length = passo - 1;
