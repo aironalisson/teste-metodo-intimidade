@@ -113,5 +113,5 @@
     });
   }
 
-  window.Resultado2 = { pagina: pagina, ligarAmostras: ligarAmostras, obrigado: obrigado };
+  window.Resultado2 = { pagina: pagina, ligarAmostras: ligarAmostras, obrigado: obrigado, video: video, lista: lista, botao: botao, esc: esc };
 })();

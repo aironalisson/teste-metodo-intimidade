@@ -55,3 +55,15 @@
 @media(max-width:520px){.r2-caminho .process{grid-template-columns:1fr;gap:8px}.r2-caminho .process div{grid-template-columns:54px 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:3px;text-align:left;padding:12px 14px;align-items:center}.r2-caminho .process b{grid-row:1/3;text-align:center;font-size:20px}.r2-caminho .process strong{font-size:15px}.r2-caminho .process span{font-size:13.5px}}
 .r2-caminho h2{text-align:center}
 .r2-presente{margin:-4px 0 14px;text-align:center;font:italic 18px/1.45 Georgia,serif;color:#4a2a2e}
+.r2-status{margin:14px 16px 0;padding:10px 14px;border-radius:10px;background:#eef4ea;color:#2f4b2a;font-size:14px;text-align:center}
+.r2-status span{font-weight:700}
+.r2-pos{grid-template-columns:1fr !important}
+.r2-credito{margin:14px 0 4px;padding:12px 14px;border:1px dashed #c9a86a;border-radius:12px;background:#fffaf2;text-align:center;font-size:14.5px;line-height:1.45;color:#4f3f3a}
+.r2-credito p{margin:0}
+.r2-conta{margin-top:6px !important;font:17px Georgia,serif;color:#3a2427}
+.r2-vista{margin-top:4px}
+.r2-link{background:none;border:0;padding:0;font:inherit;color:#8a5a2b;text-decoration:underline;cursor:pointer}
+.r2-seguir{padding:4px 16px 28px;text-align:center}
+.r2-seguir .btn{display:block}
+.r2-ajuda a{color:#8a5a2b}
+a.btn{display:block;text-align:center;text-decoration:none}
