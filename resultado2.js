@@ -66,7 +66,7 @@
   }
   function obrigado() {
     return '<section class="r2-obrigado" id="obrigado"><h2>Obrigado por compartilhar sua experiência comigo.</h2><p class="r2-presente">Agora quero retribuir com um presente especial pra você.</p>' +
-      video('4a', '/img/capa-vsl4a-v3.webp', '') +
+      video('4a', '/img/capa-vsl4a-v4.webp', '') +
       '<a class="btn gold" data-action="grupo" href="' + esc(C.grupoAula) + '" target="_blank" rel="noopener noreferrer">QUERO PARTICIPAR DA AULA GRATUITA</a>' +
       '<p class="small center">O link da aula é enviado no grupo do WhatsApp.</p></section>';
   }
@@ -79,7 +79,7 @@
       '<p class="hero-insight">' + esc(D.impacto) + '</p></section>' +
       '<div class="r2-corpo">' +
       '<details class="reader r2-entenda"><summary>Entenda melhor o seu resultado</summary><div class="text"><p>' + esc(D.texto) + '</p></div></details>' +
-      '<section class="r2-ponte"><h2>E agora, o que fazer pra voltar a ser feliz no amor?</h2>' + video(1, '/img/capa-vsl1-v3.webp', '') + '</section>' +
+      '<section class="r2-ponte"><h2>E agora, o que fazer pra voltar a ser feliz no amor?</h2>' + video(1, '/img/capa-vsl1-v4.webp', '') + '</section>' +
       '<section class="r2-ofertas" id="offer">' + cartaoSessao(false) + cartaoMaterial(false) + '</section>' +
       am.html +
       '<section class="r2-bloco r2-caminho"><h2>O caminho para voltar a ser feliz no amor</h2><div class="process">' +
