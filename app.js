@@ -112,19 +112,24 @@
     m: '<img class="capa-img" src="img/v2-m-p1-1.webp" alt="Homem pensativo" width="360" height="360" fetchpriority="high">'
   };
   function capa() {
-    var botoes = variante
-      ? '<button type="button" class="botao" data-comecar>QUERO ENCONTRAR RESPOSTAS</button>'
-      : '<p class="sub" style="text-align:center;font-size:15px;margin-bottom:-4px">Escolha a versão do teste:</p>' +
-        '<div style="display:flex;gap:10px"><button type="button" class="botao" data-comecar="f">VERSÃO FEMININA</button>' +
-        '<button type="button" class="botao" data-comecar="m">VERSÃO MASCULINA</button></div>';
-    app.innerHTML = '<section class="tela capa">' + MARCA + (CAPA_IMG[variante] || CAPA_IMG.f) +
-      '<div style="display:flex;flex-direction:column;gap:10px"><span class="selo">TESTE GRATUITO</span>' +
+    var rodape = '<p class="rodape">Por Airon Pereira, autor de Como faço você me amar? E criador do Método Intimidade.<br><a href="https://www.metodointimidade.com.br/pol%C3%ADtica-de-privacidade" target="_blank" rel="noopener">Política de privacidade</a></p>';
+    var textos = '<div style="display:flex;flex-direction:column;gap:10px"><span class="selo">TESTE GRATUITO</span>' +
       '<h1>Por que dói amar?</h1>' +
       '<p class="sub">Quando as coisas não vão bem na vida amorosa, algumas perguntas não saem da cabeça.</p>' +
-      '<p class="sub">Responda 8 perguntas e comece a compreender melhor o que te machuca.</p></div>' +
-      botoes + '<p class="rodape">Cerca de 4 minutos</p>' +
-      '<p class="rodape">Por Airon Pereira, autor de Como faço você me amar? E criador do Método Intimidade.<br><a href="https://www.metodointimidade.com.br/pol%C3%ADtica-de-privacidade" target="_blank" rel="noopener">Política de privacidade</a></p></section>';
-    if (T) preCarregar(T.entrada.respostas);
+      '<p class="sub">Responda 8 perguntas e comece a compreender melhor o que te machuca.</p></div>';
+    if (variante) {
+      app.innerHTML = '<section class="tela capa">' + MARCA + CAPA_IMG[variante] + textos +
+        '<button type="button" class="botao" data-comecar>QUERO ENCONTRAR RESPOSTAS</button><p class="rodape">Cerca de 4 minutos</p>' + rodape + '</section>';
+      preCarregar(T.entrada.respostas);
+      return;
+    }
+    // anúncios neutros: a escolha é a própria foto da capa (ela se reconhece e já começa)
+    app.innerHTML = '<section class="tela capa escolha">' + MARCA + textos +
+      '<p class="chamada-escolha">Para cada pergunta falar da sua história, me conta:</p>' +
+      '<div class="grade escolha-grade">' +
+      '<button type="button" class="opcao" data-comecar="f"><img class="foto" src="img/capa.webp" alt="" width="180" height="180"><span class="txt">Sou mulher</span></button>' +
+      '<button type="button" class="opcao" data-comecar="m"><img class="foto" src="img/v2-m-p1-1.webp" alt="" width="180" height="180"><span class="txt">Sou homem</span></button>' +
+      '</div><p class="rodape">Cerca de 4 minutos</p>' + rodape + '</section>';
   }
 
   // passo 1 = entrada; passos 2..8 = perguntas 1..7 da trilha
