@@ -23,7 +23,10 @@
       { img: '/img/r15-' + v + '-exercicio.webp', rotulo: 'Exercícios de mudança', pag: 18 }
     ];
     return { lista: a, html: '<section class="r2-bloco"><h2>Veja como é o seu plano</h2><div class="samples">' + a.map(function (x, i) {
-      return '<button type="button" class="sample" data-sample="' + i + '" aria-label="Ampliar ' + x.rotulo + '"><img src="' + x.img + '" alt="' + x.rotulo + ' de um plano de exemplo" loading="lazy"><span>' + x.rotulo + '</span></button>';
+      var foto = i === 0
+        ? '<span class="sample-book"><span class="sample-book-volume"><img src="' + x.img + '" alt="Capa do plano digital em representação 3D" loading="lazy"></span></span>'
+        : '<img src="' + x.img + '" alt="' + x.rotulo + ' de um plano de exemplo" loading="lazy">';
+      return '<button type="button" class="sample" data-sample="' + i + '" aria-label="Ampliar ' + x.rotulo + '">' + foto + '<span>' + x.rotulo + '</span>' + (i === 0 ? '<span class="digital-caption">DIGITAL · PDF</span>' : '') + '</button>';
     }).join('') + '</div><p class="small">Páginas de um plano de exemplo. O seu é preparado a partir das suas respostas. Entrega digital em PDF.</p></section>' };
   }
   var MATERIAL = ['Resultado personalizado do segundo teste', 'Dez exercícios personalizados', 'Livro <i>Como faço você me amar?</i>'];
