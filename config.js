@@ -18,7 +18,7 @@ window.CONFIG = {
   // Vídeos (720p: o mesmo vídeo do Wix, bem mais leve para o celular)
   // Vazio = sem vídeo (a oferta aparece direto)
   // Vídeos de dezembro (Wix Mídia > pasta "VSLs dezembro 26"), versão 720p
-  vsl1: 'https://video.wixstatic.com/video/535e9c_083d8a93e21a4fafad86fa74486f3690/720p/mp4/file.mp4', // resultado (3min57)
+  vsl1: 'https://video.wixstatic.com/video/535e9c_d6c7a19f911040f3882d2c9615f7adc3/720p/mp4/file.mp4', // resultado (versão com depoimentos, 16/12)
   vsl2: 'https://video.wixstatic.com/video/535e9c_c4fe9b8f1f7241ac919979ad1fee1cad/720p/mp4/file.mp4', // pós-compra do material: upgrade (1min19)
   vsl3: 'https://video.wixstatic.com/video/535e9c_64936d8fd3bc421b9755330f463f4b26/720p/mp4/file.mp4', // sessão comprada: agendamento (32s)
   vsl4a: 'https://video.wixstatic.com/video/535e9c_3042e25d4fe947b1bc00a9c9ce57bca5/720p/mp4/file.mp4', // depois da avaliação: convite da aula (44s)
