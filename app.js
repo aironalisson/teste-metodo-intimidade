@@ -10,6 +10,8 @@
   if (variante !== 'f' && variante !== 'm') { try { variante = sessionStorage.getItem('teste_variante') || ''; } catch (e) { variante = ''; } }
   if (variante !== 'f' && variante !== 'm') variante = '';
   var T = variante ? window.QUIZ2[variante] : null;
+  // Anúncio feminino ou masculino (?publico=f|m no link): sem capa, abre direto na 1ª pergunta. O neutro continua com a capa.
+  var semCapa = /^[fm]$/.test((new URLSearchParams(location.search).get('publico') || '').toLowerCase()) && !!T;
   function escolherVariante(v) {
     variante = v; T = window.QUIZ2[v];
     try { sessionStorage.setItem('teste_variante', v); } catch (e) { /* ignora */ }
@@ -164,7 +166,7 @@
     }
     var escolhida = ehEntrada ? estado.entrada : estado.respostas[passo - 2];
     var ehFrase = respostas[0] && respostas[0].frase;
-    var h = '<section class="tela pergunta">' + topo(passo, true) + (comentario ? '<div class="comentario-quiz" role="status">' + realce(comentario) + '</div>' : '') + '<div id="nova-pergunta" style="display:flex;flex-direction:column;gap:16px"' + (comentario ? ' hidden' : '') + '>' +
+    var h = '<section class="tela pergunta">' + topo(passo, !(semCapa && passo === 1)) + (comentario ? '<div class="comentario-quiz" role="status">' + realce(comentario) + '</div>' : '') + '<div id="nova-pergunta" style="display:flex;flex-direction:column;gap:16px"' + (comentario ? ' hidden' : '') + '>' +
       '<div style="display:flex;flex-direction:column;gap:8px;margin-top:4px"><h1>' + esc(p.pergunta) + '</h1>' +
       (p.subtitulo ? '<p class="sub" style="font-size:16px">' + esc(p.subtitulo) + '</p>' : '') + '</div>';
     if (ehFrase) {
@@ -177,7 +179,7 @@
           '<span class="txt">' + esc(r.texto) + '</span><span class="check">' + CHECK + '</span></button>';
       }).join('') + '</div>';
     }
-    h += '</div><div class="cresce"></div><p class="rodape" style="font-size:15px">Suas respostas ficam só entre nós.</p></section>';
+    h += '</div><div class="cresce"></div><p class="rodape" style="font-size:15px">Suas respostas ficam só entre nós.' + (semCapa && passo === 1 ? '<br><a href="https://www.metodointimidade.com.br/pol%C3%ADtica-de-privacidade" target="_blank" rel="noopener" style="font-size:13px;color:inherit">Política de privacidade</a>' : '') + '</p></section>';
     app.innerHTML = h;
     var bloco=document.getElementById('nova-pergunta');
     if(comentario){bloco.hidden=false;bloco.style.visibility='hidden';bloco.style.display='flex';encaixar();bloco.style.display='none';bloco.style.visibility='';var t=++transicao;setTimeout(function(){if(t!==transicao)return;bloco.hidden=false;bloco.style.display='flex';bloco.classList.add('aparece-quiz');encaixar();travado=false;},2000);}else{travado=false;encaixar();}
@@ -299,8 +301,13 @@
   });
 
   // ---------- início ----------
-  ir(0);
   marcar(0);
+  if (semCapa) {
+    if (window.eventoMedicao) { vistos.inicio = true; window.eventoMedicao(sessao, 'quiz_inicio', {}); }
+    ir(1);
+  } else {
+    ir(0);
+  }
   if ('requestIdleCallback' in window) requestIdleCallback(carregarPixel, { timeout: 1500 }); else setTimeout(carregarPixel, 600);
 })();
 
