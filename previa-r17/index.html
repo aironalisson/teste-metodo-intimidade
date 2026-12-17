@@ -18,6 +18,6 @@ var n=0;function ev(nome,d){n++;console.log('[evento simulado]',nome,JSON.string
 function salvar(){return q.get('falha')?Promise.reject(new Error('simulado')):new Promise(function(r){setTimeout(r,250);});}
 try{localStorage.removeItem('r17-aula-previa');}catch(e){}
 var ok=window.Resultado17.montar(document.getElementById('r17'),{v:v,k:k,s:'previa',agora:q.get('vazio')?function(){return new Date('2026-12-24T08:00:00-03:00');}:agora,aoEvento:ev,salvar:salvar,base:'../'});
-if(!ok)document.getElementById('r17').innerHTML='<p>Não encontrei seu resultado. Abra o link original ou faça o teste de novo.</p><a href="/">Voltar ao teste</a>';
+if(!ok)document.getElementById('r17').innerHTML='<p>Não achei seu resultado. Abra o link que você recebeu ou faça o teste de novo.</p><a href="/">Voltar ao teste</a>';
 })();
 </script></body></html>

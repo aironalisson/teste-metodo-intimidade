@@ -38,7 +38,7 @@
   }
   function escolhidaTexto(a) {
     var quando = a.offset === 0 ? 'hoje' : a.offset === 1 ? 'amanhã' : DIAS[a.dia.getUTCDay()];
-    return 'Você escolheu ' + quando + ', ' + dataCurta(a.dia) + ', às ' + hora(a.h) + '. Horário de Brasília.';
+    return 'Sua aula: ' + quando + ', ' + dataCurta(a.dia) + ', às ' + hora(a.h) + ' (horário de Brasília).';
   }
   function ics(a) {
     function f(d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
@@ -54,9 +54,9 @@
   function html(v, k, o) {
     var d = T[v][k], rotaB = k.charAt(0) === 'B';
     var depo = C.depoimentosAutorizados === false ? '' :
-      '<section class="r17-relatos"><h2>O que dizem sobre o Airon</h2>' +
-      '<figure><blockquote>“Foi libertador.”</blockquote><figcaption>Após uma live do Airon</figcaption></figure>' +
-      (rotaB ? '<figure><blockquote>“Podemos recomeçar.”</blockquote><figcaption>Após uma conversa com o Airon</figcaption></figure>' : '') +
+      '<section class="r17-relatos"><h2>O que falam do Airon</h2>' +
+      '<figure><blockquote>“Foi libertador.”</blockquote><figcaption>Depois de uma live do Airon</figcaption></figure>' +
+      (rotaB ? '<figure><blockquote>“Podemos recomeçar.”</blockquote><figcaption>Depois de conversar com o Airon</figcaption></figure>' : '') +
       '</section>';
     return '' +
       '<header class="r17-topo"><span class="r17-marca"><svg width="30" height="19" viewBox="0 0 46 28" aria-hidden="true"><circle cx="16" cy="14" r="11.5" fill="none" stroke="#C9A84C" stroke-width="2.5"/><circle cx="30" cy="14" r="11.5" fill="none" stroke="#C9A84C" stroke-width="2.5"/></svg>Método Intimidade</span><span class="r17-privado"><svg class="r17-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="11" rx="2.5" fill="currentColor"/></svg>Resultado privado</span></header>' +
@@ -66,30 +66,30 @@
           '<h1 id="r17-titulo">' + esc(d.titulo) + '</h1>' +
           '<p class="r17-resumo">' + esc(d.resumo) + '</p>' +
           '<p class="r17-frase">' + esc(d.frase) + '</p>' +
-          '<p class="r17-sigilo"><svg class="r17-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="11" rx="2.5" fill="currentColor"/></svg>Este resultado é só seu. Ele abre apenas pelo seu link.</p>' +
+          '<p class="r17-sigilo"><svg class="r17-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="11" rx="2.5" fill="currentColor"/></svg>Este resultado é só seu. Só abre pelo seu link.</p>' +
         '</div>' +
         '<figure class="r17-cena"><img src="' + esc(o.base + d.img) + '" alt="" width="360" height="360" decoding="async" onerror="this.parentNode.remove()"></figure>' +
       '</section>' +
       '<section class="r17-aula" id="r17-aula" aria-labelledby="r17-aula-titulo">' +
         '<p class="r17-selo"><span class="r17-pulso"></span>Aula gratuita ao vivo</p>' +
         '<h2 id="r17-aula-titulo">' + AULA + '</h2>' +
-        (rotaB ? '<p class="r17-rotab">Essa aula também é pra quem já está com alguém.</p>' : '') +
+        (rotaB ? '<p class="r17-rotab">Serve também pra quem está namorando ou casado.</p>' : '') +
         '<p class="r17-convite">' + esc(d.aula) + '</p>' +
         '<p class="r17-airon"><img src="' + esc(o.base) + 'img/r14-airon.webp" alt="" width="56" height="56"><span><strong>Com Airon Pereira</strong>Criador do Método Intimidade</span></p>' +
-        '<ul class="r17-garantias"><li><svg class="r17-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#C9A84C"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#1A1714" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Grátis, ao vivo e online</li><li><svg class="r17-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#C9A84C"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#1A1714" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Ninguém precisa contar a própria história</li><li><svg class="r17-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#C9A84C"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#1A1714" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Você escolhe o dia que for melhor</li></ul>' +
+        '<ul class="r17-garantias"><li><svg class="r17-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#C9A84C"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#1A1714" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Grátis e ao vivo, pelo celular</li><li><svg class="r17-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#C9A84C"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#1A1714" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Você não precisa contar sua história</li><li><svg class="r17-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#C9A84C"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#1A1714" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Você escolhe o melhor dia</li></ul>' +
         '<div class="r17-agenda" id="r17-agenda" aria-live="polite"></div>' +
       '</section>' +
-      '<details class="r17-mais" id="r17-mais"><summary>Entender mais do meu resultado</summary>' +
+      '<details class="r17-mais" id="r17-mais"><summary>Ler mais sobre o meu resultado</summary>' +
         '<div class="r17-mais-corpo"><p>' + esc(d.texto) + '</p><p class="r17-pergunta">' + esc(d.pergunta) + '</p></div>' +
       '</details>' +
       depo +
       '<section class="r17-passos"><h2>Como participar</h2><ol>' +
-        '<li><strong>Escolha seu horário.</strong> Veja qual dia é melhor pra você.</li>' +
-        '<li><strong>Entre no grupo do WhatsApp.</strong> Vou mandar o link da aula por lá.</li>' +
-        '<li><strong>Participe ao vivo.</strong> No dia escolhido, abra o grupo e toque no link.</li>' +
+        '<li><strong>Escolha o horário.</strong> Veja o melhor dia pra você.</li>' +
+        '<li><strong>Entre no grupo do WhatsApp.</strong> O link da aula chega lá.</li>' +
+        '<li><strong>Entre na aula.</strong> No dia, abra o grupo e toque no link.</li>' +
       '</ol><button type="button" class="r17-btn" id="r17-final">Escolher meu horário</button></section>' +
-      '<footer class="r17-rodape"><p>A aula é grátis. No fim, vou falar da minha mentoria. Você só entra se quiser.</p>' +
-        '<p>O teste ajuda você a pensar sobre sua relação. Ele não dá um diagnóstico.</p>' +
+      '<footer class="r17-rodape"><p>A aula é grátis. No final, vou falar da minha mentoria. Só entra quem quiser.</p>' +
+        '<p>O teste ajuda você a pensar na sua relação. Ele não é um diagnóstico.</p>' +
         (o.p ? '<p><a href="/obrigado/?p=' + encodeURIComponent(o.p) + '">Já comprei. Ver meu acesso</a></p>' : '') +
       '</footer>';
   }
@@ -116,21 +116,21 @@
       var h = aviso ? '<p class="r17-aviso" role="alert">' + esc(aviso) + '</p>' : '';
       if (atual && !aberto) {
         h += '<p class="r17-escolhido">' + esc(escolhidaTexto(atual)) + '</p>' +
-          (foiAoGrupo ? '<p class="r17-proximo">Confira se você entrou no grupo. É lá que vou mandar o link da aula.</p>'
-            : '<p class="r17-proximo">Agora entre no grupo do WhatsApp. Vou mandar o link da aula por lá.</p>') +
+          (foiAoGrupo ? '<p class="r17-proximo">Você entrou no grupo? O link da aula chega lá.</p>'
+            : '<p class="r17-proximo">Agora entre no grupo do WhatsApp. O link da aula chega lá.</p>') +
           '<a class="r17-btn r17-zap" id="r17-grupo" href="' + esc(C.grupoAula || '#') + '" target="_blank" rel="noopener">Entrar no grupo do WhatsApp</a>' +
           '<p class="r17-menores"><button type="button" class="r17-link" id="r17-trocar">Trocar horário</button>' +
           '<a class="r17-link" id="r17-ics" href="' + ics(atual) + '" download="aula-metodo-intimidade.ics">Salvar na agenda</a></p>';
         finalBtn.textContent = 'Ver meu horário';
       } else if (aberto) {
-        if (!lista.length) h += '<p class="r17-vazio">Ainda não há horários disponíveis. Volte mais tarde.</p>';
-        else h += '<p class="r17-pergunta-agenda">Escolha o dia e o horário</p><p class="r17-fuso">Horário de Brasília</p><ul class="r17-opcoes">' +
+        if (!lista.length) h += '<p class="r17-vazio">Ainda não tem horário. Volte mais tarde.</p>';
+        else h += '<p class="r17-pergunta-agenda">Escolha o dia e a hora</p><p class="r17-fuso">Horário de Brasília</p><ul class="r17-opcoes">' +
           lista.map(function (a) { return '<li><button type="button" class="r17-opcao' + (atual && atual.id === a.id ? ' on' : '') + '" data-id="' + a.id + '">' + esc(rotulo(a)) + '</button></li>'; }).join('') + '</ul>';
-        h += '<button type="button" class="r17-link r17-fechar" id="r17-fechar">Fechar horários</button>';
+        h += '<button type="button" class="r17-link r17-fechar" id="r17-fechar">Fechar</button>';
       } else {
-        if (lista.length && lista[0].offset === 0) { var falta = Math.round((lista[0].inicio - agoraFn()) / 60e3); h += '<p class="r17-hoje"><span>Próxima aula</span>Hoje, às ' + hora(lista[0].h) + ' · Horário de Brasília' + (falta < 600 ? '<em>Começa em ' + (falta >= 60 ? Math.floor(falta / 60) + 'h ' : '') + pad(falta % 60) + 'min</em>' : '') + '</p>'; }
+        if (lista.length && lista[0].offset === 0) { var falta = Math.round((lista[0].inicio - agoraFn()) / 60e3); h += '<p class="r17-hoje"><span>Próxima aula</span>Hoje, às ' + hora(lista[0].h) + ' (horário de Brasília)' + (falta < 600 ? '<em>Começa em ' + (falta >= 60 ? Math.floor(falta / 60) + 'h' + (falta % 60 ? pad(falta % 60) : '') : falta + ' min') + '</em>' : '') + '</p>'; }
         h += '<button type="button" class="r17-btn" id="r17-abrir">Escolher meu horário</button>' +
-          '<p class="r17-sob">Online e em grupo. Você pode só ouvir.</p>';
+          '<p class="r17-sob">Em grupo, pela internet. Você pode só ouvir.</p>';
         finalBtn.textContent = 'Escolher meu horário';
       }
       box.innerHTML = h;
