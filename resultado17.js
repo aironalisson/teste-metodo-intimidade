@@ -59,22 +59,24 @@
       (rotaB ? '<figure><blockquote>“Podemos recomeçar.”</blockquote><figcaption>Após uma conversa com o Airon</figcaption></figure>' : '') +
       '</section>';
     return '' +
-      '<header class="r17-marca">Método Intimidade</header>' +
+      '<header class="r17-topo"><span class="r17-marca"><svg width="30" height="19" viewBox="0 0 46 28" aria-hidden="true"><circle cx="16" cy="14" r="11.5" fill="none" stroke="#C9A84C" stroke-width="2.5"/><circle cx="30" cy="14" r="11.5" fill="none" stroke="#C9A84C" stroke-width="2.5"/></svg>Método Intimidade</span><span class="r17-privado"><svg class="r17-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="11" rx="2.5" fill="currentColor"/></svg>Resultado privado</span></header>' +
       '<section class="r17-resposta" aria-labelledby="r17-titulo">' +
         '<div class="r17-texto">' +
           '<p class="r17-sobre">Seu resultado</p>' +
           '<h1 id="r17-titulo">' + esc(d.titulo) + '</h1>' +
           '<p class="r17-resumo">' + esc(d.resumo) + '</p>' +
           '<p class="r17-frase">' + esc(d.frase) + '</p>' +
+          '<p class="r17-sigilo"><svg class="r17-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="11" rx="2.5" fill="currentColor"/></svg>Este resultado é só seu. Ele abre apenas pelo seu link.</p>' +
         '</div>' +
         '<figure class="r17-cena"><img src="' + esc(o.base + d.img) + '" alt="" width="360" height="360" decoding="async" onerror="this.parentNode.remove()"></figure>' +
       '</section>' +
       '<section class="r17-aula" id="r17-aula" aria-labelledby="r17-aula-titulo">' +
-        '<p class="r17-selo">Aula gratuita ao vivo</p>' +
+        '<p class="r17-selo"><span class="r17-pulso"></span>Aula gratuita ao vivo</p>' +
         '<h2 id="r17-aula-titulo">' + AULA + '</h2>' +
         (rotaB ? '<p class="r17-rotab">Essa aula também é pra quem já está com alguém.</p>' : '') +
         '<p class="r17-convite">' + esc(d.aula) + '</p>' +
-        '<p class="r17-airon"><img src="' + esc(o.base) + 'img/r14-airon.webp" alt="" width="44" height="44">Com Airon Pereira · Criador do Método Intimidade</p>' +
+        '<p class="r17-airon"><img src="' + esc(o.base) + 'img/r14-airon.webp" alt="" width="56" height="56"><span><strong>Com Airon Pereira</strong>Criador do Método Intimidade</span></p>' +
+        '<ul class="r17-garantias"><li><svg class="r17-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#C9A84C"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#1A1714" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Grátis, ao vivo e online</li><li><svg class="r17-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#C9A84C"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#1A1714" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Ninguém precisa contar a própria história</li><li><svg class="r17-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#C9A84C"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#1A1714" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Você escolhe o dia que for melhor</li></ul>' +
         '<div class="r17-agenda" id="r17-agenda" aria-live="polite"></div>' +
       '</section>' +
       '<details class="r17-mais" id="r17-mais"><summary>Entender mais do meu resultado</summary>' +
@@ -126,7 +128,7 @@
           lista.map(function (a) { return '<li><button type="button" class="r17-opcao' + (atual && atual.id === a.id ? ' on' : '') + '" data-id="' + a.id + '">' + esc(rotulo(a)) + '</button></li>'; }).join('') + '</ul>';
         h += '<button type="button" class="r17-link r17-fechar" id="r17-fechar">Fechar horários</button>';
       } else {
-        if (lista.length && lista[0].offset === 0) h += '<p class="r17-hoje">Hoje, às ' + hora(lista[0].h) + ' · Horário de Brasília</p>';
+        if (lista.length && lista[0].offset === 0) { var falta = Math.round((lista[0].inicio - agoraFn()) / 60e3); h += '<p class="r17-hoje"><span>Próxima aula</span>Hoje, às ' + hora(lista[0].h) + ' · Horário de Brasília' + (falta < 600 ? '<em>Começa em ' + (falta >= 60 ? Math.floor(falta / 60) + 'h ' : '') + pad(falta % 60) + 'min</em>' : '') + '</p>'; }
         h += '<button type="button" class="r17-btn" id="r17-abrir">Escolher meu horário</button>' +
           '<p class="r17-sob">Online e em grupo. Você pode só ouvir.</p>';
         finalBtn.textContent = 'Escolher meu horário';

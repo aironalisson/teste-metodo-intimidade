@@ -2,8 +2,6 @@
 .r17{--tx:#1A1714;--suave:#4F483F;--ouro:#C9A84C;--ouro-e:#8A6514;--creme:#FAF7F2;--linha:#E8E1D6;--aula:#F3ECDF;--zap:#1E7D4F;
   max-width:600px;margin:0 auto;padding:14px 20px 40px;color:var(--tx);font:17px/1.55 Lato,system-ui,sans-serif;background:#fff}
 .r17 *{box-sizing:border-box}
-.r17-marca{font:700 11px/1 Lato,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ouro-e);margin:2px 0 18px}
-.r17-sobre{margin:0 0 6px;font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--ouro-e)}
 .r17 h1{font:600 32px/1.12 'Cormorant Garamond',Georgia,serif;margin:0 0 14px;letter-spacing:-.01em}
 .r17-resumo{margin:0 0 14px;font-size:18px}
 .r17-frase{margin:0;padding:12px 14px;border-left:4px solid var(--ouro);background:var(--creme);font-weight:700;font-size:18px;line-height:1.45;border-radius:0 8px 8px 0}
@@ -61,3 +59,49 @@
   .r17-aula,.r17-mais,.r17-relatos,.r17-passos,.r17-rodape{max-width:640px;margin-left:auto;margin-right:auto}
   .r17-aula{margin-top:36px}
 }
+
+/* ===== Camada visual: destaque, confiança e sigilo ===== */
+.r17-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 18px}
+.r17-marca{display:flex;align-items:center;gap:8px;font:700 11px/1 Lato,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ouro-e)}
+.r17-privado{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border:1px solid var(--linha);border-radius:99px;font-size:12px;font-weight:700;color:var(--suave);white-space:nowrap}
+.r17-ic{width:13px;height:13px;color:var(--ouro-e);flex:none}
+.r17-resposta{position:relative;margin:0 -20px;padding:22px 20px 24px;background:linear-gradient(180deg,#FBF6EC 0%,#F6EEDF 100%);border-top:1px solid #EFE3CB;border-bottom:1px solid #EFE3CB}
+.r17-sobre{display:inline-flex;align-items:center;gap:7px;margin:0 0 12px;padding:6px 12px;border-radius:99px;background:#1A1714;color:#F3DFA6;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.r17-sobre::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--ouro)}
+.r17 h1{font-size:34px}
+.r17-frase{background:#fff;box-shadow:0 6px 18px -10px rgba(90,64,20,.35)}
+.r17-sigilo{display:flex;align-items:center;gap:7px;margin:12px 0 0;font-size:14px;color:var(--suave)}
+.r17-cena{position:relative;box-shadow:0 14px 30px -16px rgba(40,28,10,.55);outline:1px solid rgba(201,168,76,.55);outline-offset:4px}
+.r17-aula{position:relative;margin:28px -8px 0;padding:24px 22px 22px;background:radial-gradient(120% 80% at 100% 0%,#3A2E1C 0%,#1A1714 60%);color:#F7F1E6;border-radius:20px;box-shadow:0 18px 40px -18px rgba(26,23,20,.7);border:1px solid rgba(201,168,76,.45)}
+.r17-aula h2{color:#fff;font-size:29px}
+.r17-selo{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,.16);color:#F3DFA6;border:1px solid rgba(201,168,76,.5)}
+.r17-pulso{width:8px;height:8px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 0 rgba(229,72,77,.6);animation:r17p 1.8s infinite}
+@keyframes r17p{70%{box-shadow:0 0 0 8px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
+@media (prefers-reduced-motion:reduce){.r17-pulso{animation:none}}
+.r17-rotab{color:#F3DFA6}
+.r17-convite{font-size:18px;color:#F7F1E6}
+.r17-airon{color:#D9CFBF;font-size:14px;margin:0 0 14px}
+.r17-airon img{width:56px;height:56px;border:2px solid var(--ouro)}
+.r17-airon strong{display:block;color:#fff;font-size:16px}
+.r17-garantias{list-style:none;margin:0 0 18px;padding:14px 0 0;border-top:1px solid rgba(201,168,76,.3);display:grid;gap:9px}
+.r17-garantias li{display:flex;align-items:center;gap:10px;font-size:16px}
+.r17-ok{width:20px;height:20px;flex:none}
+.r17-aula .r17-btn{background:linear-gradient(180deg,#E2C46E,#C9A84C);color:#1A1714;box-shadow:0 8px 20px -8px rgba(201,168,76,.8);font-size:19px}
+.r17-aula .r17-zap{background:#25A366;color:#fff;box-shadow:0 8px 20px -8px rgba(37,163,102,.8)}
+.r17-aula .r17-sob,.r17-aula .r17-fuso{color:#CFC4B2}
+.r17-hoje{display:block;margin:0 0 12px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.07);font-size:16px;color:#fff}
+.r17-hoje span{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#F3DFA6;margin-bottom:2px}
+.r17-hoje em{display:block;font-style:normal;font-weight:400;color:#CFC4B2;font-size:14px;margin-top:2px}
+.r17-aula .r17-opcao{background:rgba(255,255,255,.06);border-color:rgba(201,168,76,.35);color:#fff}
+.r17-aula .r17-opcao.on{border-color:var(--ouro)}
+.r17-aula .r17-link{color:#F3DFA6}
+.r17-aula .r17-pergunta-agenda,.r17-aula .r17-escolhido{color:#fff}
+.r17-relatos figure{position:relative;padding:16px 18px 14px;border-left:4px solid var(--ouro)!important;background:#fff;border:1px solid var(--linha);box-shadow:0 8px 22px -16px rgba(40,28,10,.4)}
+.r17-passos ol{list-style:none;padding:0;counter-reset:p;position:relative}
+.r17-passos li{counter-increment:p;position:relative;padding:0 0 16px 48px}
+.r17-passos li::before{content:counter(p);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:#1A1714;color:#F3DFA6;font-weight:700;display:grid;place-items:center}
+.r17-passos li:not(:last-child)::after{content:'';position:absolute;left:15px;top:32px;bottom:2px;width:2px;background:var(--linha)}
+.r17-passos .r17-btn{background:linear-gradient(180deg,#E2C46E,#C9A84C);color:#1A1714}
+.r17-rodape p:first-child{display:flex;gap:8px}
+@media (max-width:359px){.r17-resposta{margin:0 -16px;padding-left:16px;padding-right:16px}.r17 h1{font-size:31px}.r17-privado{display:none}}
+@media (min-width:900px){.r17-resposta{margin:0;padding:36px;border-radius:24px;border:1px solid #EFE3CB}.r17 h1{font-size:42px}.r17-aula{margin-top:40px}}
