@@ -1,0 +1,63 @@
+/* Resultado R17: resposta primeiro, convite da aula logo abaixo. Celular primeiro (320 a 390 px). */
+.r17{--tx:#1A1714;--suave:#4F483F;--ouro:#C9A84C;--ouro-e:#8A6514;--creme:#FAF7F2;--linha:#E8E1D6;--aula:#F3ECDF;--zap:#1E7D4F;
+  max-width:600px;margin:0 auto;padding:14px 20px 40px;color:var(--tx);font:17px/1.55 Lato,system-ui,sans-serif;background:#fff}
+.r17 *{box-sizing:border-box}
+.r17-marca{font:700 11px/1 Lato,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ouro-e);margin:2px 0 18px}
+.r17-sobre{margin:0 0 6px;font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--ouro-e)}
+.r17 h1{font:600 32px/1.12 'Cormorant Garamond',Georgia,serif;margin:0 0 14px;letter-spacing:-.01em}
+.r17-resumo{margin:0 0 14px;font-size:18px}
+.r17-frase{margin:0;padding:12px 14px;border-left:4px solid var(--ouro);background:var(--creme);font-weight:700;font-size:18px;line-height:1.45;border-radius:0 8px 8px 0}
+.r17-cena{margin:18px 0 0;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:var(--creme)}
+.r17-cena img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.r17-aula{margin:26px -6px 0;padding:22px 20px 20px;background:var(--aula);border-radius:16px;scroll-margin-top:12px}
+.r17-selo{display:inline-block;margin:0 0 10px;padding:5px 10px;border-radius:99px;background:#fff;color:var(--ouro-e);font-weight:700;font-size:13px;letter-spacing:.03em}
+.r17-aula h2{font:600 26px/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 10px}
+.r17-rotab{margin:0 0 8px;font-weight:700}
+.r17-convite{margin:0 0 14px}
+.r17-airon{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:14px;color:var(--suave)}
+.r17-airon img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+.r17-btn{display:block;width:100%;min-height:54px;padding:14px 18px;border:0;border-radius:12px;background:var(--tx);color:#fff;font:700 18px/1.2 Lato,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.r17-btn:focus-visible,.r17-opcao:focus-visible,.r17-link:focus-visible,.r17-mais summary:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.r17-zap{background:var(--zap)}
+.r17-sob,.r17-fuso{margin:8px 0 0;text-align:center;font-size:15px;color:var(--suave)}
+.r17-hoje{margin:0 0 10px;font-weight:700;font-size:16px}
+.r17-pergunta-agenda{margin:0;font-weight:700;font-size:18px}
+.r17-fuso{text-align:left;margin:2px 0 10px}
+.r17-opcoes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.r17-opcao{width:100%;min-height:50px;padding:12px 14px;border:2px solid var(--linha);border-radius:10px;background:#fff;color:var(--tx);font:700 17px/1.2 Lato,system-ui,sans-serif;text-align:left;cursor:pointer}
+.r17-opcao.on{border-color:var(--tx)}
+.r17-opcao:disabled{opacity:.6}
+.r17-link{background:none;border:0;padding:8px 4px;color:var(--ouro-e);font:700 15px/1.3 Lato,system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.r17-fechar{display:block;margin:8px auto 0}
+.r17-escolhido{margin:0 0 6px;font-weight:700;font-size:18px}
+.r17-proximo{margin:0 0 14px}
+.r17-menores{display:flex;justify-content:center;gap:18px;margin:8px 0 0}
+.r17-aviso{margin:0 0 10px;padding:10px 12px;border-radius:8px;background:#FDECEA;color:#8C1D18;font-weight:700;font-size:15px}
+.r17-vazio{margin:0 0 6px;font-weight:700}
+.r17-mais{margin:22px 0 0;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.r17-mais summary{list-style:none;cursor:pointer;padding:16px 2px;font-weight:700;display:flex;justify-content:space-between;align-items:center;min-height:48px}
+.r17-mais summary::-webkit-details-marker{display:none}
+.r17-mais summary::after{content:'⌄';font-size:22px;line-height:1;color:var(--ouro-e);transition:transform .2s}
+.r17-mais[open] summary::after{transform:rotate(180deg)}
+.r17-mais-corpo{padding:0 2px 16px}
+.r17-mais-corpo p{margin:0 0 10px}
+.r17-pergunta{font-weight:700}
+.r17-relatos,.r17-passos{margin:28px 0 0}
+.r17-relatos h2,.r17-passos h2{font:600 24px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 12px}
+.r17-relatos figure{margin:0 0 12px;padding:14px 16px;background:var(--creme);border-radius:12px}
+.r17-relatos blockquote{margin:0;font:600 22px/1.3 'Cormorant Garamond',Georgia,serif}
+.r17-relatos figcaption{margin-top:4px;font-size:14px;color:var(--suave)}
+.r17-passos ol{margin:0 0 18px;padding-left:22px}
+.r17-passos li{margin:0 0 10px}
+.r17-rodape{margin:30px 0 0;padding-top:16px;border-top:1px solid var(--linha);font-size:14px;color:var(--suave)}
+.r17-rodape p{margin:0 0 8px}
+.r17-rodape a{color:var(--ouro-e);font-weight:700}
+@media (max-width:359px){.r17{padding-left:16px;padding-right:16px}.r17 h1{font-size:30px}.r17-aula{margin-left:-4px;margin-right:-4px;padding:20px 16px}}
+@media (min-width:900px){
+  .r17{max-width:1000px;padding-top:28px}
+  .r17-resposta{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+  .r17 h1{font-size:40px}
+  .r17-cena{margin:0;aspect-ratio:1/1}
+  .r17-aula,.r17-mais,.r17-relatos,.r17-passos,.r17-rodape{max-width:640px;margin-left:auto;margin-right:auto}
+  .r17-aula{margin-top:36px}
+}
