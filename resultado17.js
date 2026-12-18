@@ -105,7 +105,8 @@
     root.innerHTML = html(v, k, o);
     var box = root.querySelector('#r17-agenda'), finalBtn = root.querySelector('#r17-final');
     var chave = 'r17-aula-' + (o.s || 'sem');
-    var escolha = null, aberto = false, foiAoGrupo = false, aviso = '';
+    var escolha = null, aberto = false, foiAoGrupo = false, aviso = '', pendente = null, contato = null;
+    try { contato = JSON.parse(localStorage.getItem('r17-contato') || 'null'); } catch (e) {}
     try { escolha = JSON.parse(localStorage.getItem(chave) || 'null'); } catch (e) {}
 
     function achar(id) { var l = proximasAulas(agoraFn()); for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
@@ -114,7 +115,15 @@
       var lista = proximasAulas(agoraFn()), atual = escolha && achar(escolha.id);
       if (escolha && !atual) { escolha = null; aviso = 'Esse horário já passou. Escolha outro.'; try { localStorage.removeItem(chave); } catch (e) {} }
       var h = aviso ? '<p class="r17-aviso" role="alert">' + esc(aviso) + '</p>' : '';
-      if (atual && !aberto) {
+      if (pendente) {
+        h += '<p class="r17-escolhido">' + esc(escolhidaTexto(pendente)) + '</p>' +
+          '<form class="r17-form" id="r17-form" novalidate>' +
+          '<label for="r17-nome">Seu nome</label><input id="r17-nome" name="nome" autocomplete="given-name" maxlength="60" required>' +
+          '<label for="r17-zap">Seu WhatsApp com DDD</label><input id="r17-zap" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 91234-5678" maxlength="20" required>' +
+          '<button type="submit" class="r17-btn" id="r17-confirmar">Confirmar meu horário</button>' +
+          '<p class="r17-sob">Vou te mandar o aviso da aula no seu WhatsApp.</p>' +
+          '</form><button type="button" class="r17-link r17-fechar" id="r17-outro">Escolher outro horário</button>';
+      } else if (atual && !aberto) {
         h += '<p class="r17-escolhido">' + esc(escolhidaTexto(atual)) + '</p>' +
           (foiAoGrupo ? '<p class="r17-proximo">Você entrou no grupo? O link da aula chega lá.</p>'
             : '<p class="r17-proximo">Agora entre no grupo do WhatsApp. O link da aula chega lá.</p>') +
@@ -136,6 +145,27 @@
       box.innerHTML = h;
       ligar();
     }
+    function mostrarAviso(campo) {
+      var p = box.querySelector('.r17-aviso');
+      if (!p) { p = document.createElement('p'); p.className = 'r17-aviso'; p.setAttribute('role', 'alert'); box.insertBefore(p, box.firstChild); }
+      p.textContent = aviso; if (campo) campo.focus();
+    }
+    function confirmar(id, botao) {
+      var todos = box.querySelectorAll('button,input');
+      todos.forEach(function (x) { x.disabled = true; });
+      if (botao) botao.textContent = 'Salvando...';
+      salvar({ aula: id, nome: contato.nome, whatsapp: contato.whatsapp }).then(function () {
+        escolha = { id: id }; pendente = null; aberto = false; aviso = '';
+        try { localStorage.setItem(chave, JSON.stringify(escolha)); localStorage.setItem('r17-contato', JSON.stringify(contato)); } catch (e) {}
+        ev('aula_horario_escolhido', { aula: id });
+        desenhar();
+      }, function (erro) {
+        var cod = erro && erro.erro;
+        aviso = cod === 'encerrado' ? 'Esse horário já passou. Escolha outro.' : cod === 'whatsapp' ? 'Confira seu WhatsApp com DDD.' : cod === 'nome' ? 'Escreva seu nome.' : 'Não consegui salvar seu horário. Tente de novo.';
+        if (cod === 'encerrado') { pendente = null; aberto = true; }
+        desenhar();
+      });
+    }
     function abrir() { aberto = true; aviso = ''; ev('aula_agenda_aberta', {}); desenhar(); }
     function ligar() {
       var b;
@@ -144,18 +174,28 @@
       if ((b = box.querySelector('#r17-fechar'))) b.onclick = function () { aberto = false; aviso = ''; desenhar(); };
       if ((b = box.querySelector('#r17-ics'))) b.onclick = function () { ev('aula_calendario_click', { aula: escolha && escolha.id }); };
       if ((b = box.querySelector('#r17-grupo'))) b.onclick = function () { foiAoGrupo = true; ev('grupo_whatsapp_click', { origem: 'resultado', aula: escolha && escolha.id }); setTimeout(desenhar, 300); };
+      if ((b = box.querySelector('#r17-outro'))) b.onclick = function () { pendente = null; aberto = true; aviso = ''; desenhar(); };
+      var form = box.querySelector('#r17-form');
+      if (form) {
+        if (contato) { form.nome.value = contato.nome || ''; form.whatsapp.value = contato.whatsapp || ''; }
+        form.onsubmit = function (e) {
+          e.preventDefault();
+          var nome = form.nome.value.trim(), zap = form.whatsapp.value.replace(/\D/g, '');
+          if (zap.length >= 12 && zap.indexOf('55') === 0) zap = zap.slice(2);
+          if (nome.length < 2) { aviso = 'Escreva seu nome.'; return mostrarAviso(form.nome); }
+          if (!/^[1-9][0-9]9\d{8}$/.test(zap)) { aviso = 'Confira seu WhatsApp com DDD.'; return mostrarAviso(form.whatsapp); }
+          contato = { nome: nome, whatsapp: zap };
+          confirmar(pendente.id, box.querySelector('#r17-confirmar'));
+        };
+        (contato ? form.querySelector('#r17-confirmar') : form.nome).focus({ preventScroll: true });
+      }
       box.querySelectorAll('.r17-opcao').forEach(function (btn) {
         btn.onclick = function () {
-          var id = btn.dataset.id, a = achar(id);
+          var a = achar(btn.dataset.id);
           if (!a) { aviso = 'Esse horário já passou. Escolha outro.'; return desenhar(); }
-          box.querySelectorAll('.r17-opcao').forEach(function (x) { x.disabled = true; });
-          btn.textContent = 'Salvando...';
-          salvar({ aula: id }).then(function () {
-            escolha = { id: id }; aberto = false; aviso = '';
-            try { localStorage.setItem(chave, JSON.stringify(escolha)); } catch (e) {}
-            ev('aula_horario_escolhido', { aula: id });
-            desenhar();
-          }, function () { aviso = 'Não consegui salvar seu horário. Tente de novo.'; desenhar(); });
+          aviso = '';
+          if (contato && escolha) return confirmar(a.id, btn); // trocar de horário: já tem nome e WhatsApp
+          pendente = a; aberto = false; desenhar();
         };
       });
     }
@@ -176,5 +216,15 @@
     return true;
   }
 
-  window.Resultado17 = { montar: montar, proximasAulas: proximasAulas, rotulo: rotulo };
+  // Para a página real: grava a inscrição no Wix. Rejeita com {erro} quando o servidor recusa.
+  function salvarServidor(s, v, k) {
+    return function (d) {
+      var corpo = JSON.stringify({ sessao: s, aula: d.aula, nome: d.nome, whatsapp: d.whatsapp, publico: v, cenario: k });
+      return fetch((C.api || '') + 'aulaInscricao', { method: 'POST', body: corpo, headers: { 'Content-Type': 'text/plain' }, mode: 'cors' })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (!j || !j.ok) throw (j || {}); return j; });
+    };
+  }
+
+  window.Resultado17 = { montar: montar, proximasAulas: proximasAulas, rotulo: rotulo, salvarServidor: salvarServidor };
 })();

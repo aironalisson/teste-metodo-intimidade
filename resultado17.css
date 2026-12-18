@@ -105,3 +105,11 @@
 .r17-rodape p:first-child{display:flex;gap:8px}
 @media (max-width:359px){.r17-resposta{margin:0 -16px;padding-left:16px;padding-right:16px}.r17 h1{font-size:31px}.r17-privado{display:none}}
 @media (min-width:900px){.r17-resposta{margin:0;padding:36px;border-radius:24px;border:1px solid #EFE3CB}.r17 h1{font-size:42px}.r17-aula{margin-top:40px}}
+
+/* Formulário: nome e WhatsApp depois de escolher o horário */
+.r17-form{display:grid;gap:6px;margin:6px 0 0}
+.r17-form label{font-weight:700;font-size:15px;margin-top:6px}
+.r17-form input{width:100%;min-height:52px;padding:12px 14px;border-radius:10px;border:2px solid rgba(201,168,76,.5);background:#fff;color:#1A1714;font:17px/1.2 Lato,system-ui,sans-serif}
+.r17-form input:focus{outline:3px solid var(--ouro);outline-offset:1px}
+.r17-form .r17-btn{margin-top:12px}
+.r17-aula .r17-aviso{background:#FDECEA;color:#8C1D18}

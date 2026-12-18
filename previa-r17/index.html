@@ -16,7 +16,7 @@ var ag=q.get('agora'),agora=ag?function(){return new Date(ag+':00-03:00');}:null
 if(q.get('vazio'))window.Resultado17.__vazio=true;
 var n=0;function ev(nome,d){n++;console.log('[evento simulado]',nome,JSON.stringify(d||{}));document.getElementById('pv-ev').textContent='Último evento: '+nome+' ('+n+')';}
 function salvar(){return q.get('falha')?Promise.reject(new Error('simulado')):new Promise(function(r){setTimeout(r,250);});}
-try{localStorage.removeItem('r17-aula-previa');}catch(e){}
+try{localStorage.removeItem('r17-aula-previa');localStorage.removeItem('r17-contato');}catch(e){}
 var ok=window.Resultado17.montar(document.getElementById('r17'),{v:v,k:k,s:'previa',agora:q.get('vazio')?function(){return new Date('2026-12-24T08:00:00-03:00');}:agora,aoEvento:ev,salvar:salvar,base:'../'});
 if(!ok)document.getElementById('r17').innerHTML='<p>Não achei seu resultado. Abra o link que você recebeu ou faça o teste de novo.</p><a href="/">Voltar ao teste</a>';
 })();
