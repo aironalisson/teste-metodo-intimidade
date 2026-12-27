@@ -15,7 +15,7 @@ Sai logo depois que a pessoa escolhe o horário (e de novo se ela trocar).
 ```
 Oi, {{1}}! Seu horário da aula ao vivo está guardado: {{2}} (horário de Brasília).
 
-Aula: Como encontrar um amor verdadeiro?, com Airon Pereira.
+Aula: A cura pro amor, com Airon Pereira.
 
 O link da aula chega no grupo do WhatsApp. Se ainda não entrou, toque no botão.
 

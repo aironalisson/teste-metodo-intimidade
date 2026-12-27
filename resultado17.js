@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var T = window.R17_TEXTOS, C = window.CONFIG || {};
-  var AULA = 'Como encontrar um amor verdadeiro?';
+  var AULA = 'A cura pro amor';
   // Agenda proposta por Airon (horário de Brasília). 0 = domingo.
   var AGENDA = { 1: 12, 2: 14, 3: 13, 4: 21, 5: 10 };
   var PAUSAS = ['2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01'];
