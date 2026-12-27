@@ -6,7 +6,7 @@
   var T = window.R17_TEXTOS, C = window.CONFIG || {};
   var AULA = 'A cura pro amor';
   // Agenda proposta por Airon (horário de Brasília). 0 = domingo.
-  var AGENDA = { 1: 12, 2: 14, 3: 13, 4: 21, 5: 10 };
+  var AGENDA = { 1: 12, 2: 13, 3: 14, 4: 21, 5: 10 };
   var PAUSAS = ['2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01'];
   var FECHA_MIN = 30, MOSTRAR = 5, DURACAO_MIN = 60;
   var DIAS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
