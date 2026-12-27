@@ -38,15 +38,15 @@
   }
   function escolhidaTexto(a) {
     var quando = a.offset === 0 ? 'hoje' : a.offset === 1 ? 'amanhã' : DIAS[a.dia.getUTCDay()];
-    return 'Sua aula: ' + quando + ', ' + dataCurta(a.dia) + ', às ' + hora(a.h) + ' (horário de Brasília).';
+    return 'Seu encontro: ' + quando + ', ' + dataCurta(a.dia) + ', às ' + hora(a.h) + ' (horário de Brasília).';
   }
   function ics(a) {
     function f(d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
     var fim = new Date(a.inicio.getTime() + DURACAO_MIN * 60e3);
     var txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Metodo Intimidade//Aula//PT', 'BEGIN:VEVENT',
       'UID:aula-' + f(a.inicio) + '@metodointimidade.com.br', 'DTSTAMP:' + f(new Date()), 'DTSTART:' + f(a.inicio), 'DTEND:' + f(fim),
-      'SUMMARY:Aula ao vivo com Airon: ' + AULA, 'DESCRIPTION:O link da aula chega no grupo do WhatsApp. Abra o grupo no horário da aula.',
-      'BEGIN:VALARM', 'TRIGGER:-PT15M', 'ACTION:DISPLAY', 'DESCRIPTION:A aula começa em 15 minutos', 'END:VALARM',
+      'SUMMARY:Encontro ao vivo com Airon: ' + AULA, 'DESCRIPTION:O link do encontro chega no grupo do WhatsApp. Abra o grupo no horário do encontro.',
+      'BEGIN:VALARM', 'TRIGGER:-PT15M', 'ACTION:DISPLAY', 'DESCRIPTION:O encontro começa em 15 minutos', 'END:VALARM',
       'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(txt);
   }
@@ -71,7 +71,7 @@
         '<figure class="r17-cena"><img src="' + esc(o.base + d.img) + '" alt="" width="360" height="360" decoding="async" onerror="this.parentNode.remove()"></figure>' +
       '</section>' +
       '<section class="r17-aula" id="r17-aula" aria-labelledby="r17-aula-titulo">' +
-        '<p class="r17-selo"><span class="r17-pulso"></span>Aula gratuita ao vivo</p>' +
+        '<p class="r17-selo"><span class="r17-pulso"></span>Encontro gratuito ao vivo</p>' +
         '<h2 id="r17-aula-titulo">' + AULA + '</h2>' +
         (rotaB ? '<p class="r17-rotab">Serve também pra quem está namorando ou casado.</p>' : '') +
         '<p class="r17-convite">' + esc(d.aula) + '</p>' +
@@ -85,10 +85,10 @@
       depo +
       '<section class="r17-passos"><h2>Como participar</h2><ol>' +
         '<li><strong>Escolha o horário.</strong> Veja o melhor dia pra você.</li>' +
-        '<li><strong>Entre no grupo do WhatsApp.</strong> O link da aula chega lá.</li>' +
-        '<li><strong>Entre na aula.</strong> No dia, abra o grupo e toque no link.</li>' +
+        '<li><strong>Entre no grupo do WhatsApp.</strong> O link do encontro chega lá.</li>' +
+        '<li><strong>Entre no encontro.</strong> No dia, abra o grupo e toque no link.</li>' +
       '</ol><button type="button" class="r17-btn" id="r17-final">Escolher meu horário</button></section>' +
-      '<footer class="r17-rodape"><p>A aula é grátis. No final, vou falar da minha mentoria. Só entra quem quiser.</p>' +
+      '<footer class="r17-rodape"><p>O encontro é grátis. No final, vou falar da minha mentoria. Só entra quem quiser.</p>' +
         '<p>O teste ajuda você a pensar na sua relação. Ele não é um diagnóstico.</p>' +
         (o.p ? '<p><a href="/obrigado/?p=' + encodeURIComponent(o.p) + '">Já comprei. Ver meu acesso</a></p>' : '') +
       '</footer>';
@@ -121,15 +121,15 @@
           '<label for="r17-nome">Seu nome</label><input id="r17-nome" name="nome" autocomplete="given-name" maxlength="60" required>' +
           '<label for="r17-zap">Seu WhatsApp com DDD</label><input id="r17-zap" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 91234-5678" maxlength="20" required>' +
           '<button type="submit" class="r17-btn" id="r17-confirmar">Confirmar meu horário</button>' +
-          '<p class="r17-sob">Vou te mandar o aviso da aula no seu WhatsApp.</p>' +
+          '<p class="r17-sob">Vou te mandar o aviso do encontro no seu WhatsApp.</p>' +
           '</form><button type="button" class="r17-link r17-fechar" id="r17-outro">Escolher outro horário</button>';
       } else if (atual && !aberto) {
         h += '<p class="r17-escolhido">' + esc(escolhidaTexto(atual)) + '</p>' +
-          (foiAoGrupo ? '<p class="r17-proximo">Você entrou no grupo? O link da aula chega lá.</p>'
-            : '<p class="r17-proximo">Agora entre no grupo do WhatsApp. O link da aula chega lá.</p>') +
+          (foiAoGrupo ? '<p class="r17-proximo">Você entrou no grupo? O link do encontro chega lá.</p>'
+            : '<p class="r17-proximo">Agora entre no grupo do WhatsApp. O link do encontro chega lá.</p>') +
           '<a class="r17-btn r17-zap" id="r17-grupo" href="' + esc(C.grupoAula || '#') + '" target="_blank" rel="noopener">Entrar no grupo do WhatsApp</a>' +
           '<p class="r17-menores"><button type="button" class="r17-link" id="r17-trocar">Trocar horário</button>' +
-          '<a class="r17-link" id="r17-ics" href="' + ics(atual) + '" download="aula-metodo-intimidade.ics">Salvar na agenda</a></p>';
+          '<a class="r17-link" id="r17-ics" href="' + ics(atual) + '" download="encontro-metodo-intimidade.ics">Salvar na agenda</a></p>';
         finalBtn.textContent = 'Ver meu horário';
       } else if (aberto) {
         if (!lista.length) h += '<p class="r17-vazio">Ainda não tem horário. Volte mais tarde.</p>';
@@ -137,7 +137,7 @@
           lista.map(function (a) { return '<li><button type="button" class="r17-opcao' + (atual && atual.id === a.id ? ' on' : '') + '" data-id="' + a.id + '">' + esc(rotulo(a)) + '</button></li>'; }).join('') + '</ul>';
         h += '<button type="button" class="r17-link r17-fechar" id="r17-fechar">Fechar</button>';
       } else {
-        if (lista.length && lista[0].offset === 0) { var falta = Math.round((lista[0].inicio - agoraFn()) / 60e3); h += '<p class="r17-hoje"><span>Próxima aula</span>Hoje, às ' + hora(lista[0].h) + ' (horário de Brasília)' + (falta < 600 ? '<em>Começa em ' + (falta >= 60 ? Math.floor(falta / 60) + 'h' + (falta % 60 ? pad(falta % 60) : '') : falta + ' min') + '</em>' : '') + '</p>'; }
+        if (lista.length && lista[0].offset === 0) { var falta = Math.round((lista[0].inicio - agoraFn()) / 60e3); h += '<p class="r17-hoje"><span>Próximo encontro</span>Hoje, às ' + hora(lista[0].h) + ' (horário de Brasília)' + (falta < 600 ? '<em>Começa em ' + (falta >= 60 ? Math.floor(falta / 60) + 'h' + (falta % 60 ? pad(falta % 60) : '') : falta + ' min') + '</em>' : '') + '</p>'; }
         h += '<button type="button" class="r17-btn" id="r17-abrir">Escolher meu horário</button>' +
           '<p class="r17-sob">Em grupo, pela internet. Você pode só ouvir.</p>';
         finalBtn.textContent = 'Escolher meu horário';

@@ -1,9 +1,9 @@
-# Modelos de WhatsApp da aula ao vivo (para criar na Meta)
+# Modelos de WhatsApp do encontro ao vivo (para criar na Meta)
 
 WhatsApp Manager › Modelos de mensagem › Criar modelo
 - Categoria: **Utilidade**
 - Idioma: **Português (BR)**
-- Botão: **Visitar site** · link estático: `https://teste.metodointimidade.com.br/grupo/` (abre o grupo da aula)
+- Botão: **Visitar site** · link estático: `https://teste.metodointimidade.com.br/grupo/` (abre o grupo do encontro)
 
 Exemplos pedidos pela Meta: {{1}} = `Maria` · {{2}} = `quinta, 17/12, às 21h` (no lembrete: `21h`)
 
@@ -13,21 +13,21 @@ Exemplos pedidos pela Meta: {{1}} = `Maria` · {{2}} = `quinta, 17/12, às 21h` 
 Sai logo depois que a pessoa escolhe o horário (e de novo se ela trocar).
 
 ```
-Oi, {{1}}! Seu horário da aula ao vivo está guardado: {{2}} (horário de Brasília).
+Oi, {{1}}! Seu horário do encontro ao vivo está guardado: {{2}} (horário de Brasília).
 
-Aula: A cura pro amor, com Airon Pereira.
+Encontro: A cura pro amor, com Airon Pereira.
 
-O link da aula chega no grupo do WhatsApp. Se ainda não entrou, toque no botão.
+O link do encontro chega no grupo do WhatsApp. Se ainda não entrou, toque no botão.
 
 Pode vir só pra ouvir.
 ```
 Botão: **Entrar no grupo**
 
 ## 2. aula_lembrete_hoje
-Sai 1 hora antes da aula, só para quem escolheu aquela turma.
+Sai 1 hora antes do encontro, só para quem escolheu aquela turma.
 
 ```
-Oi, {{1}}! Sua aula é hoje, às {{2}} (horário de Brasília).
+Oi, {{1}}! Seu encontro é hoje, às {{2}} (horário de Brasília).
 
 O link chega no grupo do WhatsApp. Abra o grupo uns minutos antes.
 ```
