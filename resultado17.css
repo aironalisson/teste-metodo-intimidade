@@ -113,3 +113,5 @@
 .r17-form input:focus{outline:3px solid var(--ouro);outline-offset:1px}
 .r17-form .r17-btn{margin-top:12px}
 .r17-aula .r17-aviso{background:#FDECEA;color:#8C1D18}
+
+.r17-outro-h{margin:12px 0 0;text-align:center;font-size:15px;color:#E9DFCF}.r17-outro-h .r17-link{padding:4px 2px;font-size:15px}

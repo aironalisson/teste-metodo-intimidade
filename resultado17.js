@@ -88,7 +88,7 @@
         '<li><strong>Escolha o horário.</strong> Veja o melhor dia pra você.</li>' +
         '<li><strong>Entre no grupo do WhatsApp.</strong> O link do encontro chega lá.</li>' +
         '<li><strong>Entre no encontro.</strong> No dia, abra o grupo e toque no link.</li>' +
-      '</ol><button type="button" class="r17-btn" id="r17-final">Escolher meu horário</button></section>' +
+      '</ol><button type="button" class="r17-btn" id="r17-final">Quero participar</button></section>' +
       '<footer class="r17-rodape"><p>O encontro é grátis. No final, vou falar da minha mentoria. Só entra quem quiser.</p>' +
         '<p>O teste ajuda você a pensar na sua relação. Ele não é um diagnóstico.</p>' +
         (o.p ? '<p><a href="/obrigado/?p=' + encodeURIComponent(o.p) + '">Já comprei. Ver meu acesso</a></p>' : '') +
@@ -138,10 +138,15 @@
           lista.map(function (a) { return '<li><button type="button" class="r17-opcao' + (atual && atual.id === a.id ? ' on' : '') + '" data-id="' + a.id + '">' + esc(rotulo(a)) + '</button></li>'; }).join('') + '</ul>';
         h += '<button type="button" class="r17-link r17-fechar" id="r17-fechar">Fechar</button>';
       } else {
-        if (lista.length && lista[0].offset === 0) { var falta = Math.round((lista[0].inicio - agoraFn()) / 60e3); h += '<p class="r17-hoje"><span>Próximo encontro</span>Hoje, às ' + hora(lista[0].h) + ' (horário de Brasília)' + (falta < 600 ? '<em>Começa em ' + (falta >= 60 ? Math.floor(falta / 60) + 'h' + (falta % 60 ? pad(falta % 60) : '') : falta + ' min') + '</em>' : '') + '</p>'; }
-        h += '<button type="button" class="r17-btn" id="r17-abrir">Escolher meu horário</button>' +
-          '<p class="r17-sob">Em grupo, pela internet. Você pode só ouvir.</p>';
-        finalBtn.textContent = 'Escolher meu horário';
+        if (!lista.length) h += '<p class="r17-vazio">Ainda não tem horário. Volte mais tarde.</p>';
+        else {
+          var px = lista[0], falta = Math.round((px.inicio - agoraFn()) / 60e3);
+          h += '<p class="r17-hoje"><span>Próximo encontro</span>' + esc(rotulo(px)) + ' (horário de Brasília)' + (px.offset === 0 && falta < 600 ? '<em>Começa em ' + (falta >= 60 ? Math.floor(falta / 60) + 'h' + (falta % 60 ? pad(falta % 60) : '') : falta + ' min') + '</em>' : '') + '</p>' +
+            '<button type="button" class="r17-btn" id="r17-este">Quero esse horário</button>' +
+            '<p class="r17-outro-h">Não consegue esse horário? <button type="button" class="r17-link" id="r17-abrir">Escolha outro aqui</button></p>' +
+            '<p class="r17-sob">Em grupo, pela internet. Você pode só ouvir.</p>';
+        }
+        finalBtn.textContent = 'Quero participar';
       }
       box.innerHTML = h;
       ligar();
@@ -172,6 +177,13 @@
       var b;
       if ((b = box.querySelector('#r17-abrir'))) b.onclick = abrir;
       if ((b = box.querySelector('#r17-trocar'))) b.onclick = abrir;
+      if ((b = box.querySelector('#r17-este'))) b.onclick = function () {
+        var px = proximasAulas(agoraFn())[0];
+        if (!px) { aviso = 'Esse horário já passou. Escolha outro.'; aberto = true; return desenhar(); }
+        aviso = ''; ev('aula_agenda_aberta', { origem: 'proximo' });
+        if (contato && escolha) return confirmar(px.id, b);
+        pendente = px; aberto = false; desenhar();
+      };
       if ((b = box.querySelector('#r17-fechar'))) b.onclick = function () { aberto = false; aviso = ''; desenhar(); };
       if ((b = box.querySelector('#r17-ics'))) b.onclick = function () { ev('aula_calendario_click', { aula: escolha && escolha.id }); };
       if ((b = box.querySelector('#r17-grupo'))) b.onclick = function () { foiAoGrupo = true; ev('grupo_whatsapp_click', { origem: 'resultado', aula: escolha && escolha.id }); setTimeout(desenhar, 300); };
@@ -202,7 +214,6 @@
     }
     finalBtn.onclick = function () {
       var card = root.querySelector('#r17-aula');
-      if (!escolha) aberto = true, ev('aula_agenda_aberta', { origem: 'final' }), desenhar();
       card.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
     var mais = root.querySelector('#r17-mais');
