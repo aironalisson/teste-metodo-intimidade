@@ -8,6 +8,7 @@
   // Agenda proposta por Airon (horário de Brasília). 0 = domingo.
   var AGENDA = { 1: 12, 2: 13, 3: 14, 4: 21, 5: 10 };
   var PAUSAS = ['2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01'];
+  var INICIO = '2027-01-06'; // primeiro encontro: antes disso não oferece horário
   var FECHA_MIN = 30, MOSTRAR = 5, DURACAO_MIN = 60;
   var DIAS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
   var DIAS_CURTO = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
@@ -25,7 +26,7 @@
     var lista = [], hoje = brt(agora), base = Date.UTC(hoje.getUTCFullYear(), hoje.getUTCMonth(), hoje.getUTCDate());
     for (var i = 0; i < 21 && lista.length < MOSTRAR; i++) {
       var dia = new Date(base + i * 864e5), h = AGENDA[dia.getUTCDay()];
-      if (h == null || PAUSAS.indexOf(chaveDia(dia)) >= 0) continue;
+      if (h == null || PAUSAS.indexOf(chaveDia(dia)) >= 0 || chaveDia(dia) < INICIO) continue;
       var inicio = new Date(base + i * 864e5 + (h - BRT) * 3600e3); // UTC real
       if (inicio.getTime() - FECHA_MIN * 60e3 <= agora.getTime()) continue;
       lista.push({ id: chaveDia(dia) + 'T' + pad(h) + ':00-03:00', inicio: inicio, offset: i, h: h, dia: dia });
