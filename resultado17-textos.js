@@ -31,7 +31,7 @@ window.R17_TEXTOS={
   "A4": {
    "titulo": "Você queria se sentir escolhida.",
    "resumo": "Você não queria mandar mais uma mensagem. Só queria que, dessa vez, o “tô com saudade” viesse dele.",
-   "frase": "Ele não te dar atenção não diz quanto você vale.",
+   "frase": "Você não vale menos porque ele não te deu atenção.",
    "aula": "Vou te mostrar a diferença entre quem gosta da sua atenção e quem quer mesmo estar com você.",
    "texto": "Lembre da última vez que ele não pôde te ver. Ele marcou outro dia ou a conversa parou ali? Um dia ruim acontece. O que importa é o que se repete.",
    "pergunta": "O que ele fazia pra te ver sem você pedir?",

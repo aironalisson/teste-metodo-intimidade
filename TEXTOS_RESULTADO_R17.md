@@ -41,7 +41,7 @@ Talvez você lembre de um dia difícil em que teve que resolver tudo sozinha.
 
 Você não queria mandar mais uma mensagem. Só queria que, dessa vez, o “tô com saudade” viesse dele.
 
-> Ele não te dar atenção não diz quanto você vale.
+> Você não vale menos porque ele não te deu atenção.
 
 - **Convite da aula:** Vou te mostrar a diferença entre quem gosta da sua atenção e quem quer mesmo estar com você.
 - **Ler mais:** Lembre da última vez que ele não pôde te ver. Ele marcou outro dia ou a conversa parou ali? Um dia ruim acontece. O que importa é o que se repete. *O que ele fazia pra te ver sem você pedir?*
