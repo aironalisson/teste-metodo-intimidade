@@ -359,7 +359,8 @@ async function contato(p, nome, zap) {
     const p = await c.newPage();
     await p.goto(BASE + '/?publico=m', { waitUntil: 'networkidle' });
     confere((await p.evaluate(() => window.__q4.oferta)) === 'material', 'publico=m abre o caminho material');
-    confere((await p.textContent('h1')).trim() === Q.capa.titulo, 'publico=m abre o quiz feminino');
+    confere((await p.textContent('h1')).trim() === Q.entrada.pergunta, 'publico=m abre o quiz feminino, direto na pergunta 1 (sem capa)');
+    confere(!Q.capa && (await p.$$('.q4-selo')).length === 0 && (await p.$$('[data-voltar]')).length === 0, 'sem capa: só a marca, o contador e a pergunta 1 (sem botão voltar)');
     await p.click('[data-resp="p1-1"]'); await esperarTela(p, 'p2');
     await p.click('[data-resp="peso"]'); await esperarTela(p, 'p3');
     await p.click('[data-voltar]'); await esperarTela(p, 'p2');
@@ -485,6 +486,17 @@ async function contato(p, nome, zap) {
       confere(pergunta('p2', t).respostas.map(r => r.id).sort().join() === 'apaga,confianca,peso,valor', 'p2 ' + t + ': ids dos padrões');
     });
     confere(Object.keys(R.porQueNaoResolveu).sort().join() === pergunta('p9', 'A').respostas.map(r => r.id).sort().join(), 'p9: um texto por resposta');
+    // frases de compromisso: uma por resposta da p12, sem pôr na boca dela o que ela não disse
+    const p12 = Q.perguntas.filter(x => x.id === 'p12')[0].respostas.map(r => r.id).sort().join();
+    ['compromisso', 'compromissoEncontro'].forEach(k => {
+      confere(Object.keys(R.resultado[k]).sort().join() === p12, k + ': uma frase por resposta da p12');
+      confere(!/não aguenta|só olhando/.test(JSON.stringify(R.resultado[k])), k + ': sem "não aguenta mais" nem "só olhando" (ela não respondeu isso)');
+    });
+    // decisões de 29/12: nome novo do encontro, sem âncora de sessão no resultado, sem desconto de sessão no fim do segundo teste
+    ['resultado4-conteudo.js', 'resultado17.js', 'encontro.js', 'visual14.js', 'completo/app.js', 'pos2.js'].forEach(a => confere(!/cura pro amor|A cura/.test(fs.readFileSync(path.join(RAIZ, a), 'utf8')), 'sem "A cura pro amor" em ' + a));
+    confere(R.encontro.titulo === 'Quando o amor dói: o que fazer agora', 'encontro com o nome novo');
+    confere(!/195|Minha Virada|sessão individual/i.test(JSON.stringify(R.oferta)), 'oferta do material sem âncora nem menção à sessão');
+    confere(!/hublaUpgrade|desconto/i.test(fs.readFileSync(path.join(RAIZ, 'completo/app.js'), 'utf8')), 'fim do segundo teste sem oferta de sessão com desconto');
     const fotos = []; JSON.stringify(Q.imagens).replace(/"([a-z0-9-]+)"/g, (_, n) => { if (/^(v2|capa)/.test(n)) fotos.push(n); });
     fotos.concat(['r14-airon', 'r15-f-capa', 'r15-f-exercicio']).forEach(n => confere(fs.existsSync(path.join(RAIZ, 'img', n + '.webp')), 'foto existe: ' + n));
   }
