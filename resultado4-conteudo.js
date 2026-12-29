@@ -116,7 +116,7 @@ window.RESULTADO4 = {
   "ponteTitulo": "Eu imagino que esteja difícil.",
   "ponte": [
    "Tudo isso que você me contou pesa. E talvez você não esteja vendo uma saída.",
-   "A saída existe. E eu posso te mostrar."
+   "A saída existe. Dá pra viver um amor leve de verdade. E eu posso te mostrar como."
   ],
   "pontePergunta": "E tem uma coisa boa nisso tudo: você não precisa esperar ele mudar. A parte que depende de você dá pra começar hoje.",
   "desejoModelo": "Você me disse o que mais quer agora: “{{desejo}}”",
@@ -132,8 +132,8 @@ window.RESULTADO4 = {
    "p12-3": "Você disse que não sabe por onde começar. No encontro, eu te mostro por onde.",
    "p12-4": "Você disse que quer ver primeiro. Tudo bem. No encontro você pode só ouvir."
   },
-  "ponteFinalMaterial": "Foi pra isso que eu criei O Amor que Eu Mereço: o seu primeiro passo pra sair {{doPadrao}}.",
-  "ponteFinalEncontro": "Por isso eu quero te convidar pro meu encontro ao vivo. É de graça e dura uma hora. Lá eu vou te mostrar como sair da dor do amor e o primeiro passo pra sair {{doPadrao}}.",
+  "ponteFinalMaterial": "Foi pra isso que eu criei O Amor que Eu Mereço: o seu primeiro passo pra sair {{doPadrao}} e viver um amor leve de verdade.",
+  "ponteFinalEncontro": "Por isso eu quero te convidar pro meu encontro ao vivo. É de graça e dura uma hora. Lá eu vou te mostrar como sair da dor do amor e o primeiro passo pra sair {{doPadrao}} e viver um amor leve de verdade.",
   "aviso": "Material educacional de reflexão. Não é diagnóstico psicológico, nem garante mudanças na outra pessoa.",
   "futuroModelo": "Você mesma respondeu: “{{futuro}}.”",
   "futuroNemPensar": "Você preferiu nem pensar nisso. Eu entendo. Mas não pensar não faz o tempo parar.",
