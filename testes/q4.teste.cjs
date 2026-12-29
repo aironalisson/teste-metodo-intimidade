@@ -233,7 +233,7 @@ async function contato(p, nome, zap) {
     await p.waitForURL(/meu-resultado/, { timeout: 6000 });
     confere(p.url().indexOf('s=' + s) >= 0 && p.url().indexOf('oferta=material') >= 0, 'resultado abre com sessão e oferta material');
     const ct = banco.contatos.find(x => x.sessao === s);
-    confere(ct && ct.whatsapp === '11987654321' && ct.nome === 'Ana Maria', 'contato enviado ao servidor');
+    confere(ct && ct.whatsapp === '11987654321' && ct.nome === 'Ana Maria' && ct.consentimento === true, 'contato enviado ao servidor (com consentimento)');
     confere(fb.filter(a => a[0] === 'trackCustom' && a[1] === 'ContatoQuiz').length === 1, 'ContatoQuiz uma vez');
     const cq = fb.find(a => a[1] === 'ContatoQuiz');
     confere(cq && JSON.stringify(cq[2]) === JSON.stringify({ oferta: 'material' }) && cq[3].eventID === 'cq-' + s, 'ContatoQuiz só com a oferta e eventID');

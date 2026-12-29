@@ -279,7 +279,7 @@
       var primeiro = nome.split(' ')[0];
       guardarNome(primeiro);
       lsSet('r17-contato', JSON.stringify({ nome: nome, whatsapp: zap })); // o cartão do encontro já usa este formato
-      sair({ acao: 'contato', sessao: sessao, nome: nome, whatsapp: zap });
+      sair({ acao: 'contato', sessao: sessao, nome: nome, whatsapp: zap, consentimento: true }); // o texto de aceite fica logo acima do botão
     };
     document.getElementById('q4-pular').onclick = function () { sair({ acao: 'contato', sessao: sessao, pulou: true }); };
   }
