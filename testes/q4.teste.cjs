@@ -498,7 +498,7 @@ async function contato(p, nome, zap) {
     confere(!/195|Minha Virada|sessão individual/i.test(JSON.stringify(R.oferta)), 'oferta do material sem âncora nem menção à sessão');
     confere(!/hublaUpgrade|desconto/i.test(fs.readFileSync(path.join(RAIZ, 'completo/app.js'), 'utf8')), 'fim do segundo teste sem oferta de sessão com desconto');
     const fotos = []; JSON.stringify(Q.imagens).replace(/"([a-z0-9-]+)"/g, (_, n) => { if (/^(v2|capa)/.test(n)) fotos.push(n); });
-    fotos.concat(['r14-airon', 'r15-f-capa', 'r15-f-exercicio']).forEach(n => confere(fs.existsSync(path.join(RAIZ, 'img', n + '.webp')), 'foto existe: ' + n));
+    fotos.concat(['r14-airon', 'r16-f-capa-amor', 'r15-f-exercicio']).forEach(n => confere(fs.existsSync(path.join(RAIZ, 'img', n + '.webp')), 'foto existe: ' + n));
   }
 
   confere(fotosQuebradas.size === 0, 'fotos que não abriram: ' + Array.from(fotosQuebradas).join(', '));

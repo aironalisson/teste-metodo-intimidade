@@ -139,7 +139,7 @@
     return '<section class="r4-oferta" id="r4-oferta" aria-labelledby="r4-oferta-t">' +
       '<p class="r4-selo">' + esc(O.selo) + '</p><h2 id="r4-oferta-t">' + esc(O.titulo) + '</h2>' +
       '<p>' + esc(fmt(O.sub, vars)) + '</p>' +
-      '<div class="r4-amostras"><img src="' + esc(base) + 'img/r15-f-capa.webp" alt="Capa de um plano de exemplo" width="360" height="511" loading="lazy" onerror="this.remove()"><img src="' + esc(base) + 'img/r15-f-exercicio.webp" alt="Página de exercícios de um plano de exemplo" width="360" height="511" loading="lazy" onerror="this.remove()"></div>' +
+      '<div class="r4-amostras"><img src="' + esc(base) + 'img/r16-f-capa-amor.webp" alt="Capa de um plano de exemplo: O Amor que Eu Mereço" width="360" height="511" loading="lazy" onerror="this.remove()"><img src="' + esc(base) + 'img/r15-f-exercicio.webp" alt="Página de exercícios de um plano de exemplo" width="360" height="511" loading="lazy" onerror="this.remove()"></div>' +
       '<p class="r4-legenda">' + esc(O.amostraLegenda) + '</p>' +
       '<h3>' + esc(O.tituloItens) + '</h3><ul class="r4-itens">' + O.itensDetalhe.map(function (x) { return '<li>' + OK + '<span><strong>' + esc(x.titulo) + (/[.?!]$/.test(x.titulo) ? '' : '.') + '</strong> ' + esc(x.texto) + '</span></li>'; }).join('') + '</ul>' +
       '<h3>' + esc(O.tituloComo) + '</h3><ol class="r4-passos">' + O.como.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' +
