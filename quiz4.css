@@ -9,7 +9,7 @@ p{margin:0}
 .q4-marca{display:flex;align-items:center;justify-content:center;gap:9px}
 .q4-marca span{font-weight:700;font-size:11.5px;letter-spacing:.16em;color:var(--ouro-escuro)}
 .q4-selo{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--ouro-escuro)}
-.q4 h1,.q4 h2{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:-.005em}
+.q4 h1,.q4 h2{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:-.005em;font-variant-numeric:lining-nums}
 .q4 h1{font-size:29px;line-height:1.1}
 .q4 h2{font-size:23px;line-height:1.15}
 .q4-sub{font-size:16.5px;line-height:1.45;color:var(--suave)}
@@ -56,7 +56,7 @@ p{margin:0}
 .q4-rodape a{color:var(--suave)}
 .q4-cresce{flex-grow:1}
 /* telas de reforço */
-.q4-hero{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 35%;border-radius:16px;background:var(--trilho)}
+.q4-hero{display:block;width:100%;aspect-ratio:16/10;max-height:34vh;max-height:34dvh;object-fit:cover;object-position:center 35%;border-radius:16px;background:var(--trilho)}
 .q4-autor{display:flex;align-items:center;gap:14px}
 .q4-autor img{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--ouro);background:var(--trilho)}
 .q4-reforco p{font-size:17.5px;line-height:1.5}

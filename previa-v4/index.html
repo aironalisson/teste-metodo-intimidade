@@ -48,7 +48,7 @@
   if (q.get('limpo')) document.body.classList.add('limpo');
   var PADRAO = { 1: 'apaga', 2: 'peso', 3: 'confianca', 4: 'valor' }, trilha = k.charAt(0), padrao = PADRAO[k.charAt(1)];
   // distribui o total entre p4, p5, p6 e p7 (cada uma vale de 0 a 3)
-  var v = [0, 0, 0, 0]; for (var i = 0; i < total; i++) v[i % 4]++;
+  var v = [0, 0, 0, 0], ord = [1, 0, 2, 3]; for (var i = 0; i < total; i++) v[ord[i % 4]]++; // a p5 recebe primeiro: precisa de pelo menos 1 item
   var resp = { p1: trilha === 'A' ? 'p1-1' : 'p1-3', p2: padrao, p3: 'p3-1', p4: 'p4-' + v[0], p5: ['p5-1', 'p5-2', 'p5-3'].slice(0, v[1]),
     p6: 'p6-' + v[2], p7: 'p7-' + v[3], p8: 'p8-1', p9: p9, p10: p10, p11: 'p11-2', p12: p12 };
   var n = 0;

@@ -2,6 +2,7 @@
 .r4{--tx:#1A1714;--suave:#4F483F;--ouro:#C9A84C;--ouro-e:#8A6514;--creme:#FAF7F2;--linha:#E8E1D6;--alerta:#B4472E;--zap:#25A366;
   max-width:600px;margin:0 auto;padding:14px 20px 40px;color:var(--tx);font:17px/1.55 Lato,system-ui,sans-serif;background:#fff}
 .r4 *{box-sizing:border-box}
+.r4,.r4-fixo{font-variant-numeric:lining-nums}
 .r4 p{margin:0 0 12px}
 .r4 h1,.r4 h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:-.005em;margin:0 0 12px}
 .r4 h1{font-size:34px;line-height:1.1}
@@ -147,4 +148,4 @@ body.r4-com-fixo{padding-bottom:84px}
 .oculto{display:none!important}
 @media (prefers-reduced-motion:reduce){.r4-pulso,.r4-giro{animation:none}.r4-agulha,.r4-enche,.r4-fixo{transition:none}}
 @media (max-width:359px){.r4{padding-left:16px;padding-right:16px}.r4-abertura{margin:0 -16px;padding-left:16px;padding-right:16px}.r4 h1{font-size:31px}.r4-privado{display:none}.r4-fixo-p b{font-size:15px}}
-@media (min-width:900px){.r4{max-width:680px;padding-top:28px}.r4-abertura{margin:0;padding:32px;border-radius:22px;border:1px solid #EFE3CB}.r4 h1{font-size:40px}.r4-oferta,.r4-encontro{margin-left:0;margin-right:0;padding:30px 34px}}
+@media (min-width:900px){.r4{max-width:680px;padding-top:28px}.r4-abertura{margin:0;padding:32px;border-radius:22px;border:1px solid #EFE3CB}.r4 h1{font-size:40px}.r4-cena{max-width:440px}.r4-oferta,.r4-encontro{margin-left:0;margin-right:0;padding:30px 34px}}
