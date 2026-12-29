@@ -1,0 +1,112 @@
+/* Quiz v4 (só feminino). Identidade do site: fundo branco, cartões creme, dourado, Cormorant Garamond nos títulos e Lato no corpo.
+   Celular primeiro (320 a 430 px). O quiz4.js liga .apertado e .apertado2 quando a tela não cabe sem rolar. */
+:root{--fundo:#FFFFFF;--cartao:#FAF7F2;--texto:#1A1714;--suave:#4F483F;--placeholder:#6F675D;--ouro:#C9A84C;--ouro-escuro:#8A6514;--borda:#E8E1D6;--trilho:#EFE9DF;--faixa:#F6EEDC;--erro:#B3261E}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fundo);color:var(--texto);font-family:Lato,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+p{margin:0}
+.q4{max-width:440px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:14px 16px 18px;display:flex;flex-direction:column;gap:12px}
+.q4-marca{display:flex;align-items:center;justify-content:center;gap:9px}
+.q4-marca span{font-weight:700;font-size:11.5px;letter-spacing:.16em;color:var(--ouro-escuro)}
+.q4-selo{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--ouro-escuro)}
+.q4 h1,.q4 h2{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:-.005em}
+.q4 h1{font-size:29px;line-height:1.1}
+.q4 h2{font-size:23px;line-height:1.15}
+.q4-sub{font-size:16.5px;line-height:1.45;color:var(--suave)}
+.q4-pilha{display:flex;flex-direction:column;gap:12px}
+/* primeira tela: promessa + pergunta 1 */
+.q4-primeira{gap:10px}
+.q4-primeira h1{font-size:30px;line-height:1.06}
+.q4-primeira .q4-sub{font-size:16px;line-height:1.42}
+.q4-primeira h2{font-size:22px;margin-top:2px}
+/* topo: voltar, contador e barra */
+.q4-topo{display:flex;flex-direction:column;gap:8px}
+.q4-topo-linha{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--suave)}
+.q4-voltar{display:flex;align-items:center;gap:4px;min-height:44px;min-width:44px;padding:0 8px 0 0;background:none;border:0;color:var(--suave);cursor:pointer;font-size:15px}
+.q4-voltar svg{width:18px;height:18px}
+.q4-conta{font-weight:700;color:var(--ouro-escuro)}
+.q4-barra{height:6px;border-radius:3px;background:var(--trilho);overflow:hidden}
+.q4-barra i{display:block;height:6px;border-radius:3px;background:var(--ouro);transition:width .35s ease}
+/* comentário da resposta anterior */
+.q4-comentario{margin:0;padding:11px 14px;border-left:3px solid var(--ouro);border-radius:10px;background:var(--faixa);font-size:16px;line-height:1.42;animation:q4sobe .35s ease both}
+/* respostas com foto (2 colunas) */
+.q4-grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.q4-opcao{position:relative;display:flex;flex-direction:column;width:100%;padding:0;border:1.5px solid var(--borda);border-radius:14px;overflow:hidden;background:var(--cartao);text-align:left;cursor:pointer;min-height:48px;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s,transform .05s}
+.q4-opcao:active{transform:scale(.99)}
+.q4-opcao:focus-visible,.q4-item:focus-visible,.q4-botao:focus-visible,.q4-link:focus-visible,.q4-voltar:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.q4-opcao.marcada{border:2px solid var(--ouro-escuro);background:#FBF5E6}
+.q4-opcao .q4-foto{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center 30%;background:var(--trilho)}
+.q4-opcao .q4-txt{display:block;padding:8px 10px 10px;font-size:14.5px;font-weight:700;line-height:1.28}
+.q4-check{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:13px;background:rgba(255,255,255,.92);border:2px solid #fff;display:none;align-items:center;justify-content:center}
+.q4-opcao.multi .q4-check{display:flex;border-color:var(--borda)}
+.q4-opcao.marcada .q4-check{display:flex;background:var(--ouro-escuro);border-color:var(--ouro-escuro)}
+.q4-check svg{width:14px;height:14px;opacity:0}
+.q4-opcao.marcada .q4-check svg{opacity:1}
+/* respostas sem foto (1 coluna) */
+.q4-lista{display:flex;flex-direction:column;gap:10px}
+.q4-item{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:58px;padding:14px 16px;border:1.5px solid var(--borda);border-radius:14px;background:var(--cartao);text-align:left;font-size:17px;font-weight:700;line-height:1.3;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s}
+.q4-item.marcada{border:2px solid var(--ouro-escuro);background:#FBF5E6}
+.q4-bola{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--borda);background:#fff}
+.q4-item.marcada .q4-bola{border-color:var(--ouro-escuro);background:var(--ouro-escuro);box-shadow:inset 0 0 0 3px #fff}
+/* botões */
+.q4-botao{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:14px 16px;border:0;border-radius:14px;background:var(--texto);color:#fff;font-size:17px;font-weight:700;letter-spacing:.03em;cursor:pointer;text-decoration:none}
+.q4-botao:disabled{opacity:.35;cursor:default}
+.q4-link{align-self:center;background:none;border:0;padding:10px;color:var(--suave);font-size:15px;text-decoration:underline;cursor:pointer}
+.q4-rodape{text-align:center;font-size:13px;line-height:1.45;color:var(--suave)}
+.q4-rodape a{color:var(--suave)}
+.q4-cresce{flex-grow:1}
+/* telas de reforço */
+.q4-hero{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 35%;border-radius:16px;background:var(--trilho)}
+.q4-autor{display:flex;align-items:center;gap:14px}
+.q4-autor img{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--ouro);background:var(--trilho)}
+.q4-reforco p{font-size:17.5px;line-height:1.5}
+.q4-reforco .q4-sub{font-size:16.5px}
+/* análise */
+.q4-analise{padding-top:30px;gap:22px}
+.q4-passos{display:flex;flex-direction:column;gap:16px;padding:22px 20px;border-radius:16px;background:var(--cartao);border:1px solid var(--borda)}
+.q4-passo{display:flex;align-items:center;gap:12px;font-size:17px;color:var(--suave);transition:color .3s}
+.q4-passo i{flex:none;width:22px;height:22px;border-radius:50%;border:3px solid var(--borda);transition:all .3s}
+.q4-passo.feito{color:var(--texto)}
+.q4-passo.feito i{border-color:var(--ouro);background:var(--ouro);box-shadow:inset 0 0 0 3px #fff}
+.q4-giro{align-self:center;width:46px;height:46px;border-radius:50%;border:4px solid var(--trilho);border-top-color:var(--ouro);animation:q4gira 1s linear infinite}
+/* contato */
+.q4-contato{padding-top:22px}
+.q4-campo{display:flex;flex-direction:column;gap:7px}
+.q4-campo label{font-size:15px;font-weight:700}
+.q4-entrada{display:flex;align-items:center;height:56px;padding:0 14px;border:1.5px solid var(--borda);border-radius:12px;background:#fff}
+.q4-entrada:focus-within{border-color:var(--ouro-escuro)}
+.q4-entrada input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font-size:17px}
+.q4-entrada input::placeholder{color:var(--placeholder)}
+.q4-ddi{padding-right:12px;margin-right:12px;border-right:1px solid var(--borda);font-weight:700}
+.q4-erro{display:none;font-size:14px;color:var(--erro)}
+.q4-campo.erro .q4-entrada{border-color:var(--erro)}
+.q4-campo.erro .q4-erro{display:block}
+.q4-consentimento{font-size:13px;line-height:1.45;color:var(--suave)}
+.q4-consentimento a{color:var(--suave)}
+.q4-entra{animation:q4sobe .35s ease both}
+@keyframes q4sobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes q4gira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.q4-entra,.q4-comentario{animation:none}.q4-barra i,.q4-passo,.q4-passo i{transition:none}.q4-giro{animation-duration:3s}}
+@media (max-width:359px){.q4{padding-left:12px;padding-right:12px}.q4 h1{font-size:27px}.q4-primeira h1{font-size:27px}.q4-opcao .q4-txt{font-size:14px}}
+/* tela que não cabe: compacta (o quiz4.js liga estas classes só quando precisa) */
+.apertado{gap:8px;padding-top:10px;padding-bottom:10px}
+.apertado .q4-pilha{gap:8px}
+.apertado h1{font-size:25px!important;line-height:1.08}
+.apertado h2{font-size:20px!important}
+.apertado .q4-sub{font-size:14.5px!important;line-height:1.36!important}
+.apertado .q4-comentario{padding:8px 12px;font-size:14.5px;line-height:1.35}
+.apertado .q4-grade{gap:8px}
+.apertado .q4-opcao .q4-txt{padding:6px 8px 8px;font-size:13.5px;line-height:1.24}
+.apertado .q4-item{min-height:50px;padding:10px 14px;font-size:16px}
+.apertado .q4-lista{gap:8px}
+.apertado .q4-voltar{min-height:38px}
+.apertado .q4-topo{gap:5px}
+.apertado .q4-botao{min-height:50px}
+.apertado2 h1{font-size:23px!important}
+.apertado2 h2{font-size:19px!important}
+.apertado2 .q4-sub{font-size:13.5px!important}
+.apertado2 .q4-rodape{font-size:12px;line-height:1.35}
+.apertado2 .q4-opcao .q4-txt{font-size:13px;padding:5px 7px 7px}
+.apertado2 .q4-item{min-height:46px;padding:8px 12px;font-size:15px}
+.apertado2 .q4-marca svg{width:24px;height:15px}
+@media (min-width:700px){.q4{padding-top:28px}}
