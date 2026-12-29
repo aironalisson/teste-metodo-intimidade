@@ -18,14 +18,14 @@
   function upgrade(cartao) {
     return status('<strong>Compra confirmada.</strong> O seu plano O Amor que Eu Mereço está garantido.') +
       '<section class="hero"><span class="eyebrow">ESPERE SÓ UM MINUTO</span><h1>Antes de começar o seu plano, quero te fazer um convite.</h1><div class="rule"></div>' +
-      '<p class="hero-insight">Você pode fazer esse caminho sozinha. Ou pode ter uma hora comigo pra olhar a sua história de perto.</p></section>' +
+      '<p class="hero-insight">Com o plano, você segue sozinha. Na sessão, você tem uma hora comigo pra olhar a sua história de perto e saber o caminho.</p></section>' +
       (C.vsl2 ? '<section class="r2-ponte">' + R.video(2, '/img/capa-vsl2-v4.webp', '1 minuto') + '</section>' : '') +
       '<section class="r2-ofertas r2-pos"><article class="r2-sessao">' +
       '<h2>Minha Virada no Amor</h2><span class="eyebrow r2-tipo">SESSÃO INDIVIDUAL</span>' +
       '<p class="r2-sub">Uma hora de conversa, só eu e você. Você me conta a sua história e sai sabendo qual é o seu próximo passo.</p>' +
       '<p class="r2-chips"><span>60 minutos</span><span>Google Meet</span><span>Individual</span></p>' +
-      R.lista(['60 minutos de conversa comigo, pelo Google Meet', 'Um plano de ação escrito pra você, depois da conversa', 'Livro <i>Os 7 Inimigos do Amor e a Revolução dos Pequenos Gestos Diários</i>']) +
-      '<p class="r2-sub">O plano te dá os exercícios. Na sessão, a gente olha o seu caso de perto: o que te prende e o que fazer na próxima semana, mesmo que ele não mude.</p>' +
+      R.lista(['60 minutos de conversa comigo, pelo Google Meet', 'Um plano de ação escrito só pra você, na hora da conversa']) +
+      '<p class="r2-sub">A gente vê junto o que está te prendendo e o seu próximo passo pra viver um amor leve.</p>' +
       '<div class="r2-incluso"><span class="eyebrow">VOCÊ CONTINUA COM</span><strong>O Amor que Eu Mereço</strong>' + R.lista(MATERIAL) + '</div>' +
       '<div class="r2-credito"><p>No encontro ao vivo, a sessão custa ' + R.esc(C.precoSessao) + '.</p><p>Só aqui, pra quem acabou de começar, você paga:</p></div>' +
       precoUpgrade() +
