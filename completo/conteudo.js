@@ -239,7 +239,7 @@ window.COMPLETO = {
       },
       "aula": {
         "selo": "PRÓXIMO PASSO",
-        "titulo": "Aula ao vivo e gratuita, toda segunda ao meio-dia",
+        "titulo": "Encontro ao vivo e gratuito, todo dia útil",
         "texto": "Quem já sabe o próprio padrão aproveita muito mais. O link chega no grupo do WhatsApp.",
         "botao": "Entrar no grupo da aula"
       },
