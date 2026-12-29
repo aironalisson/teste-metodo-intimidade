@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Prévia do resultado v4 · Método Intimidade</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Lato:wght@400;700&display=swap">
+<link rel="stylesheet" href="../resultado4.css?v=20270106">
+<style>
+.pv{position:fixed;left:8px;top:8px;z-index:30;max-width:300px;padding:8px 10px;border-radius:10px;background:#1A1714;color:#fff;font:12px/1.45 system-ui,sans-serif;opacity:.94;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.pv b{color:#C9A84C}.pv select{max-width:100%;margin:2px 0;font-size:12px}.pv label{display:block}.pv button{font-size:11px;margin-top:4px}
+.pv.min .pv-corpo{display:none}.limpo .pv{display:none}
+</style>
+</head>
+<body>
+<div class="pv" id="pv"><b>PRÉVIA</b> · nada é enviado, nada é cobrado. <button type="button" id="pv-min">esconder</button>
+<div class="pv-corpo">
+<label>Resultado <select id="pv-k"></select></label>
+<label>Final <select id="pv-oferta"><option value="material">Oferta do material</option><option value="encontro">Encontro ao vivo</option></select></label>
+<label>Nome <select id="pv-nome"><option value="Ana">Com nome (Ana)</option><option value="">Sem nome (pulou)</option></select></label>
+<label>Tamanho da dor <select id="pv-total"></select></label>
+<label>Pergunta 10 <select id="pv-p10"><option value="p10-1">resposta 1</option><option value="p10-2">resposta 2</option><option value="p10-3">resposta 3</option><option value="p10-4">Prefiro nem pensar</option></select></label>
+<label>Pergunta 12 <select id="pv-p12"><option value="p12-1">Quero muito</option><option value="p12-2">Medo de me frustrar</option><option value="p12-3">Não sei por onde começar</option><option value="p12-4">Quero ver primeiro</option></select></label>
+<label>Pergunta 9 <select id="pv-p9"><option value="internet">Internet</option><option value="amigos">Amigas ou família</option><option value="terapia">Terapia</option><option value="nada">Nada</option></select></label>
+<span id="pv-ev"></span>
+</div></div>
+<main class="r4" id="conteudo"></main>
+<script src="../config.js"></script>
+<script src="../quiz4-conteudo.js?v=20270106"></script>
+<script src="../resultado4-conteudo.js?v=20270106"></script>
+<script src="../encontro.js?v=20270106"></script>
+<script src="../resultado4.js?v=20270106"></script>
+<script>
+/* Prévia privada dos 8 resultados x 2 finais, sem servidor e sem pixel.
+   ?k=A1..B4  ?oferta=material|encontro  ?nome=Ana (vazio = sem nome)  ?total=0..12  ?p9= ?p10= ?p12=
+   ?agora=2027-01-06T09:00 simula o relógio (Brasília)  ?falha=1 simula erro ao salvar a inscrição  ?limpo=1 esconde a etiqueta */
+(function () {
+  var q = new URLSearchParams(location.search), Q = window.QUIZ4, R = window.RESULTADO4;
+  var k = (q.get('k') || 'A4').toUpperCase(); if (!/^[AB][1-4]$/.test(k)) k = 'A4';
+  var oferta = q.get('oferta') === 'encontro' ? 'encontro' : 'material';
+  var nome = q.has('nome') ? q.get('nome') : 'Ana';
+  var total = Math.max(0, Math.min(12, parseInt(q.get('total') || '8', 10) || 0));
+  var p9 = q.get('p9') || 'internet', p10 = q.get('p10') || 'p10-1', p12 = q.get('p12') || 'p12-1';
+  if (q.get('limpo')) document.body.classList.add('limpo');
+  var PADRAO = { 1: 'apaga', 2: 'peso', 3: 'confianca', 4: 'valor' }, trilha = k.charAt(0), padrao = PADRAO[k.charAt(1)];
+  // distribui o total entre p4, p5, p6 e p7 (cada uma vale de 0 a 3)
+  var v = [0, 0, 0, 0]; for (var i = 0; i < total; i++) v[i % 4]++;
+  var resp = { p1: trilha === 'A' ? 'p1-1' : 'p1-3', p2: padrao, p3: 'p3-1', p4: 'p4-' + v[0], p5: ['p5-1', 'p5-2', 'p5-3'].slice(0, v[1]),
+    p6: 'p6-' + v[2], p7: 'p7-' + v[3], p8: 'p8-1', p9: p9, p10: p10, p11: 'p11-2', p12: p12 };
+  var n = 0;
+  function ev(nome, d) { n++; console.log('[evento simulado]', nome, JSON.stringify(d || {})); document.getElementById('pv-ev').textContent = 'Último evento: ' + nome + ' (' + n + ')'; }
+  try { localStorage.removeItem('q4-aula-previa'); } catch (e) {}
+  var ag = q.get('agora'), agora = ag ? function () { return new Date(ag + ':00-03:00'); } : null;
+  var ok = window.Resultado4.montar(document.getElementById('conteudo'),
+    { s: 'previa', respostas: resp, trilha: trilha, padrao: padrao, total: total, nome: nome, oferta: oferta },
+    { base: '../', previa: true, agora: agora, grupo: (window.CONFIG || {}).grupoAula, contato: null, aoEvento: ev,
+      comprar: function () { ev('clique_comprar'); alert('Prévia: aqui abriria o pagamento da Hubla (O Amor que Eu Mereço). Nada foi cobrado.'); },
+      salvarInscricao: function () { return q.get('falha') ? Promise.reject({ erro: 'servidor' }) : new Promise(function (r) { setTimeout(r, 300); }); } });
+  if (!ok) document.getElementById('conteudo').textContent = R.ui.erro;
+  // painel da prévia
+  function opt(sel, lista, atual) { sel.innerHTML = lista.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === atual ? ' selected' : '') + '>' + x[1] + '</option>'; }).join(''); }
+  var ks = []; ['A', 'B'].forEach(function (t) { [1, 2, 3, 4].forEach(function (d) { ks.push([t + d, t + d + ' · ' + R.padroes[PADRAO[d]].nome.replace(/^O padrão /, '') + (t === 'A' ? ' (terminou)' : ' (está junto)')]); }); });
+  opt(document.getElementById('pv-k'), ks, k);
+  var ts = []; for (var j = 0; j <= 12; j++) ts.push([String(j), j + ' de 12']); opt(document.getElementById('pv-total'), ts, String(total));
+  document.getElementById('pv-oferta').value = oferta; document.getElementById('pv-nome').value = nome;
+  document.getElementById('pv-p10').value = p10; document.getElementById('pv-p12').value = p12; document.getElementById('pv-p9').value = p9;
+  ['k', 'oferta', 'nome', 'total', 'p10', 'p12', 'p9'].forEach(function (c) {
+    document.getElementById('pv-' + c).onchange = function () { q.set(c, this.value); location.search = q.toString(); };
+  });
+  document.getElementById('pv-min').onclick = function () { document.getElementById('pv').classList.toggle('min'); };
+})();
+</script>
+</body>
+</html>

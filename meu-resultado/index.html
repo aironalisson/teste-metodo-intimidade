@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FFFFFF">
+<title>Seu resultado · Método Intimidade</title>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/img/icone-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.metodointimidade.com.br">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Lato:wght@400;700&display=swap">
+<link rel="stylesheet" href="../resultado4.css?v=20270106">
+</head>
+<body>
+<div id="espera" class="r4-carregando"><div class="r4-giro" aria-hidden="true"></div><p id="espera-txt"></p></div>
+<main class="r4 oculto" id="conteudo" aria-live="polite"></main>
+<div id="erro-pagina" class="r4-erro oculto"><p id="erro-txt"></p><a href="/" id="erro-link"></a></div>
+<script src="../config.js"></script>
+<script src="../comum.js"></script>
+<script src="../quiz4-conteudo.js?v=20270106"></script>
+<script src="../resultado4-conteudo.js?v=20270106"></script>
+<script src="../encontro.js?v=20270106"></script>
+<script src="../resultado4.js?v=20270106"></script>
+<script>
+(function () {
+  var U = window.RESULTADO4.ui, o = new URLSearchParams(location.search).get('oferta');
+  document.getElementById('espera-txt').textContent = U.carregando;
+  document.getElementById('erro-txt').textContent = U.erro;
+  var a = document.getElementById('erro-link'); a.textContent = U.refazer; a.href = '/' + (o === 'encontro' ? '?oferta=encontro' : '?oferta=material');
+  window.Resultado4.iniciar();
+})();
+</script>
+</body>
+</html>
