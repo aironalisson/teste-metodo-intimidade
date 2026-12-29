@@ -97,13 +97,14 @@
   function topo(i) {
     var n = numeroDa(i), tot = totalPerguntas(), atual = telas()[i];
     var pct = Math.min(100, Math.round((n - (ehPergunta(atual) ? 1 : 0)) / tot * 100 + 4));
-    return '<div class="q4-topo"><div class="q4-topo-linha"><button type="button" class="q4-voltar" data-voltar>' + SETA + esc(U.voltar) + '</button>' +
+    // na pergunta 1 não tem para onde voltar: só o contador e a barra
+    return '<div class="q4-topo"><div class="q4-topo-linha">' + (i > 0 ? '<button type="button" class="q4-voltar" data-voltar>' + SETA + esc(U.voltar) + '</button>' : '') +
       '<span class="q4-conta">' + esc(fmt(U.contador, { n: n, total: tot })) + '</span></div>' +
       '<div class="q4-barra" aria-hidden="true"><i style="width:' + pct + '%"></i></div></div>';
   }
   function faixa(c) { return c ? '<p class="q4-comentario" role="status">' + esc(t(c)) + '</p>' : ''; }
   function rodapePrimeira() {
-    return '<p class="q4-rodape">' + esc(Q.capa.rodape) + '<br>' + esc(U.autor) +
+    return '<p class="q4-rodape">' + esc(Q.rodape) + '<br>' + esc(U.autor) +
       '<br><a href="' + esc(U.politicaLink) + '" target="_blank" rel="noopener">' + esc(U.politica) + '</a></p>';
   }
 
@@ -120,8 +121,8 @@
     } else {
       var fotos = fotosDa(x.id), atual = E.resp[x.id];
       h = '<section class="q4 q4-pergunta q4-entra' + (i === 0 ? ' q4-primeira' : '') + '" data-tela="' + esc(x.id) + '">';
-      if (i === 0) h += MARCA + '<span class="q4-selo">' + esc(Q.capa.selo) + '</span><h1>' + esc(t(Q.capa.titulo)) + '</h1><p class="q4-sub">' + esc(t(Q.capa.sub)) + '</p><h2>' + esc(t(x.pergunta)) + '</h2>';
-      else h += topo(i) + faixa(comentario) + '<div class="q4-pilha" style="gap:6px"><h1>' + esc(t(x.pergunta)) + '</h1>' + (x.sub ? '<p class="q4-sub">' + esc(t(x.sub)) + '</p>' : '') + '</div>';
+      // sem capa (decisão de 29/12): a primeira tela é a marca e a pergunta 1, com o rodapé de privacidade
+      h += (i === 0 ? MARCA : '') + topo(i) + faixa(comentario) + '<div class="q4-pilha" style="gap:6px"><h1>' + esc(t(x.pergunta)) + '</h1>' + (x.sub ? '<p class="q4-sub">' + esc(t(x.sub)) + '</p>' : '') + '</div>';
       h += fotos ? '<div class="q4-grade">' : '<div class="q4-lista">';
       x.respostas.forEach(function (r, k) {
         var on = x.multi ? (atual || []).indexOf(r.id) >= 0 : atual === r.id;
@@ -132,7 +133,7 @@
       });
       h += '</div>';
       if (x.multi) h += '<button type="button" class="q4-botao" data-seguir' + ((atual || []).length ? '' : ' disabled') + '>' + esc(U.continuar) + '</button>';
-      h += '<div class="q4-cresce"></div>' + (i === 0 ? rodapePrimeira() : '<p class="q4-rodape">' + esc(Q.capa.rodape) + '</p>') + '</section>';
+      h += '<div class="q4-cresce"></div>' + (i === 0 ? rodapePrimeira() : '<p class="q4-rodape">' + esc(Q.rodape) + '</p>') + '</section>';
     }
     app.innerHTML = h;
     window.scrollTo(0, 0);

@@ -2,14 +2,10 @@
    PODE mudar qualquer texto aqui. NÃO PODE mudar os "id" das respostas, o "rota" da pergunta 1,
    os "pontos" nem a ordem das telas sem avisar quem cuida do código: o servidor (quizv4-conteudo.js
    no Wix) e o teste automático conferem esses ids.
-   Marcadores: {{n}} e {{total}} no contador. Sem travessão em nenhum texto. */
+   Marcadores: {{n}} e {{total}} no contador. Sem travessão em nenhum texto.
+   Sem capa (decisão do Airon, 29/12): a pessoa já vem do anúncio, então o quiz abre direto na pergunta 1. */
 window.QUIZ4 = {
- "capa": {
-  "selo": "TESTE GRATUITO · 3 MINUTOS",
-  "titulo": "Descubra o que te prende na dor do amor. E por onde começar a sair.",
-  "sub": "12 perguntas rápidas. No final você vê o nome do seu padrão, o tamanho da sua dor hoje e o primeiro passo pra sair dela.",
-  "rodape": "Suas respostas ficam só entre nós."
- },
+ "rodape": "Suas respostas ficam só entre nós.",
  "entrada": {
   "id": "p1",
   "pergunta": "Pra começar: qual dessas frases é a sua hoje?",
@@ -303,7 +299,7 @@ window.QUIZ4 = {
    "papel": "Tela de reforço 2 (quem fala com ela)",
    "titulo": "Quem está te fazendo essas perguntas",
    "texto": "Sou Airon Pereira, autor do livro Como faço você me amar? e criador do Método Intimidade.",
-   "texto2": "Fiz este teste pra te ajudar a ver o que te prende nessa dor. E a dar o primeiro passo pra sair dela. Faltam 5 perguntas.",
+   "texto2": "Fiz este teste pra te ajudar a ver o que te prende nessa dor. E por onde começar a sair dela. Faltam 5 perguntas.",
    "botao": "CONTINUAR"
   },
   {
@@ -413,7 +409,7 @@ window.QUIZ4 = {
       "id": "p10-3",
       "resumo": "sozinha e com medo de tentar de novo",
       "texto": "Sozinha e com medo de tentar de novo.",
-      "comentario": "O medo de tentar de novo é o pior que essa história pode deixar."
+      "comentario": "Esse medo é real. E não precisa ser o fim da sua história."
      },
      {
       "id": "p10-4",
@@ -462,22 +458,22 @@ window.QUIZ4 = {
      {
       "id": "p11-1",
       "texto": "Entender o que aconteceu.",
-      "comentario": "Anotado. É por aí que o seu resultado começa."
+      "comentario": "Entender tira um peso enorme. Vamos por aí."
      },
      {
       "id": "p11-2",
       "texto": "Seguir em frente sem sofrer tanto.",
-      "comentario": "Anotado. É por aí que o seu resultado começa."
+      "comentario": "Seguir em frente é possível. E começa com um passo pequeno."
      },
      {
       "id": "p11-3",
       "texto": "Saber o que fazer daqui pra frente.",
-      "comentario": "Anotado. É por aí que o seu resultado começa."
+      "comentario": "Saber o próximo passo já muda o dia de amanhã."
      },
      {
       "id": "p11-4",
       "texto": "Não viver outra história igual.",
-      "comentario": "Anotado. É por aí que o seu resultado começa."
+      "comentario": "Pra não repetir, primeiro a gente entende o que se repete."
      }
     ]
    },
@@ -487,22 +483,22 @@ window.QUIZ4 = {
      {
       "id": "p11-1",
       "texto": "Entender como a gente chegou nesse ponto.",
-      "comentario": "Anotado. É por aí que o seu resultado começa."
+      "comentario": "Entender como chegaram aqui é o começo."
      },
      {
       "id": "p11-2",
       "texto": "Voltar a ser feliz dentro da relação.",
-      "comentario": "Anotado. É por aí que o seu resultado começa."
+      "comentario": "Voltar a se sentir bem é um desejo justo."
      },
      {
       "id": "p11-3",
       "texto": "Saber se ainda vale a pena tentar.",
-      "comentario": "Anotado. É por aí que o seu resultado começa."
+      "comentario": "Essa resposta fica mais clara quando você enxerga o padrão."
      },
      {
       "id": "p11-4",
       "texto": "Ter coragem pra tomar uma decisão.",
-      "comentario": "Anotado. É por aí que o seu resultado começa."
+      "comentario": "Coragem vem mais fácil quando você sabe o que está vivendo."
      }
     ]
    }
@@ -525,7 +521,7 @@ window.QUIZ4 = {
     {
      "id": "p12-3",
      "texto": "Quero, mas não sei por onde começar.",
-     "comentario": "Não precisa saber agora. O seu resultado mostra o primeiro passo."
+     "comentario": "Não precisa saber agora. O seu resultado mostra por onde começar."
     },
     {
      "id": "p12-4",
@@ -628,7 +624,7 @@ window.QUIZ4 = {
  },
  "captura": {
   "titulo": "Seu resultado está pronto.",
-  "sub": "Me diga o seu nome e o seu WhatsApp. Assim eu guardo o seu resultado e posso te avisar do próximo passo.",
+  "sub": "Me diga o seu nome e o seu WhatsApp. Eu te mando o link do seu resultado, pra você ler de novo quando quiser. E posso te avisar do próximo passo.",
   "botao": "VER MEU RESULTADO",
   "pular": "Ver sem salvar",
   "rodape": "Suas respostas não vão pro WhatsApp. Seu número fica só com a gente.",
@@ -644,17 +640,17 @@ window.QUIZ4 = {
   {
    "ate": 4,
    "rotulo": "MODERADA",
-   "frase": "Ainda está no começo. É a melhor hora pra sair disso."
+   "frase": "Ainda está no começo. É a melhor hora pra sair disso, antes que cresça."
   },
   {
    "ate": 8,
    "rotulo": "ALTA",
-   "frase": "Isso já ocupa uma parte grande da sua vida. Não vai passar sozinho."
+   "frase": "Isso já ocupa uma parte grande da sua vida. E não costuma passar sozinho."
   },
   {
    "ate": 12,
    "rotulo": "MUITO ALTA",
-   "frase": "Isso já tomou conta da sua rotina e da sua cabeça. Está na hora de buscar uma saída."
+   "frase": "Isso já tomou conta dos seus dias. Está na hora de buscar uma saída."
   }
  ],
  "ui": {

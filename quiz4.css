@@ -8,17 +8,14 @@ p{margin:0}
 .q4{max-width:440px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:14px 16px 18px;display:flex;flex-direction:column;gap:12px}
 .q4-marca{display:flex;align-items:center;justify-content:center;gap:9px}
 .q4-marca span{font-weight:700;font-size:11.5px;letter-spacing:.16em;color:var(--ouro-escuro)}
-.q4-selo{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--ouro-escuro)}
 .q4 h1,.q4 h2{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:-.005em;font-variant-numeric:lining-nums}
 .q4 h1{font-size:29px;line-height:1.1}
 .q4 h2{font-size:23px;line-height:1.15}
 .q4-sub{font-size:16.5px;line-height:1.45;color:var(--suave)}
 .q4-pilha{display:flex;flex-direction:column;gap:12px}
-/* primeira tela: promessa + pergunta 1 */
+/* primeira tela: marca + pergunta 1 (sem capa) */
 .q4-primeira{gap:10px}
-.q4-primeira h1{font-size:30px;line-height:1.06}
-.q4-primeira .q4-sub{font-size:16px;line-height:1.42}
-.q4-primeira h2{font-size:22px;margin-top:2px}
+.q4-primeira .q4-topo-linha{justify-content:flex-end;min-height:22px}
 /* topo: voltar, contador e barra */
 .q4-topo{display:flex;flex-direction:column;gap:8px}
 .q4-topo-linha{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--suave)}
@@ -87,7 +84,7 @@ p{margin:0}
 @keyframes q4sobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes q4gira{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.q4-entra,.q4-comentario{animation:none}.q4-barra i,.q4-passo,.q4-passo i{transition:none}.q4-giro{animation-duration:3s}}
-@media (max-width:359px){.q4{padding-left:12px;padding-right:12px}.q4 h1{font-size:27px}.q4-primeira h1{font-size:27px}.q4-opcao .q4-txt{font-size:14px}}
+@media (max-width:359px){.q4{padding-left:12px;padding-right:12px}.q4 h1{font-size:27px}.q4-opcao .q4-txt{font-size:14px}}
 /* tela que não cabe: compacta (o quiz4.js liga estas classes só quando precisa) */
 .apertado{gap:8px;padding-top:10px;padding-bottom:10px}
 .apertado .q4-pilha{gap:8px}
