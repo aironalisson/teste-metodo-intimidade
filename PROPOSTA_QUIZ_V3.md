@@ -9,7 +9,7 @@ As perguntas 1, 2 e 3 não mudam (a 3 define o resultado, e as fotos já existem
 | 2 | Há quanto tempo você está sofrendo por essa situação? | mantém |
 | 3 | O que mais te machuca? | mantém (define o resultado) |
 | 4 | Você já viveu situações parecidas antes? | era a 6 |
-| 5 | O que essa história já te tirou? | **nova** |
+| 5 | O que essa história já te custou? | **nova** |
 | 6 | O que você já tentou fazer para lidar com essa situação? | era a 5 |
 | 7 | Daqui a um ano, como vai estar a sua vida se nada mudar? | **nova** |
 | 8 | Se eu te mostrasse um caminho pra sair dessa dor, você gostaria de conhecer? | **nova** |
@@ -18,7 +18,7 @@ Saem: "Qual dessas perguntas mais ocupa a sua cabeça?", "Quando as coisas davam
 
 ---
 
-## Pergunta 5 · O que essa história já te tirou?
+## Pergunta 5 · O que essa história já te custou?
 
 **Mulher · terminou (A)**
 - O sono e a paz.
@@ -95,10 +95,10 @@ Quem responde "Agora não" vê o resultado normalmente. O convite do encontro ap
 
 Logo depois da frase em destaque:
 
-> Você está sofrendo por isso **[resposta 2]**. Essa história já te tirou **[resposta 5]**.
+> Você está sofrendo por isso **[resposta 2]**. Essa história já te custou **[resposta 5]**.
 > E você mesma disse: daqui a um ano, pode estar **[resposta 7]**.
 
-Exemplo: "Você está sofrendo por isso **há mais de três meses**. Essa história já te tirou **o sono e a paz**. E você mesma disse: daqui a um ano, pode estar **ainda presa nessa história**."
+Exemplo: "Você está sofrendo por isso **há mais de três meses**. Essa história já te custou **o sono e a paz**. E você mesma disse: daqui a um ano, pode estar **ainda presa nessa história**."
 
 Se a resposta 7 for "Prefiro nem pensar nisso": "E pensar no futuro dói tanto que você prefere nem pensar."
 
