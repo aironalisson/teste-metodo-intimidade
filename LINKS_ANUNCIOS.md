@@ -30,6 +30,6 @@ utm_source=meta&utm_medium=pago&utm_campaign=jan27_b_encontro&utm_content={{ad.n
 
 ## Quando pausar
 - [MATERIAL]: R$ 50 gastos sem venda, pausa (regra do Airon). Se teve cliques em comprar, dá pra deixar ir até R$ 100.
-- [ENCONTRO]: R$ 50 gastos com menos de 3 inscrições, pausa (sugestão).
+- [ENCONTRO]: R$ 50 gastos sem nenhuma inscrição, pausa.
 
 Atenção: estes links só funcionam depois que o funil novo for ao ar.
