@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var T = window.R17_TEXTOS, C = window.CONFIG || {};
-  var AULA = 'A cura pro amor';
+  var AULA = 'Quando o amor dói: o que fazer agora';
   // Agenda proposta por Airon (horário de Brasília). 0 = domingo.
   var AGENDA = { 1: 12, 2: 13, 3: 14, 4: 21, 5: 10 };
   var PAUSAS = ['2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01'];
@@ -46,7 +46,7 @@
     var fim = new Date(a.inicio.getTime() + DURACAO_MIN * 60e3);
     var txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Metodo Intimidade//Aula//PT', 'BEGIN:VEVENT',
       'UID:aula-' + f(a.inicio) + '@metodointimidade.com.br', 'DTSTAMP:' + f(new Date()), 'DTSTART:' + f(a.inicio), 'DTEND:' + f(fim),
-      'SUMMARY:Encontro ao vivo com Airon: ' + AULA, 'DESCRIPTION:O link do encontro chega no grupo do WhatsApp. Abra o grupo no horário do encontro.',
+      'SUMMARY:' + AULA + ' (encontro ao vivo com Airon)', 'DESCRIPTION:O link do encontro chega no grupo do WhatsApp. Abra o grupo no horário do encontro.',
       'BEGIN:VALARM', 'TRIGGER:-PT15M', 'ACTION:DISPLAY', 'DESCRIPTION:O encontro começa em 15 minutos', 'END:VALARM',
       'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(txt);

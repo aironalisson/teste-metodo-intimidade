@@ -1,5 +1,7 @@
 # Modelos de WhatsApp do encontro ao vivo (para criar na Meta)
 
+Atualizado com as decisões de 29/12: o encontro se chama "Quando o amor dói: o que fazer agora". Os avisos de 2h e 1h vão no grupo (ferramenta do Airon); o lembrete individual abaixo fica desligado (plano B). Textos atuais no 06_WHATSAPP_E_GRUPO.md.
+
 WhatsApp Manager › Modelos de mensagem › Criar modelo
 - Categoria: **Utilidade**
 - Idioma: **Português (BR)**
@@ -15,7 +17,7 @@ Sai logo depois que a pessoa escolhe o horário (e de novo se ela trocar).
 ```
 Oi, {{1}}! Seu horário do encontro ao vivo está guardado: {{2}} (horário de Brasília).
 
-Encontro: A cura pro amor, com Airon Pereira.
+Encontro: Quando o amor dói: o que fazer agora, com Airon Pereira.
 
 O link do encontro chega no grupo do WhatsApp. Se ainda não entrou, toque no botão.
 

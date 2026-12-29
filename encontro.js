@@ -1,4 +1,4 @@
-/* Cartão de agenda do encontro ao vivo "A cura pro amor" (resultado v4).
+/* Cartão de agenda do encontro ao vivo "Quando o amor dói: o que fazer agora" (resultado v4).
    Copiado da parte de agenda do resultado17.js, que fica intocado. Textos vêm de quem chama (o.textos).
    A AGENDA, as PAUSAS e o INICIO precisam ser iguais aos do resultado17.js e do aula.js do Wix (o teste automático confere).
    Encontro.montar(box, { s, textos, grupo, agora, contato, salvar, aoEvento }) */
