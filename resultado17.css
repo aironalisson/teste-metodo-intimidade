@@ -104,7 +104,10 @@
 .r17-passos .r17-btn{background:linear-gradient(180deg,#E2C46E,#C9A84C);color:#1A1714}
 .r17-rodape p:first-child{display:flex;gap:8px}
 @media (max-width:359px){.r17-resposta{margin:0 -16px;padding-left:16px;padding-right:16px}.r17 h1{font-size:31px}.r17-privado{display:none}}
-@media (min-width:900px){.r17-resposta{margin:0;padding:36px;border-radius:24px;border:1px solid #EFE3CB}.r17 h1{font-size:42px}.r17-aula{margin-top:40px}}
+@media (min-width:900px){.r17-resposta{margin:0;padding:36px;border-radius:24px;border:1px solid #EFE3CB}.r17 h1{font-size:42px}
+  /* PC: tudo abaixo do resultado numa coluna central da mesma largura */
+  .r17-aula,.r17-mais,.r17-relatos,.r17-passos,.r17-rodape{max-width:720px;margin-left:auto;margin-right:auto}
+  .r17-aula{margin-top:44px;padding:32px 36px 28px}}
 
 /* Formulário: nome e WhatsApp depois de escolher o horário */
 .r17-form{display:grid;gap:6px;margin:6px 0 0}
