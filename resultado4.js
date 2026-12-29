@@ -143,11 +143,11 @@
       '<p class="r4-legenda">' + esc(O.amostraLegenda) + '</p>' +
       '<h3>' + esc(O.tituloItens) + '</h3><ul class="r4-itens">' + O.itensDetalhe.map(function (x) { return '<li>' + OK + '<span><strong>' + esc(x.titulo) + (/[.?!]$/.test(x.titulo) ? '' : '.') + '</strong> ' + esc(x.texto) + '</span></li>'; }).join('') + '</ul>' +
       '<h3>' + esc(O.tituloComo) + '</h3><ol class="r4-passos">' + O.como.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' +
+      autor(R, base) + // quem fala com ela, logo acima do preço (o livro é a prova que existe)
       '<p class="r4-ancora">' + esc(fmt(O.ancora, vars)) + '</p>' +
       preco() + botao(O.botao) + '</section>' +
       '<section class="r4-bloco r4-garantia"><h2>' + esc(O.garantiaTitulo) + '</h2><p>' + esc(O.garantia) + '</p></section>' +
       relatos(O.depoimentos, d, O.tituloRelatos, O.relatosNota) +
-      autor(R, base) +
       '<section class="r4-bloco r4-duvidas"><h2>' + esc(O.duvidasTitulo) + '</h2>' + O.duvidas.map(function (x) {
         return '<details><summary>' + esc(x.p) + '</summary><p>' + esc(x.r) + '</p></details>';
       }).join('') + '</section>' +

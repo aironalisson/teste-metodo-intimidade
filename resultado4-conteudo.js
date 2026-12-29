@@ -3,6 +3,7 @@
    Marcadores: {{nome}}, {{doPadrao}}, {{futuro}} (resposta da pergunta 10 sem o ponto final),
    {{desejo}} (resposta da pergunta 11), {{resumo}}, {{resumos}}, {{total}}, {{parcela}}, {{aVista}},
    {{totalParcelado}}, {{proximoEncontro}}. O preço cobrado e o link do checkout ficam na Hubla e no config.js.
+   O preço da sessão (upsell) NÃO aparece nesta página: sem âncora de sessão (decisão de 29/12).
    Os relatos só aparecem com CONFIG.depoimentosAutorizados ligado. Sem travessão em nenhum texto. */
 window.RESULTADO4 = {
  "padroes": {
@@ -75,23 +76,23 @@ window.RESULTADO4 = {
   "amigos": "Quem gosta de você dá conselho pensando no que faria no seu lugar. Cada um falou uma coisa. Ninguém olhou pro que se repete na sua história.",
   "internet": "As dicas da internet são feitas pra todo mundo. A sua história é só sua.",
   "terapia": "A terapia é um caminho importante. Aqui o foco é outro: o que fazer no amor, no dia a dia, com exercícios práticos.",
-  "nada": "Você ainda não tentou porque não sabia por onde começar. Agora você já sabe o nome do que está vivendo."
+  "nada": "Você ainda não tentou porque não sabia por onde começar. Agora você já sabe o que está te prendendo."
  },
  "intensidade": [
   {
    "ate": 4,
    "rotulo": "MODERADA",
-   "frase": "Ainda está no começo. É a melhor hora pra não deixar crescer."
+   "frase": "Ainda está no começo. É a melhor hora pra sair disso, antes que cresça."
   },
   {
    "ate": 8,
    "rotulo": "ALTA",
-   "frase": "Isso já ocupa uma parte grande da sua vida."
+   "frase": "Isso já ocupa uma parte grande da sua vida. E não costuma passar sozinho."
   },
   {
    "ate": 12,
    "rotulo": "MUITO ALTA",
-   "frase": "Isso já tomou conta de boa parte dos seus dias."
+   "frase": "Isso já tomou conta dos seus dias. Está na hora de buscar uma saída."
   }
  ],
  "resultado": {
@@ -110,30 +111,29 @@ window.RESULTADO4 = {
   "contouModeloUma": "Você {{resumo}}.",
   "contouModeloCusto": "Isso já tirou de você {{resumos}}.",
   "tituloSeNada": "O que acontece se nada mudar",
-  "seNadaPergunta": "Pensa comigo: se você não buscar ajuda agora, como vai estar daqui a um ano?",
+  "seNadaPergunta": "Agora pensa: se tudo continuar assim, como você vai estar daqui a um ano?",
   "tituloTentou": "Por que o que você tentou não resolveu",
   "ponteTitulo": "Eu imagino que esteja difícil.",
   "ponte": [
    "Tudo isso que você me contou pesa. E talvez você não esteja vendo uma saída.",
-   "A saída existe. E eu posso te mostrar.",
-   "Mas pensa comigo:"
+   "A saída existe. E eu posso te mostrar."
   ],
-  "pontePergunta": "Como viver uma história diferente se nada mudar dentro de você?",
+  "pontePergunta": "E tem uma coisa boa nisso tudo: você não precisa esperar ele mudar. A parte que depende de você dá pra começar hoje.",
   "desejoModelo": "Você me disse o que mais quer agora: “{{desejo}}”",
   "compromisso": {
-   "p12-1": "Você disse que não aguenta mais. Então vamos começar hoje.",
-   "p12-2": "Você tem medo de se frustrar de novo. Por isso o primeiro passo é pequeno, e você tem 7 dias pra decidir se fica com ele.",
-   "p12-3": "Você não sabe por onde começar. Eu te mostro o primeiro passo.",
-   "p12-4": "Você está só olhando. Tudo bem. Leia até o fim, com calma."
+   "p12-1": "Você disse que quer muito sair dessa dor. Então vamos começar hoje.",
+   "p12-2": "Você disse que tem medo de se frustrar de novo. Por isso o primeiro passo é pequeno, e você tem 7 dias pra decidir se fica com ele.",
+   "p12-3": "Você disse que não sabe por onde começar. Eu te mostro por onde.",
+   "p12-4": "Você disse que quer ver primeiro. Tudo bem. Leia até o fim, com calma."
   },
   "compromissoEncontro": {
-   "p12-1": "Você disse que não aguenta mais. Então vamos começar ainda esta semana.",
-   "p12-2": "Você tem medo de se frustrar de novo. Por isso o primeiro passo é de graça, e você pode só ouvir.",
-   "p12-3": "Você não sabe por onde começar. No encontro, eu te mostro o primeiro passo.",
-   "p12-4": "Você está só olhando. Tudo bem. No encontro você também pode só olhar e ouvir."
+   "p12-1": "Você disse que quer muito sair dessa dor. Então vamos começar logo. Tem encontro todo dia útil.",
+   "p12-2": "Você disse que tem medo de se frustrar de novo. Por isso o primeiro passo é de graça, e você pode só ouvir.",
+   "p12-3": "Você disse que não sabe por onde começar. No encontro, eu te mostro por onde.",
+   "p12-4": "Você disse que quer ver primeiro. Tudo bem. No encontro você pode só ouvir."
   },
   "ponteFinalMaterial": "Foi pra isso que eu criei O Amor que Eu Mereço: o seu primeiro passo pra sair {{doPadrao}}.",
-  "ponteFinalEncontro": "Por isso eu quero te convidar pro meu encontro ao vivo. É de graça. Lá eu te mostro o primeiro passo pra sair {{doPadrao}}.",
+  "ponteFinalEncontro": "Por isso eu quero te convidar pro meu encontro ao vivo. É de graça e dura uma hora. Lá eu vou te mostrar como sair da dor do amor e o primeiro passo pra sair {{doPadrao}}.",
   "aviso": "Material educacional de reflexão. Não é diagnóstico psicológico, nem garante mudanças na outra pessoa.",
   "futuroModelo": "Você mesma respondeu: “{{futuro}}.”",
   "futuroNemPensar": "Você preferiu nem pensar nisso. Eu entendo. Mas não pensar não faz o tempo parar.",
@@ -148,7 +148,7 @@ window.RESULTADO4 = {
   "totalParcelado": "R$ 57,00 no total parcelado",
   "garantia": "7 dias de garantia",
   "itens": [
-   "Resultado personalizado do segundo teste",
+   "Seu plano, feito pro seu caso",
    "Dez exercícios personalizados",
    "Livro Como faço você me amar?"
   ]
@@ -156,17 +156,17 @@ window.RESULTADO4 = {
  "oferta": {
   "selo": "O SEU PRIMEIRO PASSO",
   "titulo": "O Amor que Eu Mereço",
-  "sub": "Um plano em PDF, feito a partir das suas respostas, com o passo a passo pra você começar a sair {{doPadrao}}.",
-  "amostraLegenda": "Páginas de um plano de exemplo. O seu é feito a partir das suas respostas. Entrega digital em PDF.",
+  "sub": "Um plano pra você saber o que fazer a partir de hoje pra sair {{doPadrao}}. Mesmo que ele não mude.",
+  "amostraLegenda": "Páginas de um plano de exemplo. O seu sai feito pro seu caso.",
   "tituloItens": "O que você recebe",
   "itensDetalhe": [
    {
-    "titulo": "Um segundo teste, mais fundo",
-    "texto": "São 20 frases rápidas sobre a sua história. O seu resultado sai na hora."
+    "titulo": "Seu plano, feito pro seu caso",
+    "texto": "Você responde 20 frases rápidas e o plano fica pronto na hora, no seu celular."
    },
    {
-    "titulo": "Dez exercícios feitos pro seu caso",
-    "texto": "Passos simples pra fazer no dia a dia, um de cada vez."
+    "titulo": "Dez exercícios simples",
+    "texto": "Um de cada vez, pra fazer no dia a dia. Você sabe o que fazer amanhã."
    },
    {
     "titulo": "O livro Como faço você me amar?",
@@ -176,31 +176,31 @@ window.RESULTADO4 = {
   "tituloComo": "Como funciona",
   "como": [
    "Você garante o seu acesso aqui.",
-   "Assim que o pagamento é aprovado, você recebe o link do segundo teste.",
+   "Assim que o pagamento é aprovado, você recebe o link no seu e-mail.",
    "Você responde as 20 frases no celular, quando quiser.",
    "O seu plano fica pronto na hora, com os dez exercícios e o livro."
   ],
-  "ancora": "Uma sessão individual comigo custa R$ 195. O plano custa {{aVista}} e já traz os exercícios e o livro.",
+  "ancora": "Tudo isso por {{parcela}}. Menos que um lanche por mês. E se não for pra você, você tem 7 dias pra pedir o dinheiro de volta.",
   "botao": "QUERO SAIR DESSE PADRÃO",
   "botao2": "QUERO O MEU PLANO",
   "seguro": "Pagamento seguro · 7 dias de garantia",
   "garantiaTitulo": "Você tem 7 dias pra decidir",
-  "garantia": "Receba o plano, leia e comece os exercícios. Se achar que não é pra você, é só pedir o seu dinheiro de volta em até 7 dias. O risco fica comigo.",
+  "garantia": "Receba o plano, leia e comece os exercícios. Se achar que não é pra você, é só pedir o seu dinheiro de volta em até 7 dias. O risco fica comigo. Pra pedir, é só pedir pela Hubla ou me chamar no WhatsApp.",
   "tituloRelatos": "O que falam do Airon",
   "depoimentos": [
    {
     "texto": "uma abordagem diferente de tudo q já tinha visto",
     "contexto": "Relato de uma pessoa que conheceu o trabalho do Airon pelo Instagram.",
-    "autorizacao": "confirmar"
+    "autorizacao": "autorizado pelo Airon (29/12)"
    },
    {
     "texto": "Foi libertador.",
-    "contexto": "Depois de uma live do Airon.",
-    "autorizacao": "confirmar"
+    "contexto": "Rose, depois de uma live do Airon.",
+    "autorizacao": "autorizado pelo Airon (29/12)"
    }
   ],
   "relatosNota": "Relatos de contatos anteriores com o Airon. Não são resultados do plano.",
-  "autor": "Airon Pereira · Autor do livro Como faço você me amar? e criador do Método Intimidade.",
+  "autor": "Eu sou Airon Pereira. Escrevi o livro Como faço você me amar? e criei o Método Intimidade. Já conversei com mais de 200 mulheres sobre a dor no amor. Esse plano usa o mesmo caminho do livro, em passos pequenos.",
   "duvidasTitulo": "Dúvidas comuns",
   "duvidas": [
    {
@@ -213,19 +213,23 @@ window.RESULTADO4 = {
    },
    {
     "p": "Quando eu recebo?",
-    "r": "O link do segundo teste chega assim que o pagamento é aprovado. O plano fica pronto quando você termina o teste."
+    "r": "Na hora. O link chega no seu e-mail assim que o pagamento é aprovado. Você responde 20 frases curtas e o plano fica pronto."
+   },
+   {
+    "p": "É seguro pagar?",
+    "r": "Sim. O pagamento é feito pela Hubla, uma plataforma de pagamento segura. Você recebe o acesso no seu e-mail."
    },
    {
     "p": "E se eu não gostar?",
-    "r": "Você pede o dinheiro de volta em até 7 dias."
+    "r": "Você pede o dinheiro de volta em até 7 dias, pela Hubla ou falando comigo no WhatsApp."
    },
    {
     "p": "Isso é terapia?",
     "r": "Não. É um material educacional, com reflexões e exercícios práticos. Não substitui terapia."
    }
   ],
-  "fechoTitulo": "Daqui a um ano, você pode estar no mesmo lugar. Ou não.",
-  "fecho": "Você já sabe o nome do que está vivendo. O plano te mostra o primeiro passo pra sair disso.",
+  "fechoTitulo": "Daqui a um ano, você pode estar no mesmo lugar. Ou pode estar um ano mais perto do amor que você merece.",
+  "fecho": "Agora você já sabe o que está te prendendo. O plano te mostra o primeiro passo pra sair disso.",
   "barra": {
    "linha1": "{{parcela}}",
    "linha2": "7 dias de garantia",
@@ -235,7 +239,7 @@ window.RESULTADO4 = {
  },
  "encontro": {
   "selo": "ENCONTRO GRATUITO AO VIVO",
-  "titulo": "A cura pro amor",
+  "titulo": "Quando o amor dói: o que fazer agora",
   "rotaB": "Serve também pra quem está namorando ou casada.",
   "conviteModelo": "padroes[id][trilha].aula",
   "airon": {
@@ -250,9 +254,9 @@ window.RESULTADO4 = {
   ],
   "levaTitulo": "O que você leva do encontro",
   "leva": [
+   "Como sair da dor do amor.",
    "Entender melhor o que você está vivendo.",
-   "O primeiro passo pra sair {{doPadrao}}.",
-   "Um exercício simples, com 3 perguntas, pra fazer no mesmo dia."
+   "O primeiro passo pra sair {{doPadrao}}."
   ],
   "agenda": {
    "proximo": "Próximo encontro",
@@ -272,18 +276,18 @@ window.RESULTADO4 = {
   "depoimentos": [
    {
     "texto": "Foi libertador.",
-    "contexto": "Depois de uma live do Airon.",
-    "autorizacao": "confirmar"
+    "contexto": "Rose, depois de uma live do Airon.",
+    "autorizacao": "autorizado pelo Airon (29/12)"
    },
    {
     "texto": "Podemos recomeçar.",
-    "contexto": "Depois de conversar com o Airon.",
+    "contexto": "Janice, depois de conversar com o Airon.",
     "somenteTrilha": "B",
-    "autorizacao": "confirmar"
+    "autorizacao": "autorizado pelo Airon (29/12)"
    }
   ],
   "fechoTitulo": "Daqui a um ano, você pode estar no mesmo lugar. Ou pode ter dado o primeiro passo.",
-  "fecho": "O encontro é de graça. Você só precisa separar um tempinho e abrir o link no celular.",
+  "fecho": "O encontro é de graça e dura uma hora. Você só precisa separar esse tempo e abrir o link no celular.",
   "barra": {
    "linha1": "Encontro grátis ao vivo",
    "linha2": "Próximo: {{proximoEncontro}}",
@@ -316,7 +320,7 @@ window.RESULTADO4 = {
    "erroSalvar": "Não consegui salvar seu horário. Tente de novo.",
    "hoje": "Hoje",
    "amanha": "Amanhã",
-   "calTitulo": "Encontro ao vivo com Airon: A cura pro amor",
+   "calTitulo": "Quando o amor dói: o que fazer agora (encontro ao vivo com Airon)",
    "calTexto": "O link do encontro chega no grupo do WhatsApp. Abra o grupo no horário do encontro.",
    "calAlarme": "O encontro começa em 15 minutos"
   }
