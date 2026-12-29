@@ -11,7 +11,8 @@ function renderV2(d){
   montado=true;var LAYOUT='R17',pg=$('#pagina');pg.className='r17';$('#marca').remove();
   medirPagina(s,'resultado',function(){return {variante:LAYOUT};});
   var root=$('#conteudo');$('#espera').classList.add('oculto');root.classList.remove('oculto');guardarSessao(s);
-  window.Resultado17.montar(root,{v:v,k:k,s:s,p:parametro('p'),base:'../',
+  var esp=null;try{esp=JSON.parse(localStorage.getItem('r17-esp-'+s)||'null');}catch(e){}
+  window.Resultado17.montar(root,{v:v,k:k,s:s,p:parametro('p'),base:'../',espelho:esp,
     salvar:window.Resultado17.salvarServidor(s,v,k),
     aoEvento:function(nome,dd){dd=dd||{};dd.dor=k;dd.variante=LAYOUT;dd.publico=v;eventoFunilV2(s,nome,dd);if(nome==='aula_horario_escolhido')leadMeta();}});
   // Lead na Meta: 1 vez por pessoa, só depois que a inscrição foi salva. Sem nome, telefone ou respostas do teste.

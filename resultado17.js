@@ -52,6 +52,29 @@
     return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(txt);
   }
 
+  // "Eu imagino que esteja difícil": as respostas do quiz voltam para a pessoa e levam ao encontro.
+  // e = { tempo, custou, futuro, sim } guardado pelo quiz neste aparelho (pode não existir).
+  function dor(v, e) {
+    e = e || {};
+    var mesma = v === 'm' ? 'mesmo' : 'mesma', b = function (x) { return '<strong>' + esc(x) + '</strong>'; };
+    var l1 = e.tempo && e.custou
+      ? 'Você está sofrendo por isso ' + b(e.tempo) + '.<br>Essa história já te custou ' + b(e.custou) + '.<br>E talvez você não esteja vendo uma saída.'
+      : 'Essa história já te custou muito.<br>E talvez você não esteja vendo uma saída.';
+    var fut = e.futuro ? '<br>Você ' + mesma + ' respondeu: ' + b(e.futuro) + '.'
+      : (e.futuro === '' ? '<br>Dói tanto que você prefere nem pensar. Eu entendo.' : '');
+    var ponte = e.sim === false ? 'Quando você quiser, o encontro é grátis. E você pode só ouvir.'
+      : e.sim ? 'Você disse que quer conhecer um caminho. Ele começa aqui.'
+      : 'É por isso que eu te convido pro meu encontro ao vivo.';
+    return '<section class="r17-dor" aria-labelledby="r17-dor-titulo">' +
+      '<h2 id="r17-dor-titulo">Eu imagino que esteja difícil.</h2>' +
+      '<p>' + l1 + '</p>' +
+      '<p class="r17-dor-saida">A saída existe. E eu posso te mostrar.</p>' +
+      '<p>Mas pensa comigo: se você não buscar ajuda agora, como vai estar daqui a um ano?' + fut + '</p>' +
+      '<p class="r17-dor-pergunta">Como viver uma história diferente se nada mudar dentro de você?</p>' +
+      '<p class="r17-dor-ponte">' + ponte + ' <span aria-hidden="true">↓</span></p>' +
+      '</section>';
+  }
+
   function html(v, k, o) {
     var d = T[v][k], rotaB = k.charAt(0) === 'B';
     var depo = C.depoimentosAutorizados === false ? '' :
@@ -70,7 +93,7 @@
           '<p class="r17-sigilo"><svg class="r17-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="11" rx="2.5" fill="currentColor"/></svg>Este resultado é só seu. Só abre pelo seu link.</p>' +
         '</div>' +
         '<figure class="r17-cena"><img src="' + esc(o.base + d.img) + '" alt="" width="360" height="360" decoding="async" onerror="this.parentNode.remove()"></figure>' +
-      '</section>' +
+      '</section>' + dor(v, o.espelho) +
       '<section class="r17-aula" id="r17-aula" aria-labelledby="r17-aula-titulo">' +
         '<p class="r17-selo"><span class="r17-pulso"></span>Encontro gratuito ao vivo</p>' +
         '<h2 id="r17-aula-titulo">' + AULA + '</h2>' +

@@ -17,7 +17,11 @@ if(q.get('vazio'))window.Resultado17.__vazio=true;
 var n=0;function ev(nome,d){n++;console.log('[evento simulado]',nome,JSON.stringify(d||{}));document.getElementById('pv-ev').textContent='Último evento: '+nome+' ('+n+')';}
 function salvar(){return q.get('falha')?Promise.reject(new Error('simulado')):new Promise(function(r){setTimeout(r,250);});}
 try{localStorage.removeItem('r17-aula-previa');localStorage.removeItem('r17-contato');}catch(e){}
-var ok=window.Resultado17.montar(document.getElementById('r17'),{v:v,k:k,s:'previa',agora:q.get('vazio')?function(){return new Date('2026-12-24T08:00:00-03:00');}:agora,aoEvento:ev,salvar:salvar,base:'../'});
+var B=k.charAt(0)==='B',M=v==='m';
+var esp=q.get('sem')?null:{tempo:'há mais de três meses',custou:B?'a paz dentro de casa':'o sono e a paz',
+  futuro:q.get('f')==='nem'?'':(B?(M?'do lado dela, mas cada vez mais longe':'do lado dele, mas cada vez mais longe'):(M?'ainda preso nessa história':'ainda presa nessa história')),
+  sim:q.get('sim')!=='0'};
+var ok=window.Resultado17.montar(document.getElementById('r17'),{v:v,k:k,s:'previa',espelho:esp,agora:q.get('vazio')?function(){return new Date('2026-12-24T08:00:00-03:00');}:agora,aoEvento:ev,salvar:salvar,base:'../'});
 if(!ok)document.getElementById('r17').innerHTML='<p>Não achei seu resultado. Abra o link que você recebeu ou faça o teste de novo.</p><a href="/">Voltar ao teste</a>';
 })();
 </script></body></html>

@@ -1,4 +1,4 @@
-/* Teste grátis v2 ("Por que dói amar?"): gerado de quiz_duas_trilhas.json e das devolutivas de 15/12. Não editar à mão. */
+/* Teste grátis v2 ("Por que dói amar?"). Estrutura v3 (dez/2026): p4 parecido, p5 custou, p6 tentou, p7 daqui a um ano, p8 pequeno sim. */
 window.QUIZ2 = {
  "f": {
   "entrada": {
@@ -45,25 +45,29 @@ window.QUIZ2 = {
        "id": "v2-a-p2-1",
        "texto": "Há menos de uma semana.",
        "comentario": "É tudo muito recente. Às vezes, a cabeça ainda tenta entender o que aconteceu enquanto a vida continua.",
-       "img": "v2-a-p2-1.webp"
+       "img": "v2-a-p2-1.webp",
+       "espelho": "há menos de uma semana"
       },
       {
        "id": "v2-a-p2-2",
        "texto": "Entre uma e duas semanas.",
        "comentario": "O mundo continua funcionando normalmente, enquanto você ainda tenta entender o que aconteceu com a sua vida.",
-       "img": "v2-a-p2-2.webp"
+       "img": "v2-a-p2-2.webp",
+       "espelho": "há uma ou duas semanas"
       },
       {
        "id": "v2-a-p2-3",
        "texto": "Mais de duas semanas, até três meses.",
        "comentario": "Quanto da sua vida você está deixando de aproveitar enquanto tenta superar essa história?",
-       "img": "v2-a-p2-3.webp"
+       "img": "v2-a-p2-3.webp",
+       "espelho": "há algumas semanas"
       },
       {
        "id": "v2-a-p2-4",
        "texto": "Há mais de três meses.",
        "comentario": "Essa história ainda ocupa bastante espaço na sua vida. Está na hora de encontrar uma maneira de lidar com esse sofrimento.",
-       "img": "v2-a-p2-4.webp"
+       "img": "v2-a-p2-4.webp",
+       "espelho": "há mais de três meses"
       }
      ]
     },
@@ -99,88 +103,28 @@ window.QUIZ2 = {
     },
     {
      "id": "v2-a-p4",
-     "pergunta": "Qual dessas perguntas mais ocupa a sua cabeça?",
-     "respostas": [
-      {
-       "id": "v2-a-p4-1",
-       "texto": "Por que ele fez isso comigo?",
-       "comentario": "Quantas vezes você já tentou entender o que se passava na cabeça dele? E quanto isso conseguiu esclarecer até agora?",
-       "img": "v2-a-p4-1.webp"
-      },
-      {
-       "id": "v2-a-p4-2",
-       "texto": "Onde foi que eu errei?",
-       "comentario": "Será que você está procurando uma resposta ou apenas mais um motivo para se culpar?",
-       "img": "v2-a-p4-2.webp"
-      },
-      {
-       "id": "v2-a-p4-3",
-       "texto": "Por que isso sempre acontece comigo?",
-       "comentario": "Quando as pessoas mudam, mas as histórias continuam parecidas, existe algo nessa repetição que precisa ser compreendido.",
-       "img": "v2-a-p4-3.webp"
-      },
-      {
-       "id": "v2-a-p4-4",
-       "texto": "E se eu tivesse feito outras coisas?",
-       "comentario": "Quanto tempo você ainda passa imaginando como essa história poderia ter sido diferente?",
-       "img": "v2-a-p4-4.webp"
-      }
-     ]
-    },
-    {
-     "id": "v2-a-p5",
-     "pergunta": "O que você já tentou fazer para lidar com essa situação?",
-     "respostas": [
-      {
-       "id": "v2-a-p5-1",
-       "texto": "Conversei com pessoas próximas.",
-       "comentario": "Todo mundo tem uma opinião sobre o que aconteceu. Mas alguma dessas opiniões conseguiu esclarecer suas dúvidas?",
-       "img": "v2-a-p5-1.webp"
-      },
-      {
-       "id": "v2-a-p5-2",
-       "texto": "Procurei respostas na internet.",
-       "comentario": "Você encontra tantas explicações sobre o amor na internet, mas nem todas explicam o que acontece na sua história.",
-       "img": "v2-a-p5-2.webp"
-      },
-      {
-       "id": "v2-a-p5-3",
-       "texto": "Fiz terapia.",
-       "comentario": "O que você conseguiu compreender sobre essa história e o que ainda continua sem resposta?",
-       "img": "v2-a-p5-3.webp"
-      },
-      {
-       "id": "v2-a-p5-4",
-       "texto": "Ainda não sei por onde começar.",
-       "comentario": "Você quer seguir em frente, mas ainda não encontrou uma direção.",
-       "img": "v2-a-p5-4.webp"
-      }
-     ]
-    },
-    {
-     "id": "v2-a-p6",
      "pergunta": "Você já viveu situações parecidas em outros momentos da sua vida?",
      "respostas": [
       {
-       "id": "v2-a-p6-1",
+       "id": "v2-a-p4-1",
        "texto": "Não. É a primeira vez.",
        "comentario": "Você provavelmente não imaginava que um dia teria que lidar com algo assim.",
        "img": "v2-a-p6-1.webp"
       },
       {
-       "id": "v2-a-p6-2",
+       "id": "v2-a-p4-2",
        "texto": "Sim, aconteceu uma vez.",
        "comentario": "Você imaginava que dessa vez seria diferente, não é?",
        "img": "v2-a-p6-2.webp"
       },
       {
-       "id": "v2-a-p6-3",
+       "id": "v2-a-p4-3",
        "texto": "Já aconteceu algumas vezes.",
        "comentario": "Quantas vezes você acreditou que finalmente tinha encontrado alguém diferente?",
        "img": "v2-a-p6-3.webp"
       },
       {
-       "id": "v2-a-p6-4",
+       "id": "v2-a-p4-4",
        "texto": "Parece que sempre vivo a mesma história.",
        "comentario": "Tá na hora de parar de acreditar que amor é sorte e fazer alguma coisa pra quebrar esse ciclo.",
        "img": "v2-a-p6-4.webp"
@@ -188,62 +132,116 @@ window.QUIZ2 = {
      ]
     },
     {
-     "id": "v2-a-p7",
-     "pergunta": "Quando as coisas começavam a dar errado no amor, o que você costumava fazer?",
+     "id": "v2-a-p5",
+     "pergunta": "O que essa história já te custou?",
      "respostas": [
       {
-       "id": "v2-a-p7-1",
-       "texto": "Tentava fazer de tudo para dar certo.",
-       "comentario": "Enquanto você fazia de tudo para aquela relação dar certo, o que a outra pessoa estava fazendo?",
+       "id": "v2-a-p5-1",
+       "texto": "O sono e a paz.",
+       "espelho": "o sono e a paz",
        "img": "v2-a-p7-1.webp"
       },
       {
-       "id": "v2-a-p7-2",
-       "texto": "Abria mão de mim mesma pelo outro.",
-       "comentario": "Você tentou não perder aquela pessoa. Mas quanto de você acabou perdendo?",
+       "id": "v2-a-p5-2",
+       "texto": "A vontade de sair e ver gente.",
+       "espelho": "a vontade de sair e ver gente",
        "img": "v2-a-p7-2.webp"
       },
       {
-       "id": "v2-a-p7-3",
-       "texto": "Esperava que ele percebesse o que eu estava sentindo.",
-       "comentario": "Quanto tempo você passou esperando por atitudes que gostaria que tivessem partido dele?",
+       "id": "v2-a-p5-3",
+       "texto": "A confiança em mim.",
+       "espelho": "a confiança em você",
        "img": "v2-a-p7-3.webp"
       },
       {
-       "id": "v2-a-p7-4",
-       "texto": "Me afastava para evitar me machucar ainda mais.",
-       "comentario": "Você se afastou para evitar sofrer ainda mais. Mas será que conseguiu se afastar também do sofrimento?",
+       "id": "v2-a-p5-4",
+       "texto": "A vontade de amar de novo.",
+       "espelho": "a vontade de amar de novo",
        "img": "v2-a-p7-4.webp"
       }
      ]
     },
     {
+     "id": "v2-a-p6",
+     "pergunta": "O que você já tentou fazer para lidar com essa situação?",
+     "respostas": [
+      {
+       "id": "v2-a-p6-1",
+       "texto": "Conversei com pessoas próximas.",
+       "comentario": "Todo mundo tem uma opinião sobre o que aconteceu. Mas alguma dessas opiniões conseguiu esclarecer suas dúvidas?",
+       "img": "v2-a-p5-1.webp"
+      },
+      {
+       "id": "v2-a-p6-2",
+       "texto": "Procurei respostas na internet.",
+       "comentario": "Você encontra tantas explicações sobre o amor na internet, mas nem todas explicam o que acontece na sua história.",
+       "img": "v2-a-p5-2.webp"
+      },
+      {
+       "id": "v2-a-p6-3",
+       "texto": "Fiz terapia.",
+       "comentario": "O que você conseguiu compreender sobre essa história e o que ainda continua sem resposta?",
+       "img": "v2-a-p5-3.webp"
+      },
+      {
+       "id": "v2-a-p6-4",
+       "texto": "Ainda não sei por onde começar.",
+       "comentario": "Você quer seguir em frente, mas ainda não encontrou uma direção.",
+       "img": "v2-a-p5-4.webp"
+      }
+     ]
+    },
+    {
+     "id": "v2-a-p7",
+     "pergunta": "Daqui a um ano, como vai estar a sua vida se nada mudar?",
+     "fixa": true,
+     "intro": {
+      "padrao": "Você já tentou lidar com isso, mas ainda não vê uma saída.",
+      "v2-a-p6-4": "Você ainda não sabe por onde começar."
+     },
+     "respostas": [
+      {
+       "id": "v2-a-p7-1",
+       "texto": "Ainda presa nessa história.",
+       "espelho": "ainda presa nessa história",
+       "img": "v2-a-p4-1.webp"
+      },
+      {
+       "id": "v2-a-p7-2",
+       "texto": "Sozinha, com medo de tentar de novo.",
+       "espelho": "sozinha, com medo de tentar de novo",
+       "img": "v2-a-p4-2.webp"
+      },
+      {
+       "id": "v2-a-p7-3",
+       "texto": "Vivendo a mesma coisa com outra pessoa.",
+       "espelho": "vivendo a mesma coisa com outra pessoa",
+       "img": "v2-a-p4-3.webp"
+      },
+      {
+       "id": "v2-a-p7-4",
+       "texto": "Prefiro nem pensar nisso.",
+       "espelho": "",
+       "img": "v2-a-p4-4.webp"
+      }
+     ]
+    },
+    {
      "id": "v2-a-p8",
-     "pergunta": "Se você pudesse resolver uma coisa na sua vida amorosa agora, qual seria?",
+     "pergunta": "Se eu te mostrasse um caminho pra sair dessa dor, você gostaria de conhecer?",
+     "fixa": true,
      "respostas": [
       {
        "id": "v2-a-p8-1",
-       "texto": "Encontrar respostas para o que aconteceu.",
-       "comentario": "Existem respostas que podem mudar completamente a maneira como você enxerga essa história.",
-       "img": "v2-a-p8-1.webp"
+       "texto": "Sim, eu quero.",
+       "frase": true,
+       "simples": true
       },
       {
        "id": "v2-a-p8-2",
-       "texto": "Conseguir seguir em frente sem sofrer tanto.",
-       "comentario": "O que aconteceu não precisa decidir como será toda a sua vida amorosa.",
-       "img": "v2-a-p8-2.webp"
-      },
-      {
-       "id": "v2-a-p8-3",
-       "texto": "Saber o que fazer daqui pra frente.",
-       "comentario": "Você não pode mudar o que aconteceu, mas pode descobrir o que fazer a partir de agora.",
-       "img": "v2-a-p8-3.webp"
-      },
-      {
-       "id": "v2-a-p8-4",
-       "texto": "Diminuir o risco de viver outra história parecida.",
-       "comentario": "Essa experiência pode te ensinar coisas que vão fazer diferença nas suas próximas escolhas.",
-       "img": "v2-a-p8-4.webp"
+       "texto": "Agora não.",
+       "frase": true,
+       "simples": true
       }
      ]
     }
@@ -257,25 +255,29 @@ window.QUIZ2 = {
        "id": "v2-b-p2-1",
        "texto": "Há menos de uma semana.",
        "comentario": "Será que o problema começou agora ou só agora você percebeu o quanto ele te machuca?",
-       "img": "v2-b-p2-1.webp"
+       "img": "v2-b-p2-1.webp",
+       "espelho": "há menos de uma semana"
       },
       {
        "id": "v2-b-p2-2",
        "texto": "Entre uma e duas semanas.",
        "comentario": "Será que é a primeira vez que você se sente assim dentro dessa relação?",
-       "img": "v2-b-p2-2.webp"
+       "img": "v2-b-p2-2.webp",
+       "espelho": "há uma ou duas semanas"
       },
       {
        "id": "v2-b-p2-3",
        "texto": "Mais de duas semanas, até três meses.",
        "comentario": "Já faz bastante tempo que isso vem te incomodando. O que precisa acontecer para que as coisas comecem a mudar?",
-       "img": "v2-b-p2-3.webp"
+       "img": "v2-b-p2-3.webp",
+       "espelho": "há algumas semanas"
       },
       {
        "id": "v2-b-p2-4",
        "texto": "Há mais de três meses.",
        "comentario": "São meses convivendo com algo que te machuca dentro da sua relação. Alguma coisa precisa mudar.",
-       "img": "v2-b-p2-4.webp"
+       "img": "v2-b-p2-4.webp",
+       "espelho": "há mais de três meses"
       }
      ]
     },
@@ -311,88 +313,28 @@ window.QUIZ2 = {
     },
     {
      "id": "v2-b-p4",
-     "pergunta": "Qual dessas perguntas mais ocupa a sua cabeça?",
-     "respostas": [
-      {
-       "id": "v2-b-p4-1",
-       "texto": "Por que ele me trata assim?",
-       "comentario": "Você imaginava receber esse tipo de tratamento quando decidiu viver essa história?",
-       "img": "v2-b-p4-1.webp"
-      },
-      {
-       "id": "v2-b-p4-2",
-       "texto": "Por que nada do que eu faço parece adiantar?",
-       "comentario": "Quanto esforço você tem feito para resolver um problema que não depende apenas de você?",
-       "img": "v2-b-p4-2.webp"
-      },
-      {
-       "id": "v2-b-p4-3",
-       "texto": "Será que alguma coisa ainda pode mudar?",
-       "comentario": "O que mudou concretamente desde a última vez que você se fez essa pergunta?",
-       "img": "v2-b-p4-3.webp"
-      },
-      {
-       "id": "v2-b-p4-4",
-       "texto": "Até quando vou continuar vivendo assim?",
-       "comentario": "Se nada mudar, como você imagina sua vida daqui a cinco anos?",
-       "img": "v2-b-p4-4.webp"
-      }
-     ]
-    },
-    {
-     "id": "v2-b-p5",
-     "pergunta": "O que você já tentou fazer para lidar com essa situação?",
-     "respostas": [
-      {
-       "id": "v2-b-p5-1",
-       "texto": "Conversei com pessoas próximas.",
-       "comentario": "Quem olha de fora pode ter muitas opiniões. Mas é você quem vive essa relação.",
-       "img": "v2-b-p5-1.webp"
-      },
-      {
-       "id": "v2-b-p5-2",
-       "texto": "Procurei respostas na internet.",
-       "comentario": "Você encontra tantas orientações sobre relacionamentos. Mas quais realmente fazem sentido para o que você está vivendo?",
-       "img": "v2-b-p5-2.webp"
-      },
-      {
-       "id": "v2-b-p5-3",
-       "texto": "Fiz terapia.",
-       "comentario": "De tudo que você já compreendeu sobre si mesma e sobre sua relação, o que ainda precisa mudar na prática?",
-       "img": "v2-b-p5-3.webp"
-      },
-      {
-       "id": "v2-b-p5-4",
-       "texto": "Ainda não sei por onde começar.",
-       "comentario": "Você sabe que alguma coisa precisa mudar. Só ainda não sabe o quê ou como.",
-       "img": "v2-b-p5-4.webp"
-      }
-     ]
-    },
-    {
-     "id": "v2-b-p6",
      "pergunta": "Você já viveu situações parecidas em outros momentos da sua vida?",
      "respostas": [
       {
-       "id": "v2-b-p6-1",
+       "id": "v2-b-p4-1",
        "texto": "Não. É a primeira vez.",
        "comentario": "É difícil saber como lidar com uma situação que você nunca precisou enfrentar antes.",
        "img": "v2-b-p6-1.webp"
       },
       {
-       "id": "v2-b-p6-2",
+       "id": "v2-b-p4-2",
        "texto": "Sim, aconteceu uma vez.",
        "comentario": "O que essa situação tem em comum com aquela que você já viveu?",
        "img": "v2-b-p6-2.webp"
       },
       {
-       "id": "v2-b-p6-3",
+       "id": "v2-b-p4-3",
        "texto": "Já aconteceu algumas vezes.",
        "comentario": "O que você já tentou mudar para não ter que passar por isso novamente?",
        "img": "v2-b-p6-3.webp"
       },
       {
-       "id": "v2-b-p6-4",
+       "id": "v2-b-p4-4",
        "texto": "Parece que sempre vivo a mesma história.",
        "comentario": "Tá na hora de parar de acreditar que amor é sorte e fazer alguma coisa pra quebrar esse ciclo.",
        "img": "v2-b-p6-4.webp"
@@ -400,62 +342,116 @@ window.QUIZ2 = {
      ]
     },
     {
-     "id": "v2-b-p7",
-     "pergunta": "Quando alguma coisa te machuca dentro da sua relação, como você costuma reagir?",
+     "id": "v2-b-p5",
+     "pergunta": "O que essa história já te custou?",
      "respostas": [
       {
-       "id": "v2-b-p7-1",
-       "texto": "Tento conversar, mas parece que nada muda.",
-       "comentario": "Quantas vezes vocês já tiveram exatamente a mesma conversa?",
+       "id": "v2-b-p5-1",
+       "texto": "A paz dentro de casa.",
+       "espelho": "a paz dentro de casa",
        "img": "v2-b-p7-1.webp"
       },
       {
-       "id": "v2-b-p7-2",
-       "texto": "Acabo cedendo para evitar mais problemas.",
-       "comentario": "Você evita a discussão, mas precisa continuar convivendo com aquilo que te incomoda.",
+       "id": "v2-b-p5-2",
+       "texto": "A vontade de ficar perto dele.",
+       "espelho": "a vontade de ficar perto dele",
        "img": "v2-b-p7-2.webp"
       },
       {
-       "id": "v2-b-p7-3",
-       "texto": "Fico esperando que ele perceba o que está acontecendo comigo.",
-       "comentario": "Como é precisar esperar que a pessoa que vive ao seu lado perceba que você não está bem?",
+       "id": "v2-b-p5-3",
+       "texto": "A confiança em mim.",
+       "espelho": "a confiança em você",
        "img": "v2-b-p7-3.webp"
       },
       {
-       "id": "v2-b-p7-4",
-       "texto": "Vou me afastando e perdendo a vontade de tentar.",
-       "comentario": "Vocês ainda estão vivendo uma história de amor ou apenas compartilhando uma rotina?",
+       "id": "v2-b-p5-4",
+       "texto": "A alegria que eu tinha antes.",
+       "espelho": "a alegria que você tinha antes",
        "img": "v2-b-p7-4.webp"
       }
      ]
     },
     {
+     "id": "v2-b-p6",
+     "pergunta": "O que você já tentou fazer para lidar com essa situação?",
+     "respostas": [
+      {
+       "id": "v2-b-p6-1",
+       "texto": "Conversei com pessoas próximas.",
+       "comentario": "Quem olha de fora pode ter muitas opiniões. Mas é você quem vive essa relação.",
+       "img": "v2-b-p5-1.webp"
+      },
+      {
+       "id": "v2-b-p6-2",
+       "texto": "Procurei respostas na internet.",
+       "comentario": "Você encontra tantas orientações sobre relacionamentos. Mas quais realmente fazem sentido para o que você está vivendo?",
+       "img": "v2-b-p5-2.webp"
+      },
+      {
+       "id": "v2-b-p6-3",
+       "texto": "Fiz terapia.",
+       "comentario": "De tudo que você já compreendeu sobre si mesma e sobre sua relação, o que ainda precisa mudar na prática?",
+       "img": "v2-b-p5-3.webp"
+      },
+      {
+       "id": "v2-b-p6-4",
+       "texto": "Ainda não sei por onde começar.",
+       "comentario": "Você sabe que alguma coisa precisa mudar. Só ainda não sabe o quê ou como.",
+       "img": "v2-b-p5-4.webp"
+      }
+     ]
+    },
+    {
+     "id": "v2-b-p7",
+     "pergunta": "Daqui a um ano, como vai estar a sua vida se nada mudar?",
+     "fixa": true,
+     "intro": {
+      "padrao": "Você já tentou lidar com isso, mas ainda não vê uma saída.",
+      "v2-b-p6-4": "Você ainda não sabe por onde começar."
+     },
+     "respostas": [
+      {
+       "id": "v2-b-p7-1",
+       "texto": "Ainda pedindo o que eu preciso.",
+       "espelho": "ainda pedindo o que você precisa",
+       "img": "v2-b-p4-1.webp"
+      },
+      {
+       "id": "v2-b-p7-2",
+       "texto": "Do lado dele, mas cada vez mais longe.",
+       "espelho": "do lado dele, mas cada vez mais longe",
+       "img": "v2-b-p4-2.webp"
+      },
+      {
+       "id": "v2-b-p7-3",
+       "texto": "Separada, sem entender onde errei.",
+       "espelho": "separada, sem entender onde errou",
+       "img": "v2-b-p4-3.webp"
+      },
+      {
+       "id": "v2-b-p7-4",
+       "texto": "Prefiro nem pensar nisso.",
+       "espelho": "",
+       "img": "v2-b-p4-4.webp"
+      }
+     ]
+    },
+    {
      "id": "v2-b-p8",
-     "pergunta": "Se você pudesse resolver uma coisa na sua vida amorosa agora, qual seria?",
+     "pergunta": "Se eu te mostrasse um caminho pra sair dessa dor, você gostaria de conhecer?",
+     "fixa": true,
      "respostas": [
       {
        "id": "v2-b-p8-1",
-       "texto": "Entender por que minha relação chegou a esse ponto.",
-       "comentario": "Entender como as coisas chegaram a esse ponto pode te ajudar a perceber o que precisa mudar.",
-       "img": "v2-b-p8-1.webp"
+       "texto": "Sim, eu quero.",
+       "frase": true,
+       "simples": true
       },
       {
        "id": "v2-b-p8-2",
-       "texto": "Voltar a me sentir feliz dentro da minha relação.",
-       "comentario": "Você quer voltar a se sentir bem dentro da sua relação. Entender o que precisa mudar é o primeiro passo.",
-       "img": "v2-b-p8-2.webp"
-      },
-      {
-       "id": "v2-b-p8-3",
-       "texto": "Descobrir se ainda vale a pena tentar.",
-       "comentario": "Antes de tentar mais uma vez, vale entender o que poderia ser feito de diferente.",
-       "img": "v2-b-p8-3.webp"
-      },
-      {
-       "id": "v2-b-p8-4",
-       "texto": "Ter coragem para tomar uma decisão.",
-       "comentario": "Encontrar respostas pode te ajudar a tomar essa decisão com muito mais segurança.",
-       "img": "v2-b-p8-4.webp"
+       "texto": "Agora não.",
+       "frase": true,
+       "simples": true
       }
      ]
     }
@@ -507,25 +503,29 @@ window.QUIZ2 = {
        "id": "v2-a-p2-1",
        "texto": "Há menos de uma semana.",
        "comentario": "É tudo muito recente. Às vezes, a cabeça ainda tenta entender o que aconteceu enquanto a vida continua.",
-       "img": "v2-m-a-p2-1.webp"
+       "img": "v2-m-a-p2-1.webp",
+       "espelho": "há menos de uma semana"
       },
       {
        "id": "v2-a-p2-2",
        "texto": "Entre uma e duas semanas.",
        "comentario": "O mundo continua funcionando normalmente, enquanto você ainda tenta entender o que aconteceu com a sua vida.",
-       "img": "v2-m-a-p2-2.webp"
+       "img": "v2-m-a-p2-2.webp",
+       "espelho": "há uma ou duas semanas"
       },
       {
        "id": "v2-a-p2-3",
        "texto": "Mais de duas semanas, até três meses.",
        "comentario": "Quanto da sua vida você está deixando de aproveitar enquanto tenta superar essa história?",
-       "img": "v2-m-a-p2-3.webp"
+       "img": "v2-m-a-p2-3.webp",
+       "espelho": "há algumas semanas"
       },
       {
        "id": "v2-a-p2-4",
        "texto": "Há mais de três meses.",
        "comentario": "Essa história ainda ocupa bastante espaço na sua vida. Está na hora de encontrar uma maneira de lidar com esse sofrimento.",
-       "img": "v2-m-a-p2-4.webp"
+       "img": "v2-m-a-p2-4.webp",
+       "espelho": "há mais de três meses"
       }
      ]
     },
@@ -561,88 +561,28 @@ window.QUIZ2 = {
     },
     {
      "id": "v2-a-p4",
-     "pergunta": "Qual dessas perguntas mais ocupa a sua cabeça?",
-     "respostas": [
-      {
-       "id": "v2-a-p4-1",
-       "texto": "Por que ela fez isso comigo?",
-       "comentario": "Quantas vezes você já tentou entender o que se passava na cabeça dela? E quanto isso conseguiu esclarecer até agora?",
-       "img": "v2-m-a-p4-1.webp"
-      },
-      {
-       "id": "v2-a-p4-2",
-       "texto": "Onde foi que eu errei?",
-       "comentario": "Será que você está procurando uma resposta ou apenas mais um motivo para se culpar?",
-       "img": "v2-m-a-p4-2.webp"
-      },
-      {
-       "id": "v2-a-p4-3",
-       "texto": "Por que isso sempre acontece comigo?",
-       "comentario": "Quando as pessoas mudam, mas as histórias continuam parecidas, existe algo nessa repetição que precisa ser compreendido.",
-       "img": "v2-m-a-p4-3.webp"
-      },
-      {
-       "id": "v2-a-p4-4",
-       "texto": "E se eu tivesse feito outras coisas?",
-       "comentario": "Quanto tempo você ainda passa imaginando como essa história poderia ter sido diferente?",
-       "img": "v2-m-a-p4-4.webp"
-      }
-     ]
-    },
-    {
-     "id": "v2-a-p5",
-     "pergunta": "O que você já tentou fazer para lidar com essa situação?",
-     "respostas": [
-      {
-       "id": "v2-a-p5-1",
-       "texto": "Conversei com pessoas próximas.",
-       "comentario": "Todo mundo tem uma opinião sobre o que aconteceu. Mas alguma dessas opiniões conseguiu esclarecer suas dúvidas?",
-       "img": "v2-m-a-p5-1.webp"
-      },
-      {
-       "id": "v2-a-p5-2",
-       "texto": "Procurei respostas na internet.",
-       "comentario": "Você encontra tantas explicações sobre o amor na internet, mas nem todas explicam o que acontece na sua história.",
-       "img": "v2-m-a-p5-2.webp"
-      },
-      {
-       "id": "v2-a-p5-3",
-       "texto": "Fiz terapia.",
-       "comentario": "O que você conseguiu compreender sobre essa história e o que ainda continua sem resposta?",
-       "img": "v2-m-a-p5-3.webp"
-      },
-      {
-       "id": "v2-a-p5-4",
-       "texto": "Ainda não sei por onde começar.",
-       "comentario": "Você quer seguir em frente, mas ainda não encontrou uma direção.",
-       "img": "v2-m-a-p5-4.webp"
-      }
-     ]
-    },
-    {
-     "id": "v2-a-p6",
      "pergunta": "Você já viveu situações parecidas em outros momentos da sua vida?",
      "respostas": [
       {
-       "id": "v2-a-p6-1",
+       "id": "v2-a-p4-1",
        "texto": "Não. É a primeira vez.",
        "comentario": "Você provavelmente não imaginava que um dia teria que lidar com algo assim.",
        "img": "v2-m-a-p6-1.webp"
       },
       {
-       "id": "v2-a-p6-2",
+       "id": "v2-a-p4-2",
        "texto": "Sim, aconteceu uma vez.",
        "comentario": "Você imaginava que dessa vez seria diferente, não é?",
        "img": "v2-m-a-p6-2.webp"
       },
       {
-       "id": "v2-a-p6-3",
+       "id": "v2-a-p4-3",
        "texto": "Já aconteceu algumas vezes.",
        "comentario": "Quantas vezes você acreditou que finalmente tinha encontrado alguém diferente?",
        "img": "v2-m-a-p6-3.webp"
       },
       {
-       "id": "v2-a-p6-4",
+       "id": "v2-a-p4-4",
        "texto": "Parece que sempre vivo a mesma história.",
        "comentario": "Tá na hora de parar de acreditar que amor é sorte e fazer alguma coisa pra quebrar esse ciclo.",
        "img": "v2-m-a-p6-4.webp"
@@ -650,62 +590,116 @@ window.QUIZ2 = {
      ]
     },
     {
-     "id": "v2-a-p7",
-     "pergunta": "Quando as coisas começavam a dar errado no amor, o que você costumava fazer?",
+     "id": "v2-a-p5",
+     "pergunta": "O que essa história já te custou?",
      "respostas": [
       {
-       "id": "v2-a-p7-1",
-       "texto": "Tentava fazer de tudo para dar certo.",
-       "comentario": "Enquanto você fazia de tudo para aquela relação dar certo, o que a outra pessoa estava fazendo?",
+       "id": "v2-a-p5-1",
+       "texto": "O sono e a paz.",
+       "espelho": "o sono e a paz",
        "img": "v2-m-a-p7-1.webp"
       },
       {
-       "id": "v2-a-p7-2",
-       "texto": "Abria mão de mim mesmo pela outra pessoa.",
-       "comentario": "Você tentou não perder aquela pessoa. Mas quanto de você acabou perdendo?",
+       "id": "v2-a-p5-2",
+       "texto": "A vontade de sair e ver gente.",
+       "espelho": "a vontade de sair e ver gente",
        "img": "v2-m-a-p7-2.webp"
       },
       {
-       "id": "v2-a-p7-3",
-       "texto": "Esperava que ela percebesse o que eu estava sentindo.",
-       "comentario": "Quanto tempo você passou esperando por atitudes que gostaria que tivessem partido dela?",
+       "id": "v2-a-p5-3",
+       "texto": "A confiança em mim.",
+       "espelho": "a confiança em você",
        "img": "v2-m-a-p7-3.webp"
       },
       {
-       "id": "v2-a-p7-4",
-       "texto": "Me afastava para evitar me machucar ainda mais.",
-       "comentario": "Você se afastou para evitar sofrer ainda mais. Mas será que conseguiu se afastar também do sofrimento?",
+       "id": "v2-a-p5-4",
+       "texto": "A vontade de amar de novo.",
+       "espelho": "a vontade de amar de novo",
        "img": "v2-m-a-p7-4.webp"
       }
      ]
     },
     {
+     "id": "v2-a-p6",
+     "pergunta": "O que você já tentou fazer para lidar com essa situação?",
+     "respostas": [
+      {
+       "id": "v2-a-p6-1",
+       "texto": "Conversei com pessoas próximas.",
+       "comentario": "Todo mundo tem uma opinião sobre o que aconteceu. Mas alguma dessas opiniões conseguiu esclarecer suas dúvidas?",
+       "img": "v2-m-a-p5-1.webp"
+      },
+      {
+       "id": "v2-a-p6-2",
+       "texto": "Procurei respostas na internet.",
+       "comentario": "Você encontra tantas explicações sobre o amor na internet, mas nem todas explicam o que acontece na sua história.",
+       "img": "v2-m-a-p5-2.webp"
+      },
+      {
+       "id": "v2-a-p6-3",
+       "texto": "Fiz terapia.",
+       "comentario": "O que você conseguiu compreender sobre essa história e o que ainda continua sem resposta?",
+       "img": "v2-m-a-p5-3.webp"
+      },
+      {
+       "id": "v2-a-p6-4",
+       "texto": "Ainda não sei por onde começar.",
+       "comentario": "Você quer seguir em frente, mas ainda não encontrou uma direção.",
+       "img": "v2-m-a-p5-4.webp"
+      }
+     ]
+    },
+    {
+     "id": "v2-a-p7",
+     "pergunta": "Daqui a um ano, como vai estar a sua vida se nada mudar?",
+     "fixa": true,
+     "intro": {
+      "padrao": "Você já tentou lidar com isso, mas ainda não vê uma saída.",
+      "v2-a-p6-4": "Você ainda não sabe por onde começar."
+     },
+     "respostas": [
+      {
+       "id": "v2-a-p7-1",
+       "texto": "Ainda preso nessa história.",
+       "espelho": "ainda preso nessa história",
+       "img": "v2-m-a-p4-1.webp"
+      },
+      {
+       "id": "v2-a-p7-2",
+       "texto": "Sozinho, com medo de tentar de novo.",
+       "espelho": "sozinho, com medo de tentar de novo",
+       "img": "v2-m-a-p4-2.webp"
+      },
+      {
+       "id": "v2-a-p7-3",
+       "texto": "Vivendo a mesma coisa com outra pessoa.",
+       "espelho": "vivendo a mesma coisa com outra pessoa",
+       "img": "v2-m-a-p4-3.webp"
+      },
+      {
+       "id": "v2-a-p7-4",
+       "texto": "Prefiro nem pensar nisso.",
+       "espelho": "",
+       "img": "v2-m-a-p4-4.webp"
+      }
+     ]
+    },
+    {
      "id": "v2-a-p8",
-     "pergunta": "Se você pudesse resolver uma coisa na sua vida amorosa agora, qual seria?",
+     "pergunta": "Se eu te mostrasse um caminho pra sair dessa dor, você gostaria de conhecer?",
+     "fixa": true,
      "respostas": [
       {
        "id": "v2-a-p8-1",
-       "texto": "Encontrar respostas para o que aconteceu.",
-       "comentario": "Existem respostas que podem mudar completamente a maneira como você enxerga essa história.",
-       "img": "v2-m-a-p8-1.webp"
+       "texto": "Sim, eu quero.",
+       "frase": true,
+       "simples": true
       },
       {
        "id": "v2-a-p8-2",
-       "texto": "Conseguir seguir em frente sem sofrer tanto.",
-       "comentario": "O que aconteceu não precisa decidir como será toda a sua vida amorosa.",
-       "img": "v2-m-a-p8-2.webp"
-      },
-      {
-       "id": "v2-a-p8-3",
-       "texto": "Saber o que fazer daqui pra frente.",
-       "comentario": "Você não pode mudar o que aconteceu, mas pode descobrir o que fazer a partir de agora.",
-       "img": "v2-m-a-p8-3.webp"
-      },
-      {
-       "id": "v2-a-p8-4",
-       "texto": "Diminuir o risco de viver outra história parecida.",
-       "comentario": "Essa experiência pode te ensinar coisas que vão fazer diferença nas suas próximas escolhas.",
-       "img": "v2-m-a-p8-4.webp"
+       "texto": "Agora não.",
+       "frase": true,
+       "simples": true
       }
      ]
     }
@@ -719,25 +713,29 @@ window.QUIZ2 = {
        "id": "v2-b-p2-1",
        "texto": "Há menos de uma semana.",
        "comentario": "Será que o problema começou agora ou só agora você percebeu o quanto ele te machuca?",
-       "img": "v2-m-b-p2-1.webp"
+       "img": "v2-m-b-p2-1.webp",
+       "espelho": "há menos de uma semana"
       },
       {
        "id": "v2-b-p2-2",
        "texto": "Entre uma e duas semanas.",
        "comentario": "Será que é a primeira vez que você se sente assim dentro dessa relação?",
-       "img": "v2-m-b-p2-2.webp"
+       "img": "v2-m-b-p2-2.webp",
+       "espelho": "há uma ou duas semanas"
       },
       {
        "id": "v2-b-p2-3",
        "texto": "Mais de duas semanas, até três meses.",
        "comentario": "Já faz bastante tempo que isso vem te incomodando. O que precisa acontecer para que as coisas comecem a mudar?",
-       "img": "v2-m-b-p2-3.webp"
+       "img": "v2-m-b-p2-3.webp",
+       "espelho": "há algumas semanas"
       },
       {
        "id": "v2-b-p2-4",
        "texto": "Há mais de três meses.",
        "comentario": "São meses convivendo com algo que te machuca dentro da sua relação. Alguma coisa precisa mudar.",
-       "img": "v2-m-b-p2-4.webp"
+       "img": "v2-m-b-p2-4.webp",
+       "espelho": "há mais de três meses"
       }
      ]
     },
@@ -773,88 +771,28 @@ window.QUIZ2 = {
     },
     {
      "id": "v2-b-p4",
-     "pergunta": "Qual dessas perguntas mais ocupa a sua cabeça?",
-     "respostas": [
-      {
-       "id": "v2-b-p4-1",
-       "texto": "Por que ela me trata assim?",
-       "comentario": "Você imaginava receber esse tipo de tratamento quando decidiu viver essa história?",
-       "img": "v2-m-b-p4-1.webp"
-      },
-      {
-       "id": "v2-b-p4-2",
-       "texto": "Por que nada do que eu faço parece adiantar?",
-       "comentario": "Quanto esforço você tem feito para resolver um problema que não depende apenas de você?",
-       "img": "v2-m-b-p4-2.webp"
-      },
-      {
-       "id": "v2-b-p4-3",
-       "texto": "Será que alguma coisa ainda pode mudar?",
-       "comentario": "O que mudou concretamente desde a última vez que você se fez essa pergunta?",
-       "img": "v2-m-b-p4-3.webp"
-      },
-      {
-       "id": "v2-b-p4-4",
-       "texto": "Até quando vou continuar vivendo assim?",
-       "comentario": "Se nada mudar, como você imagina sua vida daqui a cinco anos?",
-       "img": "v2-m-b-p4-4.webp"
-      }
-     ]
-    },
-    {
-     "id": "v2-b-p5",
-     "pergunta": "O que você já tentou fazer para lidar com essa situação?",
-     "respostas": [
-      {
-       "id": "v2-b-p5-1",
-       "texto": "Conversei com pessoas próximas.",
-       "comentario": "Quem olha de fora pode ter muitas opiniões. Mas é você quem vive essa relação.",
-       "img": "v2-m-b-p5-1.webp"
-      },
-      {
-       "id": "v2-b-p5-2",
-       "texto": "Procurei respostas na internet.",
-       "comentario": "Você encontra tantas orientações sobre relacionamentos. Mas quais realmente fazem sentido para o que você está vivendo?",
-       "img": "v2-m-b-p5-2.webp"
-      },
-      {
-       "id": "v2-b-p5-3",
-       "texto": "Fiz terapia.",
-       "comentario": "De tudo que você já compreendeu sobre si mesmo e sobre sua relação, o que ainda precisa mudar na prática?",
-       "img": "v2-m-b-p5-3.webp"
-      },
-      {
-       "id": "v2-b-p5-4",
-       "texto": "Ainda não sei por onde começar.",
-       "comentario": "Você sabe que alguma coisa precisa mudar. Só ainda não sabe o quê ou como.",
-       "img": "v2-m-b-p5-4.webp"
-      }
-     ]
-    },
-    {
-     "id": "v2-b-p6",
      "pergunta": "Você já viveu situações parecidas em outros momentos da sua vida?",
      "respostas": [
       {
-       "id": "v2-b-p6-1",
+       "id": "v2-b-p4-1",
        "texto": "Não. É a primeira vez.",
        "comentario": "É difícil saber como lidar com uma situação que você nunca precisou enfrentar antes.",
        "img": "v2-m-b-p6-1.webp"
       },
       {
-       "id": "v2-b-p6-2",
+       "id": "v2-b-p4-2",
        "texto": "Sim, aconteceu uma vez.",
        "comentario": "O que essa situação tem em comum com aquela que você já viveu?",
        "img": "v2-m-b-p6-2.webp"
       },
       {
-       "id": "v2-b-p6-3",
+       "id": "v2-b-p4-3",
        "texto": "Já aconteceu algumas vezes.",
        "comentario": "O que você já tentou mudar para não ter que passar por isso novamente?",
        "img": "v2-m-b-p6-3.webp"
       },
       {
-       "id": "v2-b-p6-4",
+       "id": "v2-b-p4-4",
        "texto": "Parece que sempre vivo a mesma história.",
        "comentario": "Tá na hora de parar de acreditar que amor é sorte e fazer alguma coisa pra quebrar esse ciclo.",
        "img": "v2-m-b-p6-4.webp"
@@ -862,62 +800,116 @@ window.QUIZ2 = {
      ]
     },
     {
-     "id": "v2-b-p7",
-     "pergunta": "Quando alguma coisa te machuca dentro da sua relação, como você costuma reagir?",
+     "id": "v2-b-p5",
+     "pergunta": "O que essa história já te custou?",
      "respostas": [
       {
-       "id": "v2-b-p7-1",
-       "texto": "Tento conversar, mas parece que nada muda.",
-       "comentario": "Quantas vezes vocês já tiveram exatamente a mesma conversa?",
+       "id": "v2-b-p5-1",
+       "texto": "A paz dentro de casa.",
+       "espelho": "a paz dentro de casa",
        "img": "v2-m-b-p7-1.webp"
       },
       {
-       "id": "v2-b-p7-2",
-       "texto": "Acabo cedendo para evitar mais problemas.",
-       "comentario": "Você evita a discussão, mas precisa continuar convivendo com aquilo que te incomoda.",
+       "id": "v2-b-p5-2",
+       "texto": "A vontade de ficar perto dela.",
+       "espelho": "a vontade de ficar perto dela",
        "img": "v2-m-b-p7-2.webp"
       },
       {
-       "id": "v2-b-p7-3",
-       "texto": "Fico esperando que ela perceba o que está acontecendo comigo.",
-       "comentario": "Como é precisar esperar que a pessoa que vive ao seu lado perceba que você não está bem?",
+       "id": "v2-b-p5-3",
+       "texto": "A confiança em mim.",
+       "espelho": "a confiança em você",
        "img": "v2-m-b-p7-3.webp"
       },
       {
-       "id": "v2-b-p7-4",
-       "texto": "Vou me afastando e perdendo a vontade de tentar.",
-       "comentario": "Vocês ainda estão vivendo uma história de amor ou apenas compartilhando uma rotina?",
+       "id": "v2-b-p5-4",
+       "texto": "A alegria que eu tinha antes.",
+       "espelho": "a alegria que você tinha antes",
        "img": "v2-m-b-p7-4.webp"
       }
      ]
     },
     {
+     "id": "v2-b-p6",
+     "pergunta": "O que você já tentou fazer para lidar com essa situação?",
+     "respostas": [
+      {
+       "id": "v2-b-p6-1",
+       "texto": "Conversei com pessoas próximas.",
+       "comentario": "Quem olha de fora pode ter muitas opiniões. Mas é você quem vive essa relação.",
+       "img": "v2-m-b-p5-1.webp"
+      },
+      {
+       "id": "v2-b-p6-2",
+       "texto": "Procurei respostas na internet.",
+       "comentario": "Você encontra tantas orientações sobre relacionamentos. Mas quais realmente fazem sentido para o que você está vivendo?",
+       "img": "v2-m-b-p5-2.webp"
+      },
+      {
+       "id": "v2-b-p6-3",
+       "texto": "Fiz terapia.",
+       "comentario": "De tudo que você já compreendeu sobre si mesmo e sobre sua relação, o que ainda precisa mudar na prática?",
+       "img": "v2-m-b-p5-3.webp"
+      },
+      {
+       "id": "v2-b-p6-4",
+       "texto": "Ainda não sei por onde começar.",
+       "comentario": "Você sabe que alguma coisa precisa mudar. Só ainda não sabe o quê ou como.",
+       "img": "v2-m-b-p5-4.webp"
+      }
+     ]
+    },
+    {
+     "id": "v2-b-p7",
+     "pergunta": "Daqui a um ano, como vai estar a sua vida se nada mudar?",
+     "fixa": true,
+     "intro": {
+      "padrao": "Você já tentou lidar com isso, mas ainda não vê uma saída.",
+      "v2-b-p6-4": "Você ainda não sabe por onde começar."
+     },
+     "respostas": [
+      {
+       "id": "v2-b-p7-1",
+       "texto": "Ainda pedindo o que eu preciso.",
+       "espelho": "ainda pedindo o que você precisa",
+       "img": "v2-m-b-p4-1.webp"
+      },
+      {
+       "id": "v2-b-p7-2",
+       "texto": "Do lado dela, mas cada vez mais longe.",
+       "espelho": "do lado dela, mas cada vez mais longe",
+       "img": "v2-m-b-p4-2.webp"
+      },
+      {
+       "id": "v2-b-p7-3",
+       "texto": "Separado, sem entender onde errei.",
+       "espelho": "separado, sem entender onde errou",
+       "img": "v2-m-b-p4-3.webp"
+      },
+      {
+       "id": "v2-b-p7-4",
+       "texto": "Prefiro nem pensar nisso.",
+       "espelho": "",
+       "img": "v2-m-b-p4-4.webp"
+      }
+     ]
+    },
+    {
      "id": "v2-b-p8",
-     "pergunta": "Se você pudesse resolver uma coisa na sua vida amorosa agora, qual seria?",
+     "pergunta": "Se eu te mostrasse um caminho pra sair dessa dor, você gostaria de conhecer?",
+     "fixa": true,
      "respostas": [
       {
        "id": "v2-b-p8-1",
-       "texto": "Entender por que minha relação chegou a esse ponto.",
-       "comentario": "Entender como as coisas chegaram a esse ponto pode te ajudar a perceber o que precisa mudar.",
-       "img": "v2-m-b-p8-1.webp"
+       "texto": "Sim, eu quero.",
+       "frase": true,
+       "simples": true
       },
       {
        "id": "v2-b-p8-2",
-       "texto": "Voltar a me sentir feliz dentro da minha relação.",
-       "comentario": "Você quer voltar a se sentir bem dentro da sua relação. Entender o que precisa mudar é o primeiro passo.",
-       "img": "v2-m-b-p8-2.webp"
-      },
-      {
-       "id": "v2-b-p8-3",
-       "texto": "Descobrir se ainda vale a pena tentar.",
-       "comentario": "Antes de tentar mais uma vez, vale entender o que poderia ser feito de diferente.",
-       "img": "v2-m-b-p8-3.webp"
-      },
-      {
-       "id": "v2-b-p8-4",
-       "texto": "Ter coragem para tomar uma decisão.",
-       "comentario": "Encontrar respostas pode te ajudar a tomar essa decisão com muito mais segurança.",
-       "img": "v2-m-b-p8-4.webp"
+       "texto": "Agora não.",
+       "frase": true,
+       "simples": true
       }
      ]
     }

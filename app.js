@@ -143,15 +143,19 @@
     if (!tela) return;
     tela.classList.remove('apertado', 'apertado2');
     Array.prototype.forEach.call(tela.querySelectorAll('.opcao .foto,.opcao .cena'), function (f) { f.style.height = ''; });
-    if (sobra() <= 0) return;
-    tela.classList.add('apertado');
-    if (sobra() <= 0) return;
-    var fotos = tela.querySelectorAll('.opcao .foto,.opcao .cena');
-    if (fotos.length) {
+    // Primeiro diminui as fotos; só depois, se ainda não couber, diminui um pouco as letras.
+    function fotosMenores(min) {
+      var fotos = tela.querySelectorAll('.opcao .foto,.opcao .cena');
+      if (!fotos.length || sobra() <= 0) return;
       var atual = fotos[0].getBoundingClientRect().height;
-      var nova = Math.max(56, Math.floor(atual - Math.ceil(sobra() / 2)) - 2);
+      var nova = Math.max(min, Math.floor(atual - Math.ceil(sobra() / 2)) - 2);
       Array.prototype.forEach.call(fotos, function (f) { f.style.height = nova + 'px'; });
     }
+    if (sobra() <= 0) return;
+    fotosMenores(96);
+    if (sobra() <= 0) return;
+    tela.classList.add('apertado');
+    fotosMenores(64);
     if (sobra() > 0) tela.classList.add('apertado2');
   }
   window.addEventListener('resize', function () { if (estado.tela === 'pergunta') encaixar(); });
@@ -161,17 +165,18 @@
     if (ehEntrada) { p = T.entrada; respostas = p.respostas; }
     else {
       p = perguntasDaTrilha()[passo - 2];
-      if (!estado.ordem[p.id]) estado.ordem[p.id] = embaralhar(p.respostas);
+      if (!estado.ordem[p.id]) estado.ordem[p.id] = p.fixa ? p.respostas.slice() : embaralhar(p.respostas);
       respostas = estado.ordem[p.id];
     }
+    if (!ehEntrada && p.intro) comentario = null; // a frase de cima já faz a ponte
     var escolhida = ehEntrada ? estado.entrada : estado.respostas[passo - 2];
     var ehFrase = respostas[0] && respostas[0].frase;
     var h = '<section class="tela pergunta">' + topo(passo, !(semCapa && passo === 1)) + (comentario ? '<div class="comentario-quiz" role="status">' + realce(comentario) + '</div>' : '') + '<div id="nova-pergunta" style="display:flex;flex-direction:column;gap:16px"' + (comentario ? ' hidden' : '') + '>' +
-      '<div style="display:flex;flex-direction:column;gap:8px;margin-top:4px"><h1>' + esc(p.pergunta) + '</h1>' +
+      '<div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">' + (introDe(p) ? '<p class="intro-q">' + esc(introDe(p)) + '</p>' : '') + '<h1>' + esc(p.pergunta) + '</h1>' +
       (p.subtitulo ? '<p class="sub" style="font-size:16px">' + esc(p.subtitulo) + '</p>' : '') + '</div>';
     if (ehFrase) {
       h += '<div class="frases">' + respostas.map(function (r) {
-        return '<button type="button" class="frase' + (escolhida === r.id ? ' marcada' : '') + '" data-resp="' + esc(r.id) + '">“' + esc(r.texto) + '”<span class="check">' + CHECK + '</span></button>';
+        return '<button type="button" class="frase' + (escolhida === r.id ? ' marcada' : '') + (r.simples ? ' simples' : '') + '" data-resp="' + esc(r.id) + '">' + (r.simples ? esc(r.texto) : '“' + esc(r.texto) + '”') + '<span class="check">' + CHECK + '</span></button>';
       }).join('') + '</div>';
     } else {
       h += '<div class="grade">' + respostas.map(function (r) {
@@ -188,6 +193,24 @@
     var prox = ehEntrada ? null : perguntasDaTrilha()[passo - 1];
     if (prox) preCarregar(prox.respostas);
     window.scrollTo(0, 0);
+  }
+
+  // texto curto acima da pergunta, que depende de uma resposta anterior (ex.: p7 olha a p6)
+  function introDe(p) {
+    if (!p.intro) return '';
+    for (var i = 0; i < estado.respostas.length; i++) if (p.intro[estado.respostas[i]]) return p.intro[estado.respostas[i]];
+    return p.intro.padrao || '';
+  }
+  // respostas que voltam para a pessoa no resultado (só neste aparelho; nada disso vai para anúncios)
+  function guardarEspelho(s) {
+    var e = {}, perg = perguntasDaTrilha();
+    estado.respostas.forEach(function (id, k) {
+      var q = perg[k]; if (!q) return;
+      var r = q.respostas.filter(function (x) { return x.id === id; })[0]; if (!r) return;
+      var n = q.id.split('-').pop();
+      if (n === 'p2') e.tempo = r.espelho; else if (n === 'p5') e.custou = r.espelho; else if (n === 'p7') e.futuro = r.espelho; else if (n === 'p8') e.sim = /-1$/.test(id);
+    });
+    try { localStorage.setItem('r17-esp-' + s, JSON.stringify(e)); } catch (x) { /* ignora */ }
   }
 
   function ligarFotos() {
@@ -231,6 +254,7 @@
       fbp: cookie('_fbp'), fbc: cookie('_fbc')
     };
     try { localStorage.setItem('teste_pendente', JSON.stringify(dados)); } catch (e) { /* ignora */ }
+    guardarEspelho(sessao);
     
 
     var tentativa = 0;

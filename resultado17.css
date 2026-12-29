@@ -118,3 +118,13 @@
 .r17-aula .r17-aviso{background:#FDECEA;color:#8C1D18}
 
 .r17-outro-h{margin:12px 0 0;text-align:center;font-size:15px;color:#E9DFCF}.r17-outro-h .r17-link{padding:4px 2px;font-size:15px}
+
+/* Bloco "Eu imagino que esteja difícil" */
+.r17-dor{margin:30px 0 0;padding:0 2px}
+.r17-dor h2{margin:0 0 14px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:31px;line-height:1.12;color:var(--tx)}
+.r17-dor p{margin:0 0 14px;font-size:18px;line-height:1.55;color:var(--tx)}
+.r17-dor strong{color:var(--tx);background:linear-gradient(transparent 62%,rgba(201,168,76,.35) 62%);padding:0 2px}
+.r17-dor-saida{font-weight:700;font-size:19px!important}
+.r17-dor-pergunta{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-style:italic;font-size:24px!important;line-height:1.25!important;padding:14px 0 14px 16px;border-left:3px solid var(--ouro)}
+.r17-dor-ponte{margin-bottom:0!important;font-weight:700;color:var(--ouro-e)!important}
+@media (min-width:900px){.r17-dor{max-width:720px;margin:48px auto 0}.r17-dor h2{font-size:34px}}
