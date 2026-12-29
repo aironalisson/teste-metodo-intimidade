@@ -34,11 +34,11 @@
   function cartaoSessao(repetir) {
     return '<article class="r2-sessao">' +
       '<h2>Minha Virada no Amor</h2><span class="eyebrow r2-tipo">SESSÃO INDIVIDUAL</span>' +
-      (repetir ? '' : '<p class="r2-sub">Uma hora de conversa, só eu e você, pra encontrar respostas e descobrir o que fazer pra voltar a ser feliz no amor.</p>' +
+      (repetir ? '' : '<p class="r2-sub">Uma hora de conversa, só eu e você, Você me conta a sua história e sai sabendo qual é o seu próximo passo.</p>' +
       '<p class="r2-chips"><span>60 minutos</span><span>Google Meet</span><span>Individual</span></p>' +
       lista(['Conversa frente a frente com Airon Pereira', 'Plano de ação personalizado em PDF', 'Livro <i>Os 7 Inimigos do Amor e a Revolução dos Pequenos Gestos Diários</i>']) +
       '<div class="r2-incluso"><span class="eyebrow">TAMBÉM INCLUSO</span><strong>O Amor que Eu Mereço</strong>' + lista(MATERIAL) + '</div>') +
-      '<div class="r2-preco"><strong>12x R$ 19,82</strong><small>R$ 195,00 à vista · R$ 237,84 parcelado</small></div>' +
+      '<div class="r2-preco"><strong>' + esc(C.parcelaSessao || C.precoSessao) + '</strong><small>' + esc(C.parcelaSessao ? C.precoSessao + ' à vista' : 'à vista ou parcelado no cartão') + '</small></div>' + // preço: config.js
       botao('QUERO MINHA VIRADA NO AMOR', 'buySession') +
       '<p class="small center">Pagamento seguro · Agendamento flexível</p></article>';
   }
