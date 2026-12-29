@@ -1,7 +1,7 @@
 // Textos aprovados. Código controlador preservado para compatibilidade com o Wix.
 window.COMPLETO = {
   "tela_inicio": {
-    "selo": "MEU PLANO DE MUDANÇA NO AMOR",
+    "selo": "O AMOR QUE EU MEREÇO",
     "titulo": "Você acaba de dar o primeiro passo pra viver um amor diferente.",
     "itens": [
       "20 frases e uma pergunta final",
@@ -9,8 +9,8 @@ window.COMPLETO = {
       "Livro completo"
     ],
     "como_responder": "Isso acontece com você?",
-    "texto": "Agora, quero conhecer um pouco mais sobre você pra preparar o seu Plano de Mudança no Amor.\n\nVou te apresentar algumas frases sobre situações que talvez façam parte da sua vida.\n\nEnquanto responde, pense não apenas nos seus relacionamentos amorosos, mas também na maneira como você se relaciona com seus amigos, familiares e colegas de trabalho.\n\nNão existe resposta certa ou errada. Quero apenas conhecer um pouco mais de quem você é.",
-    "botao": "ACESSAR MEU PLANO",
+    "texto": "Agora, quero conhecer um pouco mais sobre você pra preparar o seu plano O Amor que Eu Mereço.\n\nVou te apresentar algumas frases sobre situações que talvez façam parte da sua vida.\n\nEnquanto responde, pense não apenas nos seus relacionamentos amorosos, mas também na maneira como você se relaciona com seus amigos, familiares e colegas de trabalho.\n\nNão existe resposta certa ou errada. Quero apenas conhecer um pouco mais de quem você é.",
+    "botao": "COMEÇAR AS 20 FRASES",
     "rodape": "Suas respostas ficam só entre nós."
   },
   "tela_frase": {
@@ -225,7 +225,7 @@ window.COMPLETO = {
       "selo": "SEU PLANO ESTÁ PRONTO",
       "abertura": "{Nome}, o seu Padrão de Conquista de Amor é:",
       "titulo_intensidade": "QUANTO ELE APARECE HOJE",
-      "fecho": "Seu Plano de Mudança no Amor reúne orientações e exercícios para começar a fazer diferente.",
+      "fecho": "O seu plano O Amor que Eu Mereço mostra por que isso se repete e traz dez exercícios pra você começar a fazer diferente.",
       "livro": {
         "selo": "LIVRO COMPLETO",
         "titulo": "Como faço você me amar?",
@@ -234,7 +234,7 @@ window.COMPLETO = {
       },
       "guia": {
         "selo": "SEU PLANO PERSONALIZADO",
-        "titulo": "Meu Plano de Mudança no Amor",
+        "titulo": "O Amor que Eu Mereço",
         "botao": "BAIXAR MEU PLANO"
       },
       "aula": {
@@ -243,7 +243,7 @@ window.COMPLETO = {
         "texto": "Quem já sabe o próprio padrão aproveita muito mais. O link chega no grupo do WhatsApp.",
         "botao": "Entrar no grupo da aula"
       },
-      "rodape": "Material autoral de reflexão. Não é diagnóstico psicológico."
+      "rodape": "Material educacional de reflexão. Não é diagnóstico psicológico, nem garante mudanças na outra pessoa."
     },
     "padroes": [
       {
