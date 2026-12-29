@@ -122,7 +122,7 @@ window.RESULTADO4 = {
   "desejoModelo": "Você me disse o que mais quer agora: “{{desejo}}”",
   "compromisso": {
    "p12-1": "Você disse que quer muito sair dessa dor. Então vamos começar hoje.",
-   "p12-2": "Você disse que tem medo de se frustrar de novo. Por isso o primeiro passo é pequeno, e você tem 7 dias pra decidir se fica com ele.",
+   "p12-2": "Você disse que tem medo de se frustrar de novo. Por isso o primeiro passo é pequeno, e você tem 30 dias pra decidir se fica com ele.",
    "p12-3": "Você disse que não sabe por onde começar. Eu te mostro por onde.",
    "p12-4": "Você disse que quer ver primeiro. Tudo bem. Leia até o fim, com calma."
   },
@@ -143,10 +143,10 @@ window.RESULTADO4 = {
  },
  "produto": {
   "nome": "O Amor que Eu Mereço",
-  "parcela": "10x de R$ 5,70",
-  "aVista": "R$ 48,14 à vista",
-  "totalParcelado": "R$ 57,00 no total parcelado",
-  "garantia": "7 dias de garantia",
+  "parcela": "R$ 47,00",
+  "aVista": "à vista",
+  "totalParcelado": "ou parcelado no cartão",
+  "garantia": "30 dias de garantia",
   "itens": [
    "Seu plano, feito pro seu caso",
    "Dez exercícios personalizados",
@@ -180,12 +180,12 @@ window.RESULTADO4 = {
    "Você responde as 20 frases no celular, quando quiser.",
    "O seu plano fica pronto na hora, com os dez exercícios e o livro."
   ],
-  "ancora": "Tudo isso por {{parcela}}. Menos que um lanche por mês. E se não for pra você, você tem 7 dias pra pedir o dinheiro de volta.",
+  "ancora": "Tudo isso por {{parcela}}, uma vez só. E se não for pra você, você tem 30 dias pra pedir o dinheiro de volta.",
   "botao": "QUERO SAIR DESSE PADRÃO",
   "botao2": "QUERO O MEU PLANO",
-  "seguro": "Pagamento seguro · 7 dias de garantia",
-  "garantiaTitulo": "Você tem 7 dias pra decidir",
-  "garantia": "Receba o plano, leia e comece os exercícios. Se achar que não é pra você, é só pedir o seu dinheiro de volta em até 7 dias. O risco fica comigo. Pra pedir, é só pedir pela Hubla ou me chamar no WhatsApp.",
+  "seguro": "Pagamento seguro · 30 dias de garantia",
+  "garantiaTitulo": "Você tem 30 dias pra decidir",
+  "garantia": "Receba o plano, leia e comece os exercícios. Se achar que não é pra você, é só pedir o seu dinheiro de volta em até 30 dias. O risco fica comigo. Pra pedir, é só pedir pela Hubla ou me chamar no WhatsApp.",
   "tituloRelatos": "O que falam do Airon",
   "depoimentos": [
    {
@@ -221,7 +221,7 @@ window.RESULTADO4 = {
    },
    {
     "p": "E se eu não gostar?",
-    "r": "Você pede o dinheiro de volta em até 7 dias, pela Hubla ou falando comigo no WhatsApp."
+    "r": "Você pede o dinheiro de volta em até 30 dias, pela Hubla ou falando comigo no WhatsApp."
    },
    {
     "p": "Isso é terapia?",
@@ -232,7 +232,7 @@ window.RESULTADO4 = {
   "fecho": "Agora você já sabe o que está te prendendo. O plano te mostra o primeiro passo pra sair disso.",
   "barra": {
    "linha1": "{{parcela}}",
-   "linha2": "7 dias de garantia",
+   "linha2": "30 dias de garantia",
    "botao": "QUERO O MEU PLANO"
   },
   "aviso": "Material educacional de reflexão. Não é diagnóstico psicológico, nem garante mudanças na outra pessoa."
@@ -331,8 +331,8 @@ window.RESULTADO4 = {
   "refazer": "FAZER O TESTE",
   "privado": "Resultado privado",
   "abrindo": "Abrindo o pagamento...",
-  "ouAVista": "ou {{aVista}}",
-  "totalParcelado": "({{totalParcelado}})",
+  "ouAVista": "{{aVista}}",
+  "totalParcelado": "{{totalParcelado}}",
   "relatoAspas": "“{{texto}}”"
  }
 };

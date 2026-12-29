@@ -277,7 +277,7 @@
       etapa('acao');
       // InitiateCheckout: uma vez por sessão, com eventID. Nada de padrão, dor ou resposta.
       try { icFeito = !!lsGet('q4-ic-' + s); } catch (e) { /* ignora */ }
-      if (!icFeito) { lsSet('q4-ic-' + s, '1'); icFeito = true; if (window.fbq) window.fbq('track', 'InitiateCheckout', { content_name: 'o_amor_que_eu_mereco', value: 48.14, currency: 'BRL' }, { eventID: 'ic-' + s }); }
+      if (!icFeito) { lsSet('q4-ic-' + s, '1'); icFeito = true; if (window.fbq) window.fbq('track', 'InitiateCheckout', { content_name: 'o_amor_que_eu_mereco', value: 47.00, currency: 'BRL' }, { eventID: 'ic-' + s }); }
       if (window.guardarSessao) window.guardarSessao(s); // a /sessao/ acha o pedido por aqui quando a Hubla devolve a cliente
       var botoes = document.querySelectorAll('[data-comprar]');
       Array.prototype.forEach.call(botoes, function (b) { b.disabled = true; b.textContent = R.ui.abrindo; });

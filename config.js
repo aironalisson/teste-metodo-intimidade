@@ -3,15 +3,14 @@ window.CONFIG = {
   api: 'https://www.metodointimidade.com.br/_functions/',
   pixel: '901077246011978',
   stripePk: 'pk_test_51UEX3ULInxjsICOiAjri4QopaAQyhHcuIFYPz01VuGYyiUZgGZjDg8ZMYRgiMYniPiBQRF7nHOut6gWae5bwWXSG00OI2dZQuT',
-  preco: 'R$48,14',
+  preco: 'R$47,00',
   // Preço mostrado nas ofertas (só parcelado, como está na Hubla)
-  parcelaTeste: ['10x de', 'R$5,70'],
-  aVistaTeste: 'R$48,14',
+  aVistaTeste: 'R$47,00',
   // ===== PREÇOS DA SESSÃO (troque só aqui; quem cobra é a Hubla: confira lá antes de publicar) =====
-  // Decisões de 29/12: sessão Minha Virada no Amor R$ 97; no upsell (logo depois do material) ela paga só ~R$ 47 (A CONFIRMAR).
-  // O desconto existe só no upsell (/sessao/). No encontro ao vivo a sessão é vendida mais cara (preço a confirmar).
-  precoSessao: 'R$ 97,00',   // preço cheio da sessão, mostrado no upsell
-  precoUpgrade: 'R$ 47,00',  // o que ela paga no upsell one click
+  // Decisão de 29/12 (fechada): material R$ 47; sessão R$ 197 no encontro ao vivo (com o material de bônus);
+  // no upsell one click, logo depois do material, ela paga R$ 97. O desconto existe só no upsell (/sessao/).
+  precoSessao: 'R$ 197,00',  // preço da sessão no encontro ao vivo, mostrado no upsell
+  precoUpgrade: 'R$ 97,00',  // o que ela paga no upsell one click
   parcelaUpgrade: '',        // ex.: '12x de R$ 4,78' quando a Hubla mostrar a parcela certa; vazio = "ou parcelado no cartão"
   parcelaSessao: '',         // idem para a sessão cheia (página antiga /resultado/)
   grupoAula: 'https://chat.whatsapp.com/B5rOiFK7xFdAHNfCg0r7gh',

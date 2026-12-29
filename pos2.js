@@ -27,7 +27,7 @@
       R.lista(['60 minutos de conversa comigo, pelo Google Meet', 'Um plano de ação escrito pra você, depois da conversa', 'Livro <i>Os 7 Inimigos do Amor e a Revolução dos Pequenos Gestos Diários</i>']) +
       '<p class="r2-sub">O plano te dá os exercícios. Na sessão, a gente olha o seu caso de perto: o que te prende e o que fazer na próxima semana, mesmo que ele não mude.</p>' +
       '<div class="r2-incluso"><span class="eyebrow">VOCÊ CONTINUA COM</span><strong>O Amor que Eu Mereço</strong>' + R.lista(MATERIAL) + '</div>' +
-      '<div class="r2-credito"><p>A sessão custa ' + R.esc(C.precoSessao) + '.</p><p>Como você já tem o material, você ganha um desconto. Você paga só:</p></div>' +
+      '<div class="r2-credito"><p>No encontro ao vivo, a sessão custa ' + R.esc(C.precoSessao) + '.</p><p>Só aqui, pra quem acabou de começar, você paga:</p></div>' +
       precoUpgrade() +
       R.botao(BOTAO_UPGRADE, 'upgrade') +
       '<p class="small center">Sessão Minha Virada no Amor · 60 minutos</p>' +
