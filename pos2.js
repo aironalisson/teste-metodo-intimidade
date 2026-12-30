@@ -24,7 +24,7 @@
       '<h2>Minha Virada no Amor</h2><span class="eyebrow r2-tipo">SESSÃO INDIVIDUAL</span>' +
       '<p class="r2-sub">Uma hora de conversa, só eu e você. Você me conta a sua história e sai sabendo qual é o seu próximo passo.</p>' +
       '<p class="r2-chips"><span>60 minutos</span><span>Google Meet</span><span>Individual</span></p>' +
-      R.lista(['60 minutos de conversa comigo, pelo Google Meet', 'Um plano de ação escrito só pra você, na hora da conversa']) +
+      R.lista(['60 minutos de conversa comigo, pelo Google Meet', 'Um diagnóstico escrito do seu caso, na hora da conversa']) +
       '<p class="r2-sub">A gente vê junto o que está te prendendo e o seu próximo passo pra viver um amor leve.</p>' +
       '<div class="r2-incluso"><span class="eyebrow">VOCÊ CONTINUA COM</span><strong>O Amor que Eu Mereço</strong>' + R.lista(MATERIAL) + '</div>' +
       '<div class="r2-credito"><p>No encontro ao vivo, a sessão custa ' + R.esc(C.precoSessao) + '.</p><p>Só aqui, pra quem acabou de começar, você paga:</p></div>' +
