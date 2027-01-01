@@ -22,12 +22,10 @@ window.CONFIG = {
   // Vazio = sem vídeo (a oferta aparece direto)
   // Vídeos de dezembro (Wix Mídia > pasta "VSLs dezembro 26"), versão 720p
   vsl1: 'https://video.wixstatic.com/video/535e9c_d6c7a19f911040f3882d2c9615f7adc3/720p/mp4/file.mp4', // resultado (versão com depoimentos, 16/12)
-  // VSL 2 (upsell) desligada: o vídeo antigo fala "como eu te prometi" e o preço antigo (R$ 146,86). Volta quando o Airon regravar com o roteiro novo (05_UPSELL_E_ENTREGA.md).
-  vsl2: '', // antes: https://video.wixstatic.com/video/535e9c_c4fe9b8f1f7241ac919979ad1fee1cad/720p/mp4/file.mp4
+  vsl2: 'https://video.wixstatic.com/video/535e9c_420d7f684e6649f0a7a053a9340226fc/720p/mp4/file.mp4', // upsell 1 clique, regravado 01/01/2027 (61s)
   vsl3: 'https://video.wixstatic.com/video/535e9c_64936d8fd3bc421b9755330f463f4b26/720p/mp4/file.mp4', // sessão comprada: agendamento (32s)
   vsl4a: 'https://video.wixstatic.com/video/535e9c_3042e25d4fe947b1bc00a9c9ce57bca5/720p/mp4/file.mp4', // depois da avaliação: convite da aula (44s)
-  // VSL 4B desligada: fala "segunda-feira, ao meio-dia" (o encontro agora é todo dia útil). Volta quando for regravada.
-  vsl4b: '', // antes: https://video.wixstatic.com/video/535e9c_5a328cfc73cd48faaf868157310db54e/720p/mp4/file.mp4
+  vsl4b: 'https://video.wixstatic.com/video/535e9c_e894810726f44a4382b9e556444e3028/720p/mp4/file.mp4', // fim do 2º teste: convite pro encontro, regravado 01/01/2027 (25s)
   vsl5: 'https://video.wixstatic.com/video/535e9c_18fde3807d574e5d9495f19e68a7dceb/720p/mp4/file.mp4', // antes das 20 frases do 2º teste (38s)
   preparacao: 'https://video.wixstatic.com/video/535e9c_cedf8418123c458e976dcd36a2f16a65/720p/mp4/file.mp4', // preparação para a sessão (32s)
   vsl4: 'https://video.wixstatic.com/video/535e9c_3042e25d4fe947b1bc00a9c9ce57bca5/720p/mp4/file.mp4', // nome antigo, usado pela /aula/ até a página nova
