@@ -143,9 +143,9 @@ window.RESULTADO4 = {
  },
  "produto": {
   "nome": "O Amor que Eu Mereço",
-  "parcela": "R$ 47,00",
+  "parcela": "R$ 48,14",
   "aVista": "à vista",
-  "totalParcelado": "ou parcelado no cartão",
+  "totalParcelado": "ou 12x de R$ 4,90 no cartão",
   "garantia": "30 dias de garantia",
   "itens": [
    "Seu plano, feito pro seu caso",

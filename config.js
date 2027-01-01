@@ -3,15 +3,15 @@ window.CONFIG = {
   api: 'https://www.metodointimidade.com.br/_functions/',
   pixel: '901077246011978',
   stripePk: 'pk_test_51UEX3ULInxjsICOiAjri4QopaAQyhHcuIFYPz01VuGYyiUZgGZjDg8ZMYRgiMYniPiBQRF7nHOut6gWae5bwWXSG00OI2dZQuT',
-  preco: 'R$47,00',
+  preco: 'R$48,14',
   // Preço mostrado nas ofertas (só parcelado, como está na Hubla)
-  aVistaTeste: 'R$47,00',
+  aVistaTeste: 'R$48,14',
   // ===== PREÇOS DA SESSÃO (troque só aqui; quem cobra é a Hubla: confira lá antes de publicar) =====
   // Decisão de 29/12 (fechada): material R$ 47; sessão R$ 197 no encontro ao vivo (com o material de bônus);
   // no upsell one click, logo depois do material, ela paga R$ 97. O desconto existe só no upsell (/sessao/).
   precoSessao: 'R$ 197,00',  // preço da sessão no encontro ao vivo, mostrado no upsell
-  precoUpgrade: 'R$ 97,00',  // o que ela paga no upsell one click
-  parcelaUpgrade: '',        // ex.: '12x de R$ 4,78' quando a Hubla mostrar a parcela certa; vazio = "ou parcelado no cartão"
+  precoUpgrade: 'R$ 95,38',  // o que ela paga no upsell one click
+  parcelaUpgrade: '12x de R$ 9,70', // preço e parcela iguais aos da Hubla (01/01/2027)
   parcelaSessao: '',         // idem para a sessão cheia (página antiga /resultado/)
   grupoAula: 'https://chat.whatsapp.com/B5rOiFK7xFdAHNfCg0r7gh',
   whatsappAiron: '5511999235360', // número com DDI e DDD, só números
@@ -36,9 +36,9 @@ window.CONFIG = {
   pagamento: 'hubla',
   hublaTeste: 'https://pay.hubla.com.br/S69ptmLjFHCNhdU6Gf5o', // O Amor que Eu Mereço (Airon, 15/12)
   hublaVirada: 'https://pay.hubla.com.br/lhLoKnMkdyZf8rwT2TmG', // Minha Virada no Amor, compra direta (Airon, 15/12)
-  // Links da Hubla: o Airon troca os preços lá. Os links abaixo ainda têm o valor antigo no nome do plano (14686, 19500): trocar pelos novos quando ele mandar.
-  hublaUpgrade12: 'https://pay.hubla.com.br/E7OuOLJhqBSnTheYSycf/upsell?plan=E7OuOLJhqBSnTheYSycf_one_time_14686_BRL&installments=12', // upgrade 1 clique, 12x no cartão (Airon, 15/12)
-  hublaUpgrade1: 'https://pay.hubla.com.br/E7OuOLJhqBSnTheYSycf/upsell?plan=E7OuOLJhqBSnTheYSycf_one_time_14686_BRL&installments=1', // à vista: mesmo padrão do link de 12x, CONFERIR no checkout
+  // Links do 1 clique: o nome do plano leva o preço em centavos (9538 = R$ 95,38). CONFERIR abrindo o link depois de trocar preço na Hubla.
+  hublaUpgrade12: 'https://pay.hubla.com.br/E7OuOLJhqBSnTheYSycf/upsell?plan=E7OuOLJhqBSnTheYSycf_one_time_9538_BRL&installments=12', // upgrade 1 clique, 12x no cartão (Airon, 15/12)
+  hublaUpgrade1: 'https://pay.hubla.com.br/E7OuOLJhqBSnTheYSycf/upsell?plan=E7OuOLJhqBSnTheYSycf_one_time_9538_BRL&installments=1', // à vista: mesmo padrão do link de 12x, CONFERIR no checkout
   hublaUpgrade: 'https://pay.hubla.com.br/E7OuOLJhqBSnTheYSycf', // upgrade comum (fim do 2º teste, sem 1 clique), confirmado pelo Airon em 15/12
   depoimentosAutorizados: true, // autorização por escrito recebida (Airon, 08/12)
   hublaSessao: 'https://pay.hub.la/lhLoKnMkdyZf8rwT2TmG/upsell?plan=lhLoKnMkdyZf8rwT2TmG_one_time_19500_BRL&installments=1', // 1 clique, à vista

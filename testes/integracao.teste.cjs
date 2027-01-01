@@ -254,7 +254,7 @@ function prepararBackend() {
     const btn = await p.textContent('[data-action="upgrade"]');
     confere(/MINHA HORA COM O AIRON/i.test(btn), '/sessao/ (pix) mostra o upsell');
     const txtUp = await p.textContent('#conteudo');
-    confere(txtUp.indexOf('R$ 97,00') >= 0 && txtUp.indexOf('R$ 197,00') >= 0 && !/146,86|195|R\$ 47/.test(txtUp), '/sessao/ com os preços novos do config.js (R$ 97 e R$ 47)');
+    confere(txtUp.indexOf('R$ 95,38') >= 0 && txtUp.indexOf('R$ 197,00') >= 0 && !/146,86|195|R\$ 47/.test(txtUp), '/sessao/ com os preços novos do config.js (R$ 97 e R$ 47)');
     const fim = await p.evaluate(async (a) => {
       const post = (k, d) => fetch(window.CONFIG.api + k, { method: 'POST', mode: 'cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(d) }).then((r) => r.json());
       return { r1: await post('completo', { a, respostas: new Array(20).fill(0), final: 'rebelde' }), r2: await post('downloadPlano', { a, tipo: 'plano' }) };

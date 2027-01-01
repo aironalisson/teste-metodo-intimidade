@@ -275,7 +275,7 @@ async function contato(p, nome, zap) {
     await p.waitForURL(/pay\.hubla/, { timeout: 6000 });
     const ic = fb.filter(a => a[0] === 'track' && a[1] === 'InitiateCheckout');
     confere(ic.length === 1, 'InitiateCheckout uma vez só (' + ic.length + ')');
-    confere(ic[0] && ic[0][3] && ic[0][3].eventID === 'ic-' + s && ic[0][2].value === 47 && Object.keys(ic[0][2]).sort().join() === 'content_name,currency,value', 'InitiateCheckout com eventID e sem dados pessoais');
+    confere(ic[0] && ic[0][3] && ic[0][3].eventID === 'ic-' + s && ic[0][2].value === 48.14 && Object.keys(ic[0][2]).sort().join() === 'content_name,currency,value', 'InitiateCheckout com eventID e sem dados pessoais');
     confere(!fb.some(a => a[1] === 'Lead'), 'material não manda Lead');
     await c.close();
   }
@@ -479,7 +479,7 @@ async function contato(p, nome, zap) {
     });
     const cfg = fs.readFileSync(path.join(RAIZ, 'config.js'), 'utf8');
     confere(cfg.indexOf("hublaTeste: 'https://pay.hubla.com.br/S69ptmLjFHCNhdU6Gf5o'") >= 0, 'checkout do material no config.js');
-    confere(R.produto.parcela === 'R$ 47,00' && cfg.indexOf("aVistaTeste: 'R$47,00'") >= 0 && cfg.indexOf("precoUpgrade: 'R$ 97,00'") >= 0 && cfg.indexOf("precoSessao: 'R$ 197,00'") >= 0, 'preço do texto igual ao config.js');
+    confere(R.produto.parcela === 'R$ 48,14' && cfg.indexOf("aVistaTeste: 'R$48,14'") >= 0 && cfg.indexOf("precoUpgrade: 'R$ 95,38'") >= 0 && cfg.indexOf("precoSessao: 'R$ 197,00'") >= 0, 'preço do texto igual ao config.js');
     // ids das respostas: únicos por pergunta, p2 = padrões, p9 = porQueNaoResolveu
     ['A', 'B'].forEach(t => {
       ORDEM.filter(x => x[0] === 'p').forEach(id => { const ids = pergunta(id, t).respostas.map(r => r.id); confere(new Set(ids).size === ids.length && ids.length === 4, id + ' ' + t + ': 4 ids únicos'); });
