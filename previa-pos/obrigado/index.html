@@ -1,0 +1,49 @@
+<!doctype html><html lang="pt-BR"><head><script src="../simulador.js"></script><!-- PRÉVIA: cópia de /obrigado/ sem servidor, sem pixel e sem pagamento. Se mudar a página real, rode de novo testes/gerar-previa-pos.py --><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/img/icone-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>PRÉVIA · Sua sessão · Método Intimidade</title><link rel="stylesheet" href="../../estilo.css"><link rel="stylesheet" href="../../visual14.css"><link rel="stylesheet" href="../../resultado2.css"></head><body><main class="screen new result-v3 result-v4" id="pagina"><div id="marca"></div><div id="espera" class="carregando"><div class="giro"></div><p id="espera-txt">Confirmando o seu pagamento...</p></div><div id="conteudo" class="oculto"></div><div id="invalido" class="oculto carregando"><p>Sua compra ainda não apareceu aqui. Fique tranquila: a confirmação chega no seu e-mail em alguns minutos. Se não chegar, fale com a gente pelo WhatsApp: (11) 99923-5360.</p></div></main><script src="../../config.js"></script><script src="../../medicao.js"></script><script src="../../comum.js"></script><script src="../../visual14.js"></script><script src="../../resultado2.js"></script><script src="../../pos2.js"></script><script>(function () {
+  'use strict';
+  // Sessão aprovada (compra direta ou upgrade): VSL 3, agenda e segundo teste
+  var C = window.CONFIG, p = '', root = $('#conteudo');
+  $('#marca').outerHTML = Visual14.brand;
+  function invalido() { $('#espera').classList.add('oculto'); $('#invalido').classList.remove('oculto'); }
+  acharPedido(function (n) {
+    if (n > 6) $('#espera-txt').textContent = 'Estamos confirmando o seu pagamento. Pode levar até 2 minutos. Não feche esta página. O seu acesso também chega no seu e-mail.';
+  }).then(function (achado) { p = achado; if (!p) return invalido(); esperar(); });
+
+  function esperar() {
+    var n = 0;
+    esperarPago(p, function (r) {
+      n++;
+      if (r.status === 'invalido' || r.status === 'estornado') invalido();
+      else if (n > 6) $('#espera-txt').textContent = 'Estamos confirmando o seu pagamento. Pode levar até 2 minutos. Não feche esta página. O seu acesso também chega no seu e-mail.';
+    }).then(mostrar);
+  }
+
+  function mostrar(r) {
+    if (!r.temSessao) {
+      // acabou de pagar o upgrade e a Hubla ainda não confirmou: espera até ~2 minutos antes de seguir
+      var quis = false; try { quis = localStorage.getItem('funilb-quis-sessao') === '1'; } catch (e) { /* ignora */ }
+      if (quis && p && (mostrar.voltas = (mostrar.voltas || 0) + 1) <= 30) {
+        $('#espera-txt').textContent = 'Confirmando o pagamento da sua sessão. Isso leva alguns segundos.';
+        setTimeout(function () { api('GET', 'pedido', { p: p }).then(mostrar).catch(function () { mostrar(r); }); }, 4000);
+        return;
+      }
+      // só o material: o próximo passo é o segundo teste
+      if (r.linkTeste) { location.replace(r.linkTeste); return; }
+      return invalido();
+    }
+    try { localStorage.removeItem('funilb-quis-sessao'); } catch (e) { /* ignora */ }
+    root.innerHTML = Pos2.agenda(r.nome);
+    $('#espera').classList.add('oculto'); root.classList.remove('oculto');
+    trackVideoV2($('#vsl3'), r.s, 'vsl3', 'R15');
+    medirPagina(r.s, 'obrigado', function () { return { comSessao: 'sim' }; });
+    var ag = root.querySelector('[data-action="agenda"]');
+    ag.href = C.agendar + '?p=' + encodeURIComponent(p); ag.target = '_blank'; ag.rel = 'noopener noreferrer';
+    ag.addEventListener('click', function () { eventoFunilV2(r.s, 'agenda_click'); });
+    var zap = root.querySelector('[data-action="zap"]');
+    if (C.whatsappAiron) zap.href = 'https://wa.me/' + C.whatsappAiron + '?text=' + encodeURIComponent('Olá, Airon! Comprei a sessão Minha Virada no Amor e gostaria de ajuda para agendar.');
+    else zap.closest('p').classList.add('oculto');
+    var t = root.querySelector('[data-action="teste"]');
+    if (r.linkTeste) t.href = r.linkTeste; else t.closest('article').classList.add('oculto');
+    t.addEventListener('click', function () { eventoFunilV2(r.s, 'segundo_teste_click', { origem: 'agenda' }); });
+  }
+})();
+</script></body></html>
